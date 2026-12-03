@@ -1,4 +1,4 @@
-# Element default properties: unreleased development capability
+# Element default properties: stable capability (since 1.2.2)
 
 Purpose: update a **single existing default property** of a MODX snippet,
 chunk, plugin or template, without rewriting its source code.
@@ -12,7 +12,7 @@ other properties and PHP code are retained. Standard MODX update processors
 execute form-save events and permissions, and the result is read back before
 the operation returns success.
 
-Client backs up the full element before mutations. Site Agent Runtime adds
+Client backs up the full element before mutations. An optional, separate Site Agent Runtime adds
 modx-safe update-element-property, which first creates its own backup,
 verifies the expected previous value, calls the MCP and reads the new value.
 Use its --expected-value-file and --value-file arguments; do not include
@@ -22,5 +22,4 @@ the snapshot with the same CAS operation in the opposite direction.
 This operation edits element *default* properties, not named Property Sets
 or parameters supplied in individual snippet calls.
 
-Until installed and tested on a disposable/test MODX instance, this is
-source code under development, not an available feature or stable release.
+This operation was published in 1.2.2 and remains part of the stable 1.2.7 contract. Test your own element and CAS workflow on a disposable MODX instance before using it in production. The separate Site Agent wrapper is not required by MODX MCP.

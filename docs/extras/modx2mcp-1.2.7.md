@@ -10,7 +10,7 @@
 - **Package:** `modx2mcp-1.2.7-pl.transport.zip`
 - **License:** MIT
 - **Documentation:** [Installation guide](../INSTALL.md) · [Full documentation](../../README.md)
-**Status:** 1.2.7 transport ZIP and checksums have **not yet been published**. [Last published transport ZIPs (1.2.4)](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**Status:** 1.2.7 transport ZIPs and SHA256SUMS are published in [GitHub Release v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 ## About MODX2MCP
 
@@ -22,7 +22,7 @@ MODX MCP connects compatible AI assistants to MODX Revolution 2.8.x through a co
 2. **Migrating from the older MODX 2 package named `modxmcp`:** fully uninstall that old package first, then install `modx2mcp`. These are separate package identities and must not coexist. A full uninstall removes the previous `modxmcp.*` settings and API token, so back up configuration and update client credentials as needed.
 3. **Upgrading an existing `modx2mcp` installation:** use a normal package upgrade. Existing settings and API token are preserved.
 4. On a fresh installation, the MCP endpoint is **disabled by default**. Review security settings and enable it deliberately using the component settings. Obtain the token through an authorized Manager account.
-5. Install Node.js **18+** on the machine running your MCP-compatible application and configure `npx` to use `github:rumata-estor/modx3-mcp#v1.2.4`.
+5. Install Node.js **18+** on the machine running your MCP-compatible application and configure `npx` to use `github:rumata-estor/modx3-mcp#v1.2.7`.
 6. Set `MODX_MCP_SITE_URL=https://your-site.example/assets/components/modxmcp/api.php` and `MODX_MCP_TOKEN` to your **site-specific secret**. Use HTTPS. Restart the MCP client and verify a read-only operation before enabling writes.
 
 See [complete installation instructions](../INSTALL.md), [security guidance](../SECURITY.md) and [release validation](../VALIDATION.md). A public `GET` response from the endpoint is **not** proof of token authentication.

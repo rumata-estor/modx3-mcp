@@ -11,7 +11,7 @@
 - **Package:** `modx3mcp-1.2.7-pl.transport.zip`
 - **License:** MIT
 - **Documentation:** [Installation guide](../INSTALL.md) · [Full documentation](../../README.md)
-**Status:** 1.2.7 transport ZIP and checksums have **not yet been published**. [Last published transport ZIPs (1.2.4)](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**Status:** 1.2.7 transport ZIPs and SHA256SUMS are published in [GitHub Release v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 ## About MODX MCP
 
@@ -21,7 +21,7 @@ MODX MCP connects compatible AI assistants to MODX Revolution 3.x through a cont
 
 1. Install `modx3mcp-1.2.7-pl.transport.zip` from MODX 3 Package Management, or upgrade the installed `modx3mcp` package through the same mechanism. Normal upgrades preserve the existing `modxmcp.*` settings and API token.
 2. Fresh installations start **disabled by default**. Review security settings, then enable the endpoint in the component settings. Obtain the token through an authorized Manager account.
-3. Install Node.js **18+** on the machine running your MCP-compatible application. Configure its MCP client to launch `npx` with `github:rumata-estor/modx3-mcp#v1.2.4`.
+3. Install Node.js **18+** on the machine running your MCP-compatible application. Configure its MCP client to launch `npx` with `github:rumata-estor/modx3-mcp#v1.2.7`.
 4. Set `MODX_MCP_SITE_URL=https://your-site.example/assets/components/modxmcp/api.php` and `MODX_MCP_TOKEN` to your **site-specific secret**. Use HTTPS.
 5. Restart the MCP client and confirm an authenticated read-only request before enabling any write operations.
 

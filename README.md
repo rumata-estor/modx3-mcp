@@ -123,7 +123,7 @@ Instead of editing database tables directly, the agent can use MODX MCP to inspe
 
 ## Features
 
-The server side of MODX MCP exposes more than 180 operations, which the client presents as specialised MCP tools.
+The server side of MODX MCP exposes 199 actions (198 public MCP tools), which the client presents as specialised MCP tools.
 
 It supports:
 
@@ -214,7 +214,7 @@ The shared-source platform line, introduced before v1.2.3, supports both MODX ge
 
 The two MODX generations use the same MCP client, the same public action contract and the same modular runtime. Platform-specific bootstrap, class names and processor routing are isolated behind platform adapters and release overlays.
 
-Version 1.2.1 status:
+Historical validation — version 1.2.1:
 
 - all **192/192** server actions are implemented by the modular runtime; v1.2.0 added 10 actions compared with v1.1.0: `get_site_state`, ClientConfig CRUD/read operations, and additional access-policy/resource-group read helpers;
 - the 192-action source contract passes the static architecture, client/server, migration, portability and release-staging checks;

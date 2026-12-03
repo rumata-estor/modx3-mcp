@@ -2,7 +2,11 @@
 
 # Connector validation status
 
-## 1.2.5 source / CI validation (31 October 2026)
+## Stable 1.2.7 release validation (20 November 2026)
+
+[Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Successful isolated CI matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Both transport packages were built and verified on MODX 2.8.9 (PHP 7.4 and 8.2) and MODX 3.2.4 (PHP 8.2), including upgrade from 1.2.3, API-token preservation and consistent CAS capability metadata. The 1.2.4 upgrade path was not separately verified in this matrix. The registry contains 199 actions (83 read-only, 116 mutations), including 198 public MCP tools. Registry coverage is not proof of exhaustive per-operation or concurrent-write testing. No new production-site test is claimed.
+
+## Historical 1.2.5 source / CI validation (31 October 2026)
 
 Version 1.2.5 includes six new modCategory tools and 199 server actions (198 public MCP tools). The source checks cover PHP syntax, MODX 2 compatibility, MODX 3 core-processor compatibility, category lifecycle/assignment regression, both platform staging trees, and nine-language documentation. **These checks do not establish that either v1.2.5 transport ZIP has been built, installed, or tested on a live MODX site.** See the corresponding GitHub pull request and Actions run for current CI status. Previously verified v1.2.4 deployments are described below.
 
@@ -155,7 +159,7 @@ Migrated actions:
 - `ms2_get_option`
 - `ms2_get_product_options`
 
-## Current modular mutation coverage (1.2.2)
+## Historical modular mutation coverage (1.2.2)
 
 The modular runtime now owns all **112** mutation actions.
 
