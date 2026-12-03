@@ -1,0 +1,138 @@
+name: Publish stable MODX MCP 1.2.7 to MCP Registry
+on:
+  pull_request:
+    paths:
+      - 'registry/**'
+      - '.github/workflows/publish-mcp-registry-127.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'registry/**'
+      - '.github/workflows/publish-mcp-registry-127.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mcp-registry-127-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f967577a5642d51283b205aba3a9a2879a2f6485
+          path: stable
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Build from immutable stable source
+        run: |
+          set -euo pipefail
+          test "$(git -C stable rev-parse HEAD)" = f967577a5642d51283b205aba3a9a2879a2f6485
+          mkdir -p bundle dist
+          cp stable/package.json stable/package-lock.json stable/LICENSE bundle/
+          cp -r stable/client bundle/
+          cp registry/manifest.json bundle/
+          cp registry/BUNDLE-README.md bundle/README.md
+          test "$(node -p "require('./bundle/package.json').version")" = 1.2.7
+          (cd bundle && npm ci --ignore-scripts --omit=dev)
+          npm exec --yes --package=@anthropic-ai/mcpb@2.1.2 -- mcpb validate bundle/manifest.json
+          npm exec --yes --package=@anthropic-ai/mcpb@2.1.2 -- mcpb pack bundle "$PWD/dist/modx3-mcp-1.2.7.mcpb"
+          unzip -q dist/modx3-mcp-1.2.7.mcpb -d extracted
+          cmp stable/client/index.js extracted/client/index.js
+          cmp stable/package.json extracted/package.json
+          test -f extracted/node_modules/@modelcontextprotocol/sdk/package.json
+          test -f extracted/node_modules/axios/package.json
+          test ! -e extracted/.env
+          test ! -e extracted/.git
+      - name: Smoke test extracted stdio client without a live MODX site
+        run: |
+          set -euo pipefail
+          cd extracted
+          timeout 45s node - <<'NODE'
+          const {Client}=require('@modelcontextprotocol/sdk/client/index.js');
+          const {StdioClientTransport}=require('@modelcontextprotocol/sdk/client/stdio.js');
+          (async()=>{
+            const client=new Client({name:'bundle-ci',version:'1.0.0'});
+            const transport=new StdioClientTransport({command:process.execPath,args:['client/index.js'],env:{MODX_MCP_SITE_URL:'https://127.0.0.1:1/assets/components/modxmcp/api.php',MODX_MCP_TOKEN:'ci-placeholder-only',NO_PROXY:'127.0.0.1'}});
+            try {
+              await client.connect(transport);
+              if(client.getServerVersion()?.version!=='1.2.7') throw Error('Wrong server version');
+              const result=await client.listTools();
+              if(result.tools.length!==198 || new Set(result.tools.map(t=>t.name)).size!==198) throw Error('Wrong tool contract: '+result.tools.length);
+              console.log('Stable 1.2.7: stdio initialization and 198 unique tools verified; no live writes.');
+            } finally { await client.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+      - name: Generate registry metadata with actual bundle SHA256
+        run: |
+          set -euo pipefail
+          hash="$(sha256sum dist/modx3-mcp-1.2.7.mcpb | cut -d' ' -f1)"
+          jq --arg hash "$hash" '.packages[0].fileSha256=$hash' registry/server.template.json > dist/server.json
+          (cd dist && sha256sum modx3-mcp-1.2.7.mcpb > MCPB-SHA256SUMS)
+      - name: Validate registry metadata
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz -o "$RUNNER_TEMP/publisher.tgz"
+          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  $RUNNER_TEMP/publisher.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/publisher.tgz" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: modx-mcp-registry-127
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: github.repository == 'rumata-estor/modx3-mcp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: modx-mcp-registry-127
+          path: dist
+      - name: Append only new MCPB assets to existing stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c MCPB-SHA256SUMS
+          test "$(jq -r '.packages[0].fileSha256' server.json)" = "$(sha256sum modx3-mcp-1.2.7.mcpb | cut -d' ' -f1)"
+          gh release view v1.2.7 --repo rumata-estor/modx3-mcp --json tagName,isDraft,isPrerelease,assets > release.json
+          jq -e '.tagName=="v1.2.7" and (.isDraft|not) and (.isPrerelease|not)' release.json
+          for asset in modx3-mcp-1.2.7.mcpb MCPB-SHA256SUMS; do
+            if jq -e --arg asset "$asset" '.assets[] | select(.name==$asset)' release.json >/dev/null; then
+              mkdir -p existing
+              gh release download v1.2.7 --repo rumata-estor/modx3-mcp --pattern "$asset" --dir existing
+              cmp "$asset" "existing/$asset"
+            else
+              gh release upload v1.2.7 "$asset" --repo rumata-estor/modx3-mcp
+            fi
+          done
+          curl -fsSL --retry 5 https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb -o remote.mcpb
+          cmp modx3-mcp-1.2.7.mcpb remote.mcpb
+      - name: Install pinned publisher and publish via GitHub OIDC
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz -o "$RUNNER_TEMP/publisher.tgz"
+          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  $RUNNER_TEMP/publisher.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/publisher.tgz" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish dist/server.json
+      - name: Confirm public registry entry
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.rumata-estor%2Fmodx3-mcp' > result.json
+          jq -e '.servers[] | select(.server.name=="io.github.rumata-estor/modx3-mcp" and .server.version=="1.2.7")' result.json
