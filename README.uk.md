@@ -30,7 +30,7 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
 - **MODX 3.x:** [Пакет для MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> Посилання на завантаження вище ведуть до останньої опублікованої версії 1.2.4. Транспортні ZIP 1.2.7 ще не зібрані.
+> Транспортні ZIP-пакети та SHA256SUMS стабільної версії 1.2.7 опубліковано 20 листопада 2026 року: [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 Увійдіть до менеджера MODX та встановіть відповідний ZIP через менеджер пакетів.
 

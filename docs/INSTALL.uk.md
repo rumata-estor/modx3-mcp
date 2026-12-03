@@ -11,7 +11,7 @@ MODX MCP дає змогу стандартному ШІ-клієнту, сум�
 - **MODX 2.8.x:** `modx2mcp-1.2.7-pl.transport.zip`.
 - **MODX 3.x:** `modx3mcp-1.2.7-pl.transport.zip`.
 
-> **Статус:** вихідний код 1.2.7 підготовлено, але транспортні ZIP ще не опубліковано. Для встановлення використовуйте [версію 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4).
+> Транспортні ZIP-пакети та SHA256SUMS стабільної версії 1.2.7 опубліковано 20 листопада 2026 року: [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 Обидва варіанти використовують однаковий публічний контракт інструментів і клієнт Node.js. Завантажте відповідний пакет із [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) або від підтримуваного постачальника пакетів MODX.
 
@@ -54,7 +54,7 @@ https://example.com/assets/components/modxmcp/api.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.4"
+        "github:rumata-estor/modx3-mcp#v1.2.7"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",

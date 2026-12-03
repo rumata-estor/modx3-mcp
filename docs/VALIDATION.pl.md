@@ -1,6 +1,12 @@
-# Weryfikacja wersji 1.2.4 — MODX MCP
+# Walidacja — MODX MCP
 
-## 1.2.5 — source validation
+## Stabilna wersja 1.2.7 (20 listopada 2026 r.)
+
+[Wydanie](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Pomyślna izolowana macierz CI](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Oba pakiety sprawdzono na MODX 2.8.9 (PHP 7.4/8.2) oraz MODX 3.2.4 (PHP 8.2), w tym aktualizację z 1.2.3, zachowanie tokena i spójność metadanych CAS. Aktualizacji z 1.2.4 nie sprawdzano oddzielnie. 199 akcji serwera (83 odczytu, 116 zapisu), 198 publicznych narzędzi MCP; pokrycie rejestru nie dowodzi pełnych testów poszczególnych operacji ani współbieżnych zapisów.
+
+## Walidacja historyczna
+
+### 1.2.5 — source validation
 
 Kontrole kodu 1.2.5 obejmują PHP, zgodność z MODX 2/3 i sześć narzędzi modCategory. Pakiety ZIP 1.2.5 nie zostały jeszcze zweryfikowane przez rzeczywistą instalację.
 

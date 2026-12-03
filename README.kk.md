@@ -30,7 +30,7 @@ MODX негізгі нұсқасына сәйкес көлік пакетін т
 - **MODX 3.x:** [MODX 3 пакеті](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> Жоғарыдағы жүктеу сілтемелері соңғы жарияланған 1.2.4 нұсқасына апарады. 1.2.7 transport ZIP пакеттері әлі құрастырылмаған.
+> 1.2.7 тұрақты нұсқасының transport ZIP пакеттері мен SHA256SUMS 2026 жылғы 20 қарашада жарияланды: [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 MODX басқару панеліне кіріп, сәйкес ZIP файлын пакеттер менеджері арқылы орнатыңыз.
 

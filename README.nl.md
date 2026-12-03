@@ -29,7 +29,7 @@ Kies het transportpakket voor uw MODX-hoofdversie. De MCP-client vereist Node.js
 - **MODX 3.x:** [Pakket voor MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> De downloadlinks hierboven verwijzen naar de laatst gepubliceerde versie 1.2.4. De 1.2.7-transport-ZIPs zijn nog niet gebouwd.
+> De transport-ZIP's en SHA256SUMS van de stabiele versie 1.2.7 zijn sinds 20 november 2026 gepubliceerd: [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 Meld u aan bij MODX Manager en installeer het juiste ZIP-bestand via Pakketbeheer.
 

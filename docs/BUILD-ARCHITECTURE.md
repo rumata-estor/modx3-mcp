@@ -2,9 +2,9 @@
 
 # Build architecture
 
-## Release 1.2.5 source preparation
+## Stable release 1.2.7
 
-Shared category management is implemented once in the modular runtime and included in both platform staging trees. The upcoming packages have separate MODX2MCP / MODX3MCP identities and use the same 199-action server contract (198 public MCP tools). The transport ZIPs must still be built and installed on test sites before publication.
+Shared category management is implemented once in the modular runtime and included in both platform staging trees. The published MODX2MCP / MODX3MCP packages share the 199-action contract (198 public MCP tools). Both [transport ZIPs](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) were built and verified in the [isolated CI matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674).
 
 > User documentation: [installation](INSTALL.md), [capabilities](CAPABILITIES.md), [API reference](API.md), [security](SECURITY.md).
 

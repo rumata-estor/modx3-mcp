@@ -30,7 +30,7 @@ Choisissez l’archive adaptée à la version principale de MODX. Le client MCP 
 - **MODX 3.x:** [Paquet MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> Les liens de téléchargement ci-dessus concernent la dernière version publiée, 1.2.4. Les ZIP de transport 1.2.7 restent à produire.
+> Les ZIP de transport de la version stable 1.2.7 et SHA256SUMS sont publiés depuis le 20 novembre 2026 : [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
 Connectez-vous au gestionnaire MODX et installez le ZIP approprié via la gestion des paquets.
 
