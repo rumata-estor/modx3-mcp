@@ -31,6 +31,16 @@ $packageActionKey = constant($transportClass . '::PACKAGE_ACTION');
 $actionUninstall = constant($transportClass . '::ACTION_UNINSTALL');
 $action = isset($options[$packageActionKey]) ? $options[$packageActionKey] : '';
 
+// RU: Предупреждение в журнале установки, без изменения настроек.
+// EN: Installation console notice without changing settings.
+if ($action === constant($transportClass . '::ACTION_INSTALL')
+    || $action === constant($transportClass . '::ACTION_UPGRADE')) {
+    $warnKey = get_class($modx) . '::LOG_LEVEL_WARN';
+    $warn = defined($warnKey) ? constant($warnKey) : 2;
+    $modx->log($warn, '[MODX MCP 1.2.8 IMPORTANT] If you use the Node MCP bridge, update the MODX MCP client to the matching release and restart your MCP application. Do not update Node.js itself just for this change or rotate the API token. Older clients may still read but writes without fresh CAS preconditions are refused. Direct HTTP users must update their write requests, not install Node.js. https://github.com/rumata-estor/modx3-mcp/releases');
+    $modx->log($warn, '[MODX MCP 1.2.8 ВАЖНО] Если вы используете Node-мост, обновите именно клиент MODX MCP до соответствующей версии и перезапустите MCP-приложение. Обновлять сам Node.js или менять API-токен только ради этого не нужно. Старые клиенты могут читать данные, но запись без актуальных CAS-предусловий запрещена. При прямом HTTP-подключении обновите формат запросов записи; Node.js устанавливать не нужно.');
+}
+
 if ($action === $actionUninstall) {
     $versionData = method_exists($modx, 'getVersionData') ? $modx->getVersionData() : array();
     $isModx3 = isset($versionData['version']) && (int)$versionData['version'] >= 3;

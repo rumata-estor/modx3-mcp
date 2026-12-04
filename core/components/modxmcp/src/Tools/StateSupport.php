@@ -999,6 +999,7 @@ class StateSupport
                 'CAS_REQUIRED: mutation ' . $action
                 . ' requires observed_site_revision, strict_site_revision=true'
                 . ' and read_set from a prior MCP state read.'
+                . ' No changes made. If using an older Node MCP bridge, update the MODX MCP client to the matching release and restart your MCP application. Direct HTTP clients must send fresh CAS preconditions. Do not disable protection. https://github.com/rumata-estor/modx3-mcp/releases'
             );
         }
         $observed = $raw['observed_site_revision'];

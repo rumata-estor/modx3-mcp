@@ -54,3 +54,8 @@ class ThrowingDiagnosticLog {
 }
 ErrorCatalog::safeLog(new ThrowingDiagnosticLog(), 3, 'MCP safe log');
 echo 'ERROR_CATALOG_SAFE_RU_OK cases=' . count($cases) . PHP_EOL;
+
+$upgrade=ErrorCatalog::fields('CAS_REQUIRED: missing preconditions');
+checkError(strpos($upgrade['next_action_ru'],'обновите клиент MODX MCP')!==false,'client upgrade guidance');
+checkError(strpos($upgrade['next_action_ru'],'get_site_state')!==false,'fresh state guidance');
+checkError($upgrade['outcome']==='not_applied','unchanged CAS refusal outcome');
