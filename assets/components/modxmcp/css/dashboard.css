@@ -64,3 +64,8 @@
 .modxmcp-ui::-webkit-scrollbar{width:11px}
 .modxmcp-ui::-webkit-scrollbar-thumb{border-radius:8px;border:2px solid #f3f6f8;background:#aabac7}
 .modxmcp-ui::-webkit-scrollbar-track{background:#f3f6f8}
+
+.modxmcp-ui .mcp-upgrade-notice{margin:0 0 24px;padding:16px 20px;border:1px solid #d3a13a;border-left:5px solid #b77912;border-radius:8px;background:#fff8df;color:#513c16;overflow-wrap:anywhere}
+.modxmcp-ui .mcp-upgrade-notice h3{margin:0 0 7px;font-size:18px;font-weight:700;color:#513c16}
+.modxmcp-ui .mcp-upgrade-notice p{margin:0 0 8px}
+.modxmcp-ui .mcp-upgrade-notice a{color:#694700;text-decoration:underline;font-weight:600}

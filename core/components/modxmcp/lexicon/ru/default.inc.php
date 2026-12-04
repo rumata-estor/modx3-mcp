@@ -174,3 +174,7 @@ $_lang['modxmcp_cmp_cap_property_sets'] = 'Наборы свойств элем�
 $_lang['modxmcp_cmp_cap_namespaces'] = 'Пространства имён';
 $_lang['modxmcp_cmp_cap_lexicon'] = 'Управление словарями';
 $_lang['modxmcp_cmp_cap_package_management'] = 'Менеджер пакетов (установка / провайдеры)';
+
+$_lang['modxmcp_cmp_ui_upgrade_title'] = 'Важно: переход на MODX MCP 1.2.8';
+$_lang['modxmcp_cmp_ui_upgrade_body'] = 'Если вы используете Node-мост, обновите именно клиент MODX MCP до соответствующей версии и перезапустите MCP-приложение. Обновлять сам Node.js или менять API-токен только ради этого не нужно. Старые клиенты могут читать данные, но запись без актуальных CAS-предусловий запрещена. При прямом HTTP-подключении обновите формат запросов записи; Node.js устанавливать не нужно.';
+$_lang['modxmcp_cmp_ui_upgrade_link'] = 'Релизы и инструкция обновления';

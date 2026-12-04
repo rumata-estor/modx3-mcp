@@ -40,3 +40,9 @@ for lang in ['ru','en','es','de','fr','uk','kk','nl','pl']:
     for key in labels:
         assert f"'{key}'" in controller, key
 print('MODXMCP_MANAGER_DASHBOARD_CONTRACT_OK',len(labels),'labels, responsive UI, ACL checks, no token in HTML')
+
+assert 'mcp-upgrade-notice' in tpl and tpl.index('mcp-upgrade-notice') < tpl.index('mcp-layout')
+assert '.modxmcp-ui .mcp-upgrade-notice' in css
+for p in ('_build/build.transport.php','_build/platform/modx2/build.transport.php'):
+    assert 'modxmcpTransportUpgradeNotice()' in (root/p).read_text()
+assert 'MODX MCP 1.2.8 IMPORTANT' in (root/'_build/resolvers/resolve.settings.php').read_text()

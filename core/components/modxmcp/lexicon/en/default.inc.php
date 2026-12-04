@@ -174,3 +174,7 @@ $_lang['modxmcp_cmp_cap_property_sets'] = 'Element property sets';
 $_lang['modxmcp_cmp_cap_namespaces'] = 'Namespaces';
 $_lang['modxmcp_cmp_cap_lexicon'] = 'Lexicon management';
 $_lang['modxmcp_cmp_cap_package_management'] = 'Package manager (installation / providers)';
+
+$_lang['modxmcp_cmp_ui_upgrade_title'] = 'Important: updating to MODX MCP 1.2.8';
+$_lang['modxmcp_cmp_ui_upgrade_body'] = 'If you use the Node MCP bridge, update the MODX MCP client to the matching release and restart your MCP application. Do not update Node.js itself just for this change or rotate the API token. Older clients may still read but writes without fresh CAS preconditions are refused. Direct HTTP users must update their write requests, not install Node.js.';
+$_lang['modxmcp_cmp_ui_upgrade_link'] = 'Get the matching release and instructions';
