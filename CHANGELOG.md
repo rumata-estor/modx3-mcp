@@ -38,6 +38,8 @@
 
 ### Contributor fixes — 1.2.8 development
 
+- Migration guide (RU/EN), based on @AgelxNash's proposal [#195](https://github.com/rumata-estor/modx3-mcp/pull/195), updated for the current CAS inventory and recovery guidance. The authorization change is evaluated separately; no runtime change is included.
+
 - Selectively integrated and strengthened @AgelxNash's proposals from PRs #40 and #51–57: protected settings, token redaction, bounded log-tail, static TV/raw-value CAS, setting rename and stable CAS dates. Original Git authorship is preserved for imported code. [Integration record](docs/CONTRIBUTOR-INTEGRATION-1.2.8.ru.md).
 
 ## 1.2.7 (2026-11-20)
