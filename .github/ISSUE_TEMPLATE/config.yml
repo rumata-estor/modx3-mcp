@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately / Сообщить об уязвимости конфиденциально
+    url: https://github.com/rumata-estor/modx3-mcp/security/advisories/new
+    about: Do not disclose vulnerabilities publicly. See the repository SECURITY.md.
+  - name: Discussions / Обсуждения
+    url: https://github.com/rumata-estor/modx3-mcp/discussions
+    about: Questions and non-sensitive beta feedback.
