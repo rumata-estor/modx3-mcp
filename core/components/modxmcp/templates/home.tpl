@@ -13,6 +13,12 @@
         </div>
     </header>
 
+    <section class="mcp-upgrade-notice" aria-labelledby="mcp-upgrade-title">
+        <h3 id="mcp-upgrade-title">{$l.ui_upgrade_title|escape:'html'}</h3>
+        <p>{$l.ui_upgrade_body|escape:'html'}</p>
+        <a href="https://github.com/rumata-estor/modx3-mcp/releases" target="_blank" rel="noopener noreferrer">{$l.ui_upgrade_link|escape:'html'}</a>
+    </section>
+
     <div class="mcp-layout">
         <div class="mcp-column">
             <section class="mcp-panel" aria-labelledby="mcp-connect-title">

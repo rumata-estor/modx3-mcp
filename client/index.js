@@ -2810,10 +2810,11 @@ async function checkServerSkew() {
     if (clientConfigError) return;
     const r = await axios.get(MODX_SITE_URL, { timeout: 5000, maxRedirects: 0 });
     const serverVersion = r.data && r.data.version;
-    if (serverVersion && serverVersion !== "unknown" && serverVersion !== pkgInfo.version) {
+    if (serverVersion && serverVersion !== "unknown" && serverVersion !== String(pkgInfo.version).split("-")[0]) {
       console.error(
         `modxMCP: version skew — client v${pkgInfo.version}, server v${serverVersion}. ` +
-          `Update whichever is behind (client: git pull / npm; server: install the matching transport package).`,
+          `Update the older MODX MCP client or server to matching releases and restart the MCP application. ` +
+          `Node.js itself and your API token do not need changing just for this update. https://github.com/rumata-estor/modx3-mcp/releases`,
       );
     }
   } catch (e) {

@@ -138,3 +138,6 @@ assert.strictEqual(committed.outcome,"partial");
 assert.strictEqual(committed.retry_policy,"verify_before_retry");
 assert(presenter.display(committed).includes("Коммит базы данных подтверждён"));
 console.log("MCP_ERROR_PRESENTER_RU_OK gates="+refs.length+" cases="+(cases.length+5));
+
+assert(presenter.display(legacy).includes("обновите клиент MODX MCP"));
+assert(presenter.display(legacy).includes("get_site_state"));

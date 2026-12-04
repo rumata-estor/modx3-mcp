@@ -72,3 +72,13 @@ function modxmcpTransportDocumentation($markdown, $documentPath)
         (string) $markdown
     );
 }
+
+// RU: Видимое предупреждение в начале README установщика.
+// EN: Put the compatibility notice first in the package installer README.
+function modxmcpTransportUpgradeNotice()
+{
+    return "## IMPORTANT / ВАЖНО — MODX MCP 1.2.8\n\n"
+        . "If you use the Node MCP bridge, update the MODX MCP client to the matching release and restart your MCP application. Do not update Node.js itself just for this change or rotate the API token. Older clients may still read but writes without fresh CAS preconditions are refused. Direct HTTP users must update their write requests, not install Node.js.\n\n"
+        . "Если вы используете Node-мост, обновите именно клиент MODX MCP до соответствующей версии и перезапустите MCP-приложение. Обновлять сам Node.js или менять API-токен только ради этого не нужно. Старые клиенты могут читать данные, но запись без актуальных CAS-предусловий запрещена. При прямом HTTP-подключении обновите формат запросов записи; Node.js устанавливать не нужно.\n\n"
+        . "[Matching release and upgrade instructions / Релиз и инструкция](https://github.com/rumata-estor/modx3-mcp/releases)\n\n";
+}

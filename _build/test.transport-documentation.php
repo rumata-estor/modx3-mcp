@@ -68,3 +68,8 @@ try {
     // expected
 }
 echo "TRANSPORT_DOCS_TEST_OK\n";
+
+$notice=modxmcpTransportUpgradeNotice();
+checkTransportDocs(strpos($notice,'IMPORTANT / ВАЖНО')!==false,'bilingual upgrade notice');
+checkTransportDocs(strpos($notice,'restart your MCP application')!==false,'restart guidance');
+checkTransportDocs(strpos($notice,'Node.js устанавливать не нужно')!==false,'direct HTTP guidance');

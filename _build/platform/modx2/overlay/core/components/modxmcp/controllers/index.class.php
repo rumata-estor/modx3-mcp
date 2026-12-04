@@ -115,6 +115,7 @@ class ModxmcpIndexManagerController extends modExtraManagerController {
             'intro', 'endpoint', 'enabled', 'yes', 'no', 'enable_hint', 'token', 'token_set',
             'token_notset', 'auto_static', 'audit_log', 'package_install', 'on', 'off',
             'regenerate', 'new_token', 'settings_hint', 'integrations', 'integrations_intro',
+            'ui_upgrade_title', 'ui_upgrade_body', 'ui_upgrade_link',
             'ui_subtitle', 'ui_enabled', 'ui_disabled', 'ui_connection', 'ui_connection_help',
             'ui_endpoint', 'ui_copy', 'ui_show', 'ui_hide', 'ui_token_help', 'ui_regenerate_help',
             'ui_settings', 'ui_settings_help', 'ui_auto_static_desc', 'ui_audit_desc',

@@ -174,3 +174,7 @@ $_lang['modxmcp_cmp_cap_property_sets'] = 'Элемент қасиеттерін
 $_lang['modxmcp_cmp_cap_namespaces'] = 'Атаулар кеңістіктері';
 $_lang['modxmcp_cmp_cap_lexicon'] = 'Лексикондарды басқару';
 $_lang['modxmcp_cmp_cap_package_management'] = 'Пакеттер менеджері (орнату / провайдерлер)';
+
+$_lang['modxmcp_cmp_ui_upgrade_title'] = 'Маңызды: MODX MCP 1.2.8 нұсқасына жаңарту';
+$_lang['modxmcp_cmp_ui_upgrade_body'] = 'Node MCP көпірін пайдалансаңыз, MODX MCP клиентін сәйкес нұсқаға жаңартып, MCP қолданбасын қайта іске қосыңыз. Осы өзгеріс үшін Node.js немесе API токенін ауыстыру қажет емес. Ескі клиенттер деректерді оқи алады, бірақ өзекті CAS алғышарттарынсыз жазуға рұқсат берілмейді. Тікелей HTTP пайдалансаңыз, жазу сұрауларын жаңартыңыз; Node.js қажет емес.';
+$_lang['modxmcp_cmp_ui_upgrade_link'] = 'Сәйкес нұсқа және нұсқаулық';
