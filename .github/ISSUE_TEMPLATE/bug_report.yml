@@ -1,0 +1,64 @@
+name: Bug report / Сообщение об ошибке
+description: Report a reproducible non-security defect / Обычная воспроизводимая ошибка
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report. Do not include secrets or vulnerability details.**
+        For security issues use [private reporting](https://github.com/rumata-estor/modx3-mcp/security/advisories/new).
+        **Публичный отчёт. Не публикуйте токены, пароли, персональные данные или сведения об уязвимости.**
+  - type: input
+    id: component
+    attributes:
+      label: MODX MCP component version / Версия компонента
+      placeholder: "1.2.7-pl"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client version and host / Версия клиента и MCP-хост
+      placeholder: "1.2.7, Node.js, MCP host"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: MODX, PHP, Node.js versions / Версии окружения
+      placeholder: "MODX 3.2.4-pl, PHP 8.2, Node.js 22"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      description: Use a disposable test site for write operations. / Для записей используйте тестовый сайт.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / Фактический результат
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostics / Очищенная диагностика
+      description: Remove secrets, customer data, private URLs, and vulnerability details.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before submitting / Перед отправкой
+      options:
+        - label: This is not a security vulnerability report, and I have removed secrets and sensitive data. / Это не отчёт об уязвимости; секреты и чувствительные данные удалены.
+          required: true

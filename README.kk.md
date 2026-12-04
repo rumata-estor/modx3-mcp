@@ -4,6 +4,8 @@
 
 [Ресми MCP тізілімі](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB клиенті 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
 
+**[Қате туралы хабарлау](docs/COMMUNITY.md#bug-reports) · [Осалдық туралы хабарлау](SECURITY.md) · [Бета-тестілеу](docs/BETA-TESTING.md)**
+
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
 
 **MODX MCP 1.2.7 · MODX Revolution 2.8.x / 3.x · 199 / 198**
