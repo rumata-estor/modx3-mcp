@@ -8,7 +8,7 @@ name: Test MODX MCP Beta 5 transport lifecycle (disposable)
 on:
   workflow_dispatch:
   push:
-    branches: ['test/128-transport-history-uninstall-20261128']
+    branches: ['test/128-transport-history-uninstall-20261128', 'test/128-pr195-auth-mode-20261204']
 
 permissions:
   contents: read
@@ -206,6 +206,11 @@ jobs:
           cp "$archive" "$RUNNER_TEMP/beta5-lifecycle.transport.zip"
           sha256sum "$RUNNER_TEMP/beta5-lifecycle.transport.zip"
           php _build/test.ci-beta5-package-lifecycle.php installed
+          # RU: Проверка #195: обычное обновление и повторная установка без uninstall.
+          # EN: Verify #195: upgrade and in-place reinstall preserve authorization.
+          php _build/test.ci-pr195-auth-mode.php enable
+          php "$RUNNER_TEMP/stage-128/_build/install.transport.php" --signature="$sig"
+          php _build/test.ci-pr195-auth-mode.php verify
           cmp core/components/modxmcp/src/Core/Connector.php "$RUNNER_TEMP/modx-site/core/components/modxmcp/src/Core/Connector.php"
           cmp core/components/modxmcp/src/Tools/PropertySetValidation.php "$RUNNER_TEMP/modx-site/core/components/modxmcp/src/Tools/PropertySetValidation.php"
           php "$RUNNER_TEMP/stage-128/_build/install.transport.php" --signature="$sig" --action=uninstall
