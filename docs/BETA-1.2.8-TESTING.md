@@ -32,6 +32,13 @@ A MODX Manager change or external writer **can still race** after the final chec
 
 See the [migration guide from 1.2.7](MIGRATION-1.2.8.en.md).
 
+## Candidate verification — 2026-12-04
+
+The three verified artifacts were built from `7099d4a9d24d54af49b7e859f0dd579dcbd3999c`: [build 3/3](https://github.com/rumata-estor/modx3-mcp/actions/runs/47279174440), including authentic 1.2.7 upgrades on MODX 2.8.9 and 3.2.4 / PHP 8.2. [CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47278218469) tested the identical Git tree. [Node audit and smoke 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47277178504) tested Windows/Linux with Node 18/22 on the dependency fix. The [earlier lifecycle 3/3](https://github.com/rumata-estor/modx3-mcp/actions/runs/47276194833) and [November 28 matrix 12/12](https://github.com/rumata-estor/modx3-mcp/actions/runs/46168023741) apply to earlier commits. A [full matrix rerun](https://github.com/rumata-estor/modx3-mcp/actions/runs/47382207898) was started on the exact artifact source; verify its final result before publication.
+
+Before public prerelease: verify each archive's SHA256 and SOURCE_COMMIT, test on authorized non-production MODX 2/3 installations, check Manager upgrade notices, client read/write compatibility and stale refusal, current-package uninstall/reinstall, and recovery from validated file/database backups. Installing the old ZIP over Beta is not a proven downgrade. A separate final security review is not confirmed. Publication requires maintainer approval.
+
+
 ## Test sequence
 
 1. Clone a disposable MODX 2 or MODX 3 installation; back up both database and files. Never begin on production.
@@ -48,6 +55,8 @@ ACL-index migration may require deliberate administrator action on older install
 ### Component read security gate (FINDING-006)
 
 On a disposable installation, read a regular component file with `modx_read_component_file` and then attempt to read a symlink below that root pointing outside. The symlink must refuse without revealing content. **Ordinary reads must still work when Python 3 is unavailable and PHP `proc_open` is disabled.** An admin-configured trusted root may itself be a symlink if it resolves to an allowed component directory. Local hostile path replacement remains a documented non-atomic TOCTOU risk.
+
+Share actual experience, positive or negative, via [user feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml) or [Discussions](https://github.com/rumata-estor/modx3-mcp/discussions). Suspected vulnerabilities must be reported [privately](https://github.com/rumata-estor/modx3-mcp/security/advisories/new); if unavailable, request a private channel without disclosing details.
 
 Report observations in [GitHub Issues](https://github.com/rumata-estor/modx3-mcp/issues) with MODX/PHP versions, package, source commit, action, error code and a sanitized reproduction. Do **not** publish API tokens, private keys, personal records, or unredacted logs.
 
