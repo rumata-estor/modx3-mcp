@@ -30,6 +30,8 @@ This Beta strengthens mandatory CAS, conflict detection on TV writes, verified m
 
 A MODX Manager change or external writer **can still race** after the final check. A media source that cannot provide verifiable content fails closed. A protected site should keep its independent backup strategy. Treat `MUTATION_OUTCOME_UNCERTAIN` as an unknown outcome requiring explicit review — never retry or compensate blindly. `MANUAL_REVIEW_REQUIRED` means the operation was refused before the hazardous write.
 
+See the [migration guide from 1.2.7](MIGRATION-1.2.8.en.md).
+
 ## Test sequence
 
 1. Clone a disposable MODX 2 or MODX 3 installation; back up both database and files. Never begin on production.
