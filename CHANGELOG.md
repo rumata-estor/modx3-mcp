@@ -4,6 +4,8 @@
 
 ## Unreleased (1.2.8 isolated branch — NOT a release)
 
+- **Node dependency security:** pin transitive `cross-spawn` to 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f); leave SDK and PHP runtime unchanged. Windows/Linux compatibility and audit are release gates.
+
 - **Ordinary PHP hosting compatibility / FINDING-006:** `read_component_file` no longer spawns Python 3 or needs `proc_open`. PHP checks path segments, compares the opened `fstat` with expected `lstat`, and rechecks after bounded reads; symlinks below the resolved trusted root are rejected. Detected swaps return `MANUAL_REVIEW_REQUIRED`. Unlike `openat(O_NOFOLLOW)`, this is explicitly **best-effort mitigation with residual TOCTOU**, not atomic protection. Removed the server Python helper and added negative/race regressions.
 - **Operation ledger (FINDING-007):** corrected a stale comment: `MutationOperationGate` already connects the ledger to the dispatcher, but it remains opt-in and requires protected signed authorization and a provisioned table.
 - **Node dependencies:** pinned audited `@modelcontextprotocol/sdk 1.32.2` and `axios 1.21.1` in a reproducible committed `package-lock.json`. CI now checks production dependencies for advisories, instead of relying on the ephemeral Beta artifact to repair the graph.
