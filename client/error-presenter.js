@@ -7,6 +7,7 @@ const crypto = require("crypto");
 const SAFE_CODES = new Set([
   "AUTH_DENIED", "CAS_REQUIRED", "STALE_STATE", "MANUAL_REVIEW_REQUIRED", "MUTATION_OUTCOME_UNCERTAIN",
   "CAS_SNAPSHOT_INVALID", "CAS_SELECTOR_INVALID", "CAS_TARGET_INCOMPLETE", "CAS_LOCK_UNAVAILABLE",
+  "CAS_RUNTIME_REQUIRED", "INVALID_INPUT", "NOT_FOUND", "OPERATION_JOURNAL_DENIED", "OPERATION_JOURNAL_UNAVAILABLE", "OPERATION_REPLAY_BLOCKED", "CAPABILITY_DISABLED", "SERVICE_USER_INVALID", "OPTIONAL_ADDON_UNAVAILABLE",
   "SECURE_STATIC_IO_UNAVAILABLE", "STATIC_READ_FAILED", "ACL_INDEX_REQUIRED",
   "PROJECT_BUSY", "BACKUP_FAILED", "HTTPS_REQUIRED", "METHOD_NOT_ALLOWED",
   "MCP_DISABLED", "IP_NOT_ALLOWED", "UNAUTHORIZED", "PAYLOAD_TOO_LARGE",
@@ -47,6 +48,42 @@ const FALLBACK = {
   CAS_LOCK_UNAVAILABLE: ["Не удалось получить общую блокировку сайта.",
     "База данных не подтвердила получение защитной блокировки. Возможно, выполняется другая операция или блокировка недоступна.",
     "Повторите чтение состояния после завершения другой операции. Если ошибка сохраняется, попросите администратора проверить поддержку и доступность блокировок базы данных. Не отключайте защиту.",
+    "not_applied", "after_admin_check"],
+  CAS_RUNTIME_REQUIRED: ["Запрошенный инструмент недоступен.",
+    "Компонент не смог найти защищённый обработчик операции или загрузить внутренний модуль.",
+    "Агенту нужно проверить список доступных инструментов. Если нужный инструмент должен быть доступен, попросите администратора проверить установку компонента. Не используйте обходные пути.",
+    "not_applied", "after_admin_check"],
+  INVALID_INPUT: ["Неверные параметры запроса.",
+    "Проверка параметров операции не пройдена.",
+    "Агенту нужно сверить обязательные поля, типы и допустимые значения со схемой инструмента.",
+    "not_applied", "after_client_fix"],
+  NOT_FOUND: ["Запрошенный объект недоступен.",
+    "Не удалось найти один из объектов, необходимых для операции.",
+    "Агенту нужно перечитать список объектов и проверить идентификаторы. Перед изменением согласуйте актуальную цель.",
+    "not_applied", "after_review"],
+  OPERATION_JOURNAL_DENIED: ["Повторяемая операция не авторизована.",
+    "Для использования идентификатора операции требуется независимая подписанная авторизация.",
+    "Попросите администратора проверить разрешённый сценарий. Не удаляйте идентификатор операции для обхода защиты.",
+    "not_applied", "after_authorization"],
+  OPERATION_JOURNAL_UNAVAILABLE: ["Не удалось зарегистрировать операцию.",
+    "Журнал операций выключен, недоступен или не подтвердил резервирование. Запись не запущена.",
+    "Попросите администратора проверить конфигурацию и доступность журнала. Не обходите журнал и не повторяйте запрос вслепую.",
+    "not_applied", "after_admin_check"],
+  OPERATION_REPLAY_BLOCKED: ["Повтор операции заблокирован.",
+    "Эта операция уже зарегистрирована. Результат предыдущего выполнения может быть неизвестен.",
+    "Проверьте фактическое состояние затронутых объектов. Не повторяйте запись и не меняйте идентификатор для обхода защиты.",
+    "unknown", "verify_before_retry"],
+  CAPABILITY_DISABLED: ["Эта возможность отключена администратором.",
+    "Запрошенная группа инструментов запрещена настройками компонента.",
+    "Попросите администратора проверить, разрешена ли эта операция. Не включайте возможности самостоятельно.",
+    "not_applied", "after_admin_check"],
+  SERVICE_USER_INVALID: ["Компонент не может выбрать служебного пользователя.",
+    "Настроенный служебный пользователь отсутствует, неактивен или не соответствует требованиям доступа.",
+    "Попросите администратора проверить настройку modxmcp.service_user_id и состояние разрешённой учётной записи.",
+    "not_applied", "after_admin_check"],
+  OPTIONAL_ADDON_UNAVAILABLE: ["Необходимое дополнение MODX недоступно.",
+    "Компонент не нашёл обязательные файлы интеграции для этой операции.",
+    "Агенту нужно проверить наличие поддерживаемого дополнения. При необходимости попросите администратора проверить установку и совместимость.",
     "not_applied", "after_admin_check"],
   STALE_STATE: ["Данные изменились после предыдущего чтения.",
     "Сохранённый снимок устарел.",
@@ -177,7 +214,7 @@ function safeCode(raw) {
 }
 function legacyCode(text) {
   if (typeof text !== "string") return null;
-  if (text.startsWith("STALE_STATE {")) return "STALE_STATE";
+  if (/^STALE_STATE(?: |$)/.test(text)) return "STALE_STATE";
   const match = /^([A-Z][A-Z0-9_]{2,63}):/.exec(text);
   if (match) {
     if (match[1] === "CAS_CONFLICT" || match[1] === "STALE_REVISION") return "STALE_STATE";
@@ -240,7 +277,7 @@ function fromHttp(body, status, operation, isReadOnly = false) {
     result.outcome = "partial";
     result.retry_policy = "verify_before_retry";
   }
-  if (isReadOnly && result.outcome === "unknown") {
+  if (isReadOnly && result.outcome === "unknown" && code !== "OPERATION_REPLAY_BLOCKED") {
     // RU: Запрос чтения не мог сам внести запись.
     // EN: Read-only HTTP calls must not suggest that this call wrote data.
     result.outcome = "not_applied";

@@ -49,13 +49,13 @@ trait Connector
         if ($configuredId > 0) {
             $user = $this->modx->getObject($userClass, ['id' => $configuredId]);
             if (!$user) {
-                throw new ModxMCPClientException("Service user not found: {$configuredId}.");
+                throw new ModxMCPClientException("SERVICE_USER_INVALID: Service user not found: {$configuredId}.");
             }
             if (!$user->get('active')) {
-                throw new ModxMCPClientException("Service user is inactive: {$configuredId}.");
+                throw new ModxMCPClientException("SERVICE_USER_INVALID: Service user is inactive: {$configuredId}.");
             }
             if (!$user->get('sudo')) {
-                throw new ModxMCPClientException("Service user is not sudo: {$configuredId}.");
+                throw new ModxMCPClientException("SERVICE_USER_INVALID: Service user is not sudo: {$configuredId}.");
             }
             return $user;
         }
@@ -68,7 +68,7 @@ trait Connector
 
         if (!$user) {
             throw new ModxMCPClientException(
-                'No active sudo MODX user found. Set modxmcp.service_user_id to an active manager user ID.'
+                'SERVICE_USER_INVALID: No active sudo MODX user found. Set modxmcp.service_user_id to an active manager user ID.'
             );
         }
 

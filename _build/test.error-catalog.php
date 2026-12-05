@@ -15,6 +15,15 @@ $cases = array(
     array('CAS_SELECTOR_INVALID: password=SUPER_SECRET', 'CAS_SELECTOR_INVALID', 'not_applied', 'after_client_fix'),
     array('CAS_TARGET_INCOMPLETE: password=SUPER_SECRET', 'CAS_TARGET_INCOMPLETE', 'not_applied', 'after_client_fix'),
     array('CAS_LOCK_UNAVAILABLE: password=SUPER_SECRET', 'CAS_LOCK_UNAVAILABLE', 'not_applied', 'after_admin_check'),
+    array('CAS_RUNTIME_REQUIRED: password=SUPER_SECRET', 'CAS_RUNTIME_REQUIRED', 'not_applied', 'after_admin_check'),
+    array('INVALID_INPUT: password=SUPER_SECRET', 'INVALID_INPUT', 'not_applied', 'after_client_fix'),
+    array('NOT_FOUND: password=SUPER_SECRET', 'NOT_FOUND', 'not_applied', 'after_review'),
+    array('OPERATION_JOURNAL_DENIED: password=SUPER_SECRET', 'OPERATION_JOURNAL_DENIED', 'not_applied', 'after_authorization'),
+    array('OPERATION_JOURNAL_UNAVAILABLE: password=SUPER_SECRET', 'OPERATION_JOURNAL_UNAVAILABLE', 'not_applied', 'after_admin_check'),
+    array('OPERATION_REPLAY_BLOCKED: password=SUPER_SECRET', 'OPERATION_REPLAY_BLOCKED', 'unknown', 'verify_before_retry'),
+    array('CAPABILITY_DISABLED: password=SUPER_SECRET', 'CAPABILITY_DISABLED', 'not_applied', 'after_admin_check'),
+    array('SERVICE_USER_INVALID: password=SUPER_SECRET', 'SERVICE_USER_INVALID', 'not_applied', 'after_admin_check'),
+    array('OPTIONAL_ADDON_UNAVAILABLE: password=SUPER_SECRET', 'OPTIONAL_ADDON_UNAVAILABLE', 'not_applied', 'after_admin_check'),
     array(\ModxMcp\Security\MutationOutcomeGuard::POST_COMMIT_MESSAGE,
         'MUTATION_OUTCOME_UNCERTAIN', 'unknown', 'verify_before_retry'),
     array('TV_RENDERING_DISABLED: raw only', 'TV_RENDERING_DISABLED', 'not_applied', 'after_admin_check'),
@@ -24,6 +33,7 @@ $cases = array(
     array('CAS_REQUIRED: revision required', 'CAS_REQUIRED', 'not_applied', 'after_refresh'),
     array('AUTH_DENIED: no permission', 'AUTH_DENIED', 'not_applied', 'after_authorization'),
     array('STALE_STATE {"status":"STALE_STATE","reason":"target_changed"}', 'STALE_STATE', 'not_applied', 'after_review'),
+    array('STALE_STATE group disappeared.', 'STALE_STATE', 'not_applied', 'after_review'),
     array('STALE_STATE: changed', 'STALE_STATE', 'not_applied', 'after_review'),
     array('MUTATION_OUTCOME_UNCERTAIN: failure', 'MUTATION_OUTCOME_UNCERTAIN', 'unknown', 'verify_before_retry'),
     array('SECURE_STATIC_IO_UNAVAILABLE: refuse', 'SECURE_STATIC_IO_UNAVAILABLE', 'unknown', 'after_admin_check'),
@@ -64,3 +74,42 @@ $upgrade=ErrorCatalog::fields('CAS_REQUIRED: missing preconditions');
 checkError(strpos($upgrade['next_action_ru'],'обновите клиент MODX MCP')!==false,'client upgrade guidance');
 checkError(strpos($upgrade['next_action_ru'],'get_site_state')!==false,'fresh state guidance');
 checkError($upgrade['outcome']==='not_applied','unchanged CAS refusal outcome');
+
+// RU: Проверить реальные запреты до обращения к базе и внешним процессорам.
+// EN: Exercise first-party denial paths before any DB or processor dispatch.
+$src = dirname(__DIR__).'/core/components/modxmcp/src/';
+require_once $src.'Tools/ToolInterface.php';
+require_once $src.'Tools/PackageInstallTool.php';
+require_once $src.'Tools/PackageUninstallTool.php';
+require_once $src.'Tools/StateSupport.php';
+require_once $src.'Security/MutationOperationGate.php';
+class DiagnosticMissingAddonContext {
+    public function modx() {return $this;}
+    public function getOption($key,$options=null,$default=null) {
+        return $key === 'core_path' ? sys_get_temp_dir().'/modxmcp-no-addon-'.str_repeat('f',32).'/' : $default;
+    }
+}
+$executed = 0;
+$realDenials = array(
+    array('INVALID_INPUT', function() { \ModxMcp\Tools\PackageInstallTool::validateInput(array()); }),
+    array('INVALID_INPUT', function() { \ModxMcp\Tools\PackageUninstallTool::validateInput(array()); }),
+    array('OPTIONAL_ADDON_UNAVAILABLE', function() {
+        \ModxMcp\Tools\StateSupport::requireOptionalAddonPath(new DiagnosticMissingAddonContext(), 'migx_create_config');
+    }),
+    array('OPERATION_JOURNAL_DENIED', function() use (&$executed) {
+        \ModxMcp\Security\MutationOperationGate::dispatch(null,'update_element','chunk',array(),'fixture',false,
+            function() use (&$executed) { $executed++; });
+    }),
+);
+foreach ($realDenials as $case) {
+    $caught = false;
+    try {$case[1]();}
+    catch (ModxMCPClientException $e) {
+        $fields = ErrorCatalog::fields($e->getMessage());
+        checkError($fields['code'] === $case[0] && $fields['outcome'] === 'not_applied', $case[0].' actual guard');
+        $caught = true;
+    }
+    checkError($caught, $case[0].' actual guard did not refuse');
+}
+checkError($executed === 0, 'journal denial executed callback');
+echo 'KNOWN_REFUSAL_ACTUAL_GUARDS_OK cases='.count($realDenials).PHP_EOL;

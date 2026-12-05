@@ -276,7 +276,7 @@ final class CapabilityService
         if (!isset($map[$action])) { return; }
         $disabled = self::disabledGroups($modx);
         if (isset($disabled[$map[$action]])) {
-            throw new \ModxMCPClientException("Возможность '{$map[$action]}' выключена в modxMCP — включите её в админке: Дополнения → modxMCP. (Capability '{$map[$action]}' is disabled; enable it in Components > modxMCP.)");
+            throw new \ModxMCPClientException("CAPABILITY_DISABLED: Возможность '{$map[$action]}' выключена в modxMCP. Обратитесь к администратору. (Capability '{$map[$action]}' is disabled; ask the administrator.)");
         }
     }
 

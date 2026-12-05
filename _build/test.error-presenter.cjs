@@ -5,6 +5,15 @@
 const assert = require("assert");
 const presenter = require("../client/error-presenter");
 const cases = [
+  { code: "CAS_RUNTIME_REQUIRED", outcome: "not_applied", retry_policy: "after_admin_check" },
+  { code: "INVALID_INPUT", outcome: "not_applied", retry_policy: "after_client_fix" },
+  { code: "NOT_FOUND", outcome: "not_applied", retry_policy: "after_review" },
+  { code: "OPERATION_JOURNAL_DENIED", outcome: "not_applied", retry_policy: "after_authorization" },
+  { code: "OPERATION_JOURNAL_UNAVAILABLE", outcome: "not_applied", retry_policy: "after_admin_check" },
+  { code: "OPERATION_REPLAY_BLOCKED", outcome: "unknown", retry_policy: "verify_before_retry" },
+  { code: "CAPABILITY_DISABLED", outcome: "not_applied", retry_policy: "after_admin_check" },
+  { code: "SERVICE_USER_INVALID", outcome: "not_applied", retry_policy: "after_admin_check" },
+  { code: "OPTIONAL_ADDON_UNAVAILABLE", outcome: "not_applied", retry_policy: "after_admin_check" },
   { code: "CAS_SNAPSHOT_INVALID", outcome: "not_applied", retry_policy: "after_client_fix" },
   { code: "CAS_SELECTOR_INVALID", outcome: "not_applied", retry_policy: "after_client_fix" },
   { code: "CAS_TARGET_INCOMPLETE", outcome: "not_applied", retry_policy: "after_client_fix" },
@@ -149,3 +158,10 @@ console.log("MCP_ERROR_PRESENTER_RU_OK gates="+refs.length+" cases="+(cases.leng
 
 assert(presenter.display(legacy).includes("обновите клиент MODX MCP"));
 assert(presenter.display(legacy).includes("get_site_state"));
+
+const replayRead = presenter.fromHttp({code:"OPERATION_REPLAY_BLOCKED",outcome:"not_applied",retry_policy:"after_refresh"},400,"get_site_state",true);
+assert.strictEqual(replayRead.outcome,"unknown");
+assert.strictEqual(replayRead.retry_policy,"verify_before_retry");
+const staleLegacy = presenter.fromHttp({error:"STALE_STATE group disappeared."},400,"update_user_group");
+assert.strictEqual(staleLegacy.code,"STALE_STATE");
+assert.strictEqual(staleLegacy.outcome,"not_applied");
