@@ -4,6 +4,20 @@
 
 ## Unreleased
 
+## 1.2.8 (release candidate — not published)
+
+- Refresh ClientConfig caches after mutations, including context-specific values.
+- Preserve resource flags (richtext, searchable, cacheable) on unrelated updates.
+- Refresh the affected context settings cache after context-setting mutations.
+- Validate ClientConfig context values before saving.
+- Mask credential-like system setting values in MCP responses.
+- Apply the same name-based masking to context settings and ClientConfig responses; preserve ordinary values and stored credentials.
+- Validate positive integer product-link identifiers before invoking miniShop2 processors.
+- Validate media file and folder paths and names; reject an unsupported folder creation path field instead of creating a folder at the source root.
+- Retain the previous API contract, package identities, settings and installer. Preserve MODX 2 PHP syntax compatibility.
+
+Validation: combined regression passed on disposable MODX 2.8.9 and 3.2.4 (594 checks per platform, including unit tests). Native miniShop2 product-link lifecycle, custom media sources and manual acceptance remain unverified. No mathematical security guarantee is claimed; masking depends on recognized setting names and path validation is not a guarantee against filesystem races. Report unexpected behavior through GitHub Issues.
+
 ## 1.2.7 (2026-11-20)
 
 - Incorporate the already prepared 1.2.5 modCategory management and its validated support for MODX 2 and MODX 3.
