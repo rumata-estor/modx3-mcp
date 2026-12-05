@@ -25,6 +25,7 @@ class ClientConfigSettingCreateTool implements ToolInterface
             );
         }
         $setting = $context->modx()->newObject('cgSetting');
+        ClientConfigSupport::validateContextValues($data);
         ClientConfigSupport::applyFields($setting, $data);
         if (!$setting->save()) {
             throw new \ModxMCPClientException(

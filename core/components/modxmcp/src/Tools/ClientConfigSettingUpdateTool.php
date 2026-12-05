@@ -16,6 +16,7 @@ class ClientConfigSettingUpdateTool implements ToolInterface
                 'ClientConfig setting not found.'
             );
         }
+        ClientConfigSupport::validateContextValues($data);
         ClientConfigSupport::applyFields($setting, $data);
         if (!$setting->save()) {
             throw new \ModxMCPClientException(

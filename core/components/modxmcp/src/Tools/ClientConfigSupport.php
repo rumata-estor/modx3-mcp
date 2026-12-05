@@ -68,6 +68,24 @@ class ClientConfigSupport
         }
     }
 
+    public static function validateContextValues(array $data)
+    {
+        if (!array_key_exists('context_values', $data)) { return; }
+        if (!is_array($data['context_values'])) {
+            throw new \ModxMCPClientException('context_values must be an object/map.');
+        }
+        foreach ($data['context_values'] as $contextKey => $value) {
+            if (!is_string($contextKey) || $contextKey === '') {
+                throw new \ModxMCPClientException('Invalid ClientConfig context key.');
+            }
+            if ($value !== null && !is_scalar($value)) {
+                throw new \ModxMCPClientException(
+                    'ClientConfig context value must be scalar or null.'
+                );
+            }
+        }
+    }
+
     public static function applyContextValues($context, $setting, array $data)
     {
         if (!array_key_exists('context_values', $data)) {
