@@ -23,7 +23,9 @@ $package=$is2?'transport.modTransportPackage':$ns.'Transport\\modTransportPackag
 $prefix=$is2?'modx2mcp':'modx3mcp';
 $baseline=getenv('BETA5_BASELINE')?:'1.2.7';
 if(!in_array($baseline,array('1.2.4','1.2.7'),true))exit(3);
-$beta=$prefix.'-1.2.8-beta5';$old=$prefix.'-'.$baseline.'-pl';
+$beta=$prefix.'-1.2.8-beta5';$oldBase=$prefix.'-'.$baseline.'-pl';
+$providerFixture=getenv('BETA5_PROVIDER_FIXTURE')==='1';
+$old=$oldBase.($providerFixture?'-2':'');
 $manifest=$temp.'/beta5-lifecycle-fixture.json';$mode=$argv[1]??'';
 function lcCheck($ok,$label){if(!$ok)throw new RuntimeException('BETA5_LIFECYCLE_FAILED: '.$label);}
 function lcRead($modx,$class,$criteria,array $fields){
@@ -92,10 +94,38 @@ $saved=json_decode(file_get_contents($manifest),true,512,JSON_THROW_ON_ERROR);
 foreach($saved['objects'] as $e)lcCheck(lcRead($modx,$e['class'],$e['criteria'],$e['fields'])===$e['state'],
     'unrelated data changed: '.$e['class']);
 if($mode==='baseline'){
+    if($providerFixture){
+        // Reproduce provider metadata observed on the real host, without network
+        // access or claiming this locally built archive is a provider binary.
+        $original=$modx->getObject($package,array('signature'=>$oldBase),false);
+        lcCheck($original && $original->get('installed'),'provider fixture requires real installed baseline');
+        $fields=$original->toArray();
+        $fields['signature']=$old;
+        $fields['source']=$old.'.transport.zip';
+        $fields['package_name']='MODX MCP';
+        $fields['provider']=1;
+        $fields['metadata']=array('name'=>'MODX MCP');
+        lcCheck(copy(MODX_CORE_PATH.'packages/'.$oldBase.'.transport.zip',MODX_CORE_PATH.'packages/'.$old.'.transport.zip'),'provider archive fixture');
+        lcObject($modx,$package,$fields);
+        lcCheck($original->remove(),'replace disposable original registration only');
+    }
     lcCheck((bool)$modx->getObject($package,array('signature'=>$old)),'baseline package record');
+    if($providerFixture){
+        $p=$modx->getObject($package,array('signature'=>$old),false);
+        lcCheck($p && $p->get('package_name')==='MODX MCP','provider name reproduced');
+        $saved['provider_identity']=lcRead($modx,$package,array('signature'=>$old),array('signature','provider','source','installed','metadata'));
+    }
     $saved['baseline_token_sha256']=lcTokenHash($modx,$setting);
     file_put_contents($manifest,json_encode($saved,JSON_THROW_ON_ERROR));
     echo "BETA5_BASELINE_TOKEN_SNAPSHOT_OK\n";exit(0);
+}
+if($mode==='local-registration'){
+    lcCheck($providerFixture,'local registration only in provider fixture');
+    lcCheck(!$modx->getObject($package,array('signature'=>$beta),false),'candidate not registered yet');
+    lcObject($modx,$package,array('signature'=>$beta,'package_name'=>$prefix,'workspace'=>1,
+        'provider'=>0,'state'=>1,'version_major'=>1,'version_minor'=>2,'version_patch'=>8,
+        'release'=>'beta','release_index'=>5));
+    echo "BETA5_LOCAL_SCAN_REGISTRATION_REPRODUCED\n";exit(0);
 }
 if($mode==='old-record'){
     $p=$modx->getObject($package,array('signature'=>$old));
@@ -127,6 +157,19 @@ $api=new modxMCP($modx);
 if($mode==='installed'){
     $oldRecord=$modx->getObject($package,array('signature'=>$old),false);
     lcCheck($oldRecord && $oldRecord->get('installed'),'historical record not retired during upgrade');
+    $betaRecord=$modx->getObject($package,array('signature'=>$beta),false);
+    lcCheck($oldRecord->get('package_name')===$prefix && $betaRecord->get('package_name')===$prefix,'one manager package group');
+    if($providerFixture){
+        lcCheck(lcRead($modx,$package,array('signature'=>$old),array('signature','provider','source','installed','metadata'))===$saved['provider_identity'],'provider metadata and installed marker unchanged');
+        lcCheck($betaRecord->previousVersionInstalled(),'native previous version recognized after reconciliation');
+        if(!$is2){
+            $listing=$modx->call($package,'listPackages',array(&$modx,1,0,0,$prefix));
+            lcCheck((int)$listing['total']===1,'native MODX manager groups both records');
+            $shown=reset($listing['collection']);
+            lcCheck($shown && $shown->get('signature')===$beta,'manager shows latest Beta');
+        }
+        echo "BETA5_PROVIDER_IDENTITY_RECONCILED_OK\n";
+    }
     $saved['token_sha256']=lcTokenHash($modx,$setting);
     lcCheck(hash_equals($saved['baseline_token_sha256'],$saved['token_sha256']),'upgrade preserves original token');
     file_put_contents($manifest,json_encode($saved,JSON_THROW_ON_ERROR));
