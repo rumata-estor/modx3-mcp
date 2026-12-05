@@ -59,6 +59,18 @@ class ProcessorMutationTool implements ToolInterface
             $context->modx()->getCacheManager()->flushPermissions();
         }
 
+        // Refresh the changed context after successful setting mutation (PR #54).
+        if ($route === 'context' && in_array($this->toolName, array(
+            'create_context_setting', 'update_context_setting', 'delete_context_setting'
+        ), true)) {
+            $manager = $context->modx()->getCacheManager();
+            if ($manager) {
+                $manager->refresh(array(
+                    'context_settings' => array('contexts' => array($props['context_key']))
+                ));
+            }
+        }
+
         AuditSupport::log(
             $context,
             $this->toolName,
@@ -72,13 +84,21 @@ class ProcessorMutationTool implements ToolInterface
     {
         if (in_array(
             $this->toolName,
-            array('create_context_setting', 'update_context_setting'),
+            array('create_context_setting', 'update_context_setting', 'delete_context_setting'),
             true
         )) {
-            if (!isset($props['fk']) && isset($props['context_key'])) {
-                $props['fk'] = $props['context_key'];
+            // Native processors use fk and context_key differently on MODX 2/3.
+            $target = isset($props['context_key']) ? $props['context_key']
+                : (isset($props['fk']) ? $props['fk'] : null);
+            if (!is_string($target) || trim($target) === ''
+                || (isset($props['fk']) && $props['fk'] !== $target)) {
+                throw new \ModxMCPClientException('Context setting requires a consistent context_key or fk.');
             }
-            if (!isset($props['namespace'])) { $props['namespace'] = 'core'; }
+            $props['context_key'] = $target;
+            $props['fk'] = $target;
+            if ($this->toolName !== 'delete_context_setting' && !isset($props['namespace'])) {
+                $props['namespace'] = 'core';
+            }
         }
     }
 
