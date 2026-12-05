@@ -41,7 +41,7 @@ class SearchFakeChunk {
     }
 }
 class SearchFakeModx {
-    public $root;public $chunk;public $others=array();
+    public $root;public $chunk;public $others=array();public $template=null;
     public function __construct($root,$chunk){$this->root=$root;$this->chunk=$chunk;}
     public function getOption($name){
         if($name==='core_path')return $this->root.'/core/';
@@ -49,8 +49,10 @@ class SearchFakeModx {
         if($name==='assets_path')return $this->root.'/assets/';
         return null;
     }
-    public function newQuery($class){return new SearchFakeQuery();}
+    public function getCount($class,$query){return 0;}
+    public function newQuery($class,$criteria=array()){return new SearchFakeQuery();}
     public function getObject($class,$criteria,$cache=false){
+        if($class==='template')return $this->template;
         if($class!=='FakeChunk')return null;
         foreach(array_merge(array($this->chunk),$this->others) as $o)if($o->id===$criteria)return $o;
         return null;
@@ -109,6 +111,10 @@ try{
     $partial=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE'));
     searchAssert($partial['search_complete']===false && $partial['skipped_static_count']===1,'partial coverage missing');
     searchAssert(count($partial['content_matches'])===1 && $partial['content_matches'][0]['id']===78,'safe match lost');
+    $ctx->m->template=$safeChunk;
+    $template=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE'));
+    searchAssert($template['template_id']===78 && !$template['search_complete'] && $template['skipped_static_count']===1,'template coverage missing');
+    $ctx->m->template=null;
     $secret=$find->execute($ctx,array('name'=>'PRIVATE_SEARCH_NEEDLE'));
     searchAssert(!$secret['search_complete'] && !$secret['content_matches'],'secret or false completeness');
     searchAssert(strpos(json_encode($secret),$root)===false,'path leak');
@@ -124,7 +130,7 @@ try{
     searchAssert($complete['search_complete']===true && $complete['skipped_static_count']===0,'complete coverage');
     $limited=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE','limit'=>1));
     searchAssert(!$limited['search_complete'] && $limited['search_limit_reached'],'result limit not disclosed');
-    echo 'STATIC_SEARCH_BOUNDARY_OK checks=13'.PHP_EOL;
+    echo 'STATIC_SEARCH_BOUNDARY_OK checks=14'.PHP_EOL;
 }finally{
     unlink($root.'/core/elements/chunks/escape');
     unlink($root.'/core/elements/chunks/safe.tpl');

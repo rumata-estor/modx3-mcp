@@ -78,7 +78,7 @@ if (!is_array($records)) return false;
 $retire = array();
 $orphans = array();
 $packageRoot = rtrim(MODX_CORE_PATH, '/\\') . DIRECTORY_SEPARATOR . 'packages';
-$packageRootSafe = is_dir($packageRoot) && !is_link($packageRoot);
+$packageRootSafe = is_dir($packageRoot) && !is_link($packageRoot) && is_readable($packageRoot) && is_executable($packageRoot);
 $foundCurrent = false;
 foreach ($records as $record) {
     $old = $record->get('signature');
@@ -129,7 +129,7 @@ foreach ($orphans as $item) {
         || (int)$record->get('workspace') !== 1
         || !in_array((string)$record->get('source'), array('', $old . '.transport.zip'), true)
         || !in_array(strtolower((string)$record->get('package_name')), $names, true)
-        || !is_dir($packageRoot) || is_link($packageRoot)
+        || !is_dir($packageRoot) || is_link($packageRoot) || !is_readable($packageRoot) || !is_executable($packageRoot)
         || file_exists($zip) || is_link($zip) || file_exists($tree) || is_link($tree)) continue;
     // Never call obsolete uninstall vehicles again.
     if (!$record->removePackage(false, false)) {

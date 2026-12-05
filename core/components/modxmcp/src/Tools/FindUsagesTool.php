@@ -52,6 +52,6 @@ class FindUsagesTool implements ToolInterface
             'template_id' => $templateId,
             'resources_using_template_total' => (int)$total,
             'resources_using_template' => $resources,
-        );
+        ) + $coverage;
     }
 }
