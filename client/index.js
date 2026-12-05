@@ -963,7 +963,7 @@ const toolDefinitions = [
   {
     name: "modx_delete_element",
     description:
-      "Delete a MODX element. Run with dry_run:true FIRST — it returns what would be deleted plus where the element is still referenced (for resources: child-resource count), without deleting. Review that before the real delete.",
+      "Delete a MODX element. Run with dry_run:true FIRST — it returns what would be deleted plus where the element is still referenced (for resources: child-resource count), without deleting. Review that before the real delete. An incomplete dependency search is not proof of safe deletion; investigate skipped static elements or result limits first.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1638,7 +1638,7 @@ const toolDefinitions = [
   {
     name: "modx_find_usages",
     description:
-      "Find where an element is used: content matches for its name across all code, plus — if it is a template — the resources assigned to that template. Use before renaming/deleting an element.",
+      "Find where an element is used: content matches for its name across all code, plus — if it is a template — the resources assigned to that template. Use before renaming/deleting an element. If search_complete is false, some static content was not accessible or the result limit was reached; do not infer absence of dependencies.",
     inputSchema: {
       type: "object",
       properties: {

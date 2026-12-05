@@ -669,6 +669,8 @@ Full-text search across element and resource CONTENT (and names). Finds the chun
 
 Find where an element is used: content matches for its name across all code, plus — if it is a template — the resources assigned to that template. Use before renaming/deleting an element.
 
+Dependency searches and delete previews report search_complete=false, skipped_static_count and search_limit_reached when coverage is incomplete. Inaccessible static files are not read; a partial result is not proof of safe deletion. Direct code search and batch replacement still reject unsafe file access.
+
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
 | `name` | string | yes | Element name (chunk/snippet/template/TV name). |

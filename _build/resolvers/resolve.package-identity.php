@@ -40,7 +40,7 @@ foreach ($records as $record) {
         || !in_array(strtolower((string)$name), $names, true)) {
         // Do not guess ownership of an unfamiliar active package.
         if ($old === $signature || $record->get('installed')) {
-            $modx->log(3, '[modxMCP] Package identity unchanged: ambiguous package record.');
+            $modx->log(1, '[modxMCP] Package identity unchanged: ambiguous package record.');
             return false;
         }
         continue;
@@ -49,7 +49,7 @@ foreach ($records as $record) {
         $foundCurrent = true;
     } elseif ($record->get('installed') &&
         call_user_func(array($transportClass, 'compareSignature'), $old, $signature) !== -1) {
-        $modx->log(3, '[modxMCP] Package identity unchanged: unexpected active version.');
+        $modx->log(1, '[modxMCP] Package identity unchanged: unexpected active version.');
         return false;
     }
     // Preserve all signatures, sources, providers, metadata and installation markers.
@@ -59,11 +59,11 @@ foreach ($records as $record) {
 if (!$foundCurrent) return false;
 foreach ($changes as $record) {
     if (!$record->set('package_name', $prefix) || !$record->save()) {
-        $modx->log(3, '[modxMCP] Could not reconcile transport package name.');
+        $modx->log(1, '[modxMCP] Could not reconcile transport package name.');
         return false;
     }
 }
 if ($changes) {
-    $modx->log(1, '[modxMCP] Reconciled ' . count($changes) . ' transport package name(s); signatures and providers retained.');
+    $modx->log(3, '[modxMCP] Reconciled ' . count($changes) . ' transport package name(s); signatures and providers retained.');
 }
 return true;

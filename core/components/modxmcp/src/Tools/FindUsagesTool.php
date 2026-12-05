@@ -19,14 +19,19 @@ class FindUsagesTool implements ToolInterface
             throw new \ModxMCPClientException('find_usages: "name" is required.');
         }
         $limit = isset($data['limit']) ? max(1, min((int)$data['limit'], 500)) : 100;
-        $search = SearchSupport::search($context, array('query' => $name, 'limit' => $limit));
+        $search = SearchSupport::search($context, array('query' => $name, 'limit' => $limit), true);
         $usages = $search['results'];
+        $coverage = array(
+            'search_complete' => $search['search_complete'],
+            'skipped_static_count' => $search['skipped_static_count'],
+            'search_limit_reached' => $search['search_limit_reached'],
+        );
         $modx = $context->modx();
         $templateClass = $context->platform()->className('template');
         $resourceClass = $context->platform()->className('resource');
         $template = $modx->getObject($templateClass, array('templatename' => $name));
         if (!$template) {
-            return array('name' => $name, 'content_matches' => $usages);
+            return array('name' => $name, 'content_matches' => $usages) + $coverage;
         }
 
         $templateId = (int)$template->get('id');
