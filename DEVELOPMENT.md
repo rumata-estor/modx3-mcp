@@ -607,6 +607,8 @@ GitHub Actions checks:
 
 Static CI does not replace live release-smoke on a real installation of each supported MODX major version.
 
+**Integration acceptance rule:** starting the integration matrix does not complete the work stage. Continue until every required job has a final result on the exact source SHA, failures have been investigated and corrected with reruns where needed, and evidence and remaining limitations have been recorded. A progress report does not complete the task. Stop only for a genuine blocker, a required owner action, or completion of the agreed task. Publication and production changes require separate authorization.
+
 ## 15. Full release verification
 
 Full release smoke changes the installed component state: installation, test operations, reinstall, uninstall and final reinstall. Never run it on production.

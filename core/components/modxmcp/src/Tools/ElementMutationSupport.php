@@ -622,6 +622,13 @@ class ElementMutationSupport
         $count = isset($usages['content_matches'])
             ? count($usages['content_matches'])
             : 0;
+        $warning = $count > 0
+            ? "Name '{$name}' is referenced in {$count} place(s) (and possibly more) — deleting may break them."
+            : null;
+        if (isset($usages['search_complete']) && !$usages['search_complete']) {
+            $incomplete = 'Dependency search is incomplete: some static content could not be inspected or the result limit was reached. Do not treat this preview as proof that deletion is safe.';
+            $warning = $warning === null ? $incomplete : $warning . ' ' . $incomplete;
+        }
         return array(
             'dry_run' => true,
             'would_delete' => array(
@@ -630,9 +637,7 @@ class ElementMutationSupport
                 'name' => $name,
             ),
             'usages' => $usages,
-            'warning' => $count > 0
-                ? "Name '{$name}' is referenced in {$count} place(s) (and possibly more) — deleting may break them."
-                : null,
+            'warning' => $warning,
         );
     }
 
