@@ -115,6 +115,10 @@ if($mode==='baseline'){
         lcCheck($p && $p->get('package_name')==='MODX MCP','provider name reproduced');
         $saved['provider_identity']=lcRead($modx,$package,array('signature'=>$old),array('signature','provider','source','installed','metadata'));
     }
+    $orphan=$prefix.'-0.0.1-pl';
+    lcCheck(!$modx->getObject($package,array('signature'=>$orphan),false),'orphan fixture absent');
+    lcObject($modx,$package,array('signature'=>$orphan,'package_name'=>$prefix,'workspace'=>1,
+        'provider'=>0,'state'=>1,'source'=>$orphan.'.transport.zip'));
     $saved['baseline_token_sha256']=lcTokenHash($modx,$setting);
     file_put_contents($manifest,json_encode($saved,JSON_THROW_ON_ERROR));
     echo "BETA5_BASELINE_TOKEN_SNAPSHOT_OK\n";exit(0);
@@ -146,6 +150,7 @@ if($mode==='remove-old-record'){
 }
 if(in_array($mode,array('uninstalled','clean','final'),true)){
     lcGone($modx,$setting,$menu,$namespace,$package,$beta);
+    lcCheck(!$modx->getObject($package,array('signature'=>$prefix.'-0.0.1-pl'),false),'orphan registration removed automatically');
     if($mode!=='uninstalled')lcCheck(!$modx->getObject($package,array('signature'=>$old)),'previous package record removed');
     echo 'BETA5_'.strtoupper($mode).'_USER_DATA_PRESERVED_OK'.PHP_EOL;exit(0);
 }
@@ -207,6 +212,25 @@ $before=lcRpc($api,'get_site_state')['site_revision'];
 $preview=lcRpc($api,'delete_element',$delete+array('dry_run'=>true));
 lcCheck(!empty($preview['dry_run']) && (int)$preview['would_delete']['id']===$id,'delete preview target');
 lcCheck(lcRpc($api,'get_site_state')['site_revision']===$before,'preview consumed no revision');
+// Existing static element with an out-of-bound reference must not prevent
+// preview of an unrelated safe target, nor expose external file content.
+$outsideName='MCP_Outside_'.$saved['tag'];
+$outside=lcObject($modx,$chunk,array('name'=>$outsideName,'static'=>1,
+    'static_file'=>'core/OUTSIDE_STATIC_FIXTURE_'.$saved['tag'].'.tpl','snippet'=>''));
+$outsideId=(int)$outside->get('id');
+try {
+    $guardedDelete=array('type'=>'chunk','id'=>$id,'_runtime_preconditions'=>lcGuard($api,$sel));
+    $partial=lcRpc($api,'delete_element',$guardedDelete+array('dry_run'=>true));
+    lcCheck(!empty($partial['dry_run']) && $partial['usages']['search_complete']===false
+        && $partial['usages']['skipped_static_count']>=1 && !empty($partial['warning']),'partial preview explicitly warns');
+    lcCheck(lcRpc($api,'get_site_state')['site_revision']===$before,'partial preview consumed no revision');
+    lcCheck((bool)$modx->getObject($chunk,$id,false),'preview did not delete target');
+    echo "BETA5_STATIC_DEPENDENCY_PREVIEW_PARTIAL_OK\n";
+} finally {
+    lcCheck($outside->remove(),'remove disposable outside reference fixture');
+}
+$delete=array('type'=>'chunk','id'=>$id,'_runtime_preconditions'=>lcGuard($api,$sel));
+
 lcRpc($api,'delete_element',$delete);
 lcCheck((int)$modx->getCount($chunk,array('id'=>$id))===0,'isolated test object removed');
 echo "BETA5_FRESH_CAS_CRUD_STALE_MANAGER_CONFLICT_DELETE_OK\n";

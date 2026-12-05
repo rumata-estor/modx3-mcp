@@ -20,7 +20,7 @@ class SearchSupport
         );
     }
 
-    public static function search($context, array $data)
+    public static function search($context, array $data, $allowPartialStatic = false)
     {
         $query = isset($data['query']) ? trim((string)$data['query']) : '';
         if ($query === '') {
@@ -36,6 +36,7 @@ class SearchSupport
             : array('chunk', 'snippet', 'template', 'plugin', 'tv', 'resource');
         $modx = $context->modx();
         $results = array();
+        $skippedStatic = 0;
 
         foreach ($types as $type) {
             if (!isset($map[$type]) || count($results) >= $limit) { continue; }
@@ -68,9 +69,17 @@ class SearchSupport
                     // EN: Do not use getContent() for static search: validate
                     // EN: filesystem boundaries without potential write effects.
                     $contentMap = ElementContentSupport::map($context, $type);
-                    list($content) = ElementContentSupport::read(
-                        $context, $object, $contentMap
-                    );
+                    try {
+                        list($content) = ElementContentSupport::read(
+                            $context, $object, $contentMap
+                        );
+                    } catch (\ModxMCPClientException $error) {
+                        // Only dependency inspection may return partial results.
+                        // Direct search and batch replacement remain fail-closed.
+                        if (!$allowPartialStatic) { throw $error; }
+                        ++$skippedStatic;
+                        continue;
+                    }
                     $name = (string)$object->get($m['name']);
                     $haystack = $caseSensitive ? ($content . "\n" . $name) : strtolower($content . "\n" . $name);
                     if (strpos($haystack, $needle) !== false) {
@@ -80,7 +89,14 @@ class SearchSupport
             }
         }
 
-        return array('query' => $query, 'count' => count($results), 'results' => $results);
+        $result = array('query' => $query, 'count' => count($results), 'results' => $results);
+        if ($allowPartialStatic) {
+            // Conservative: reaching the cap may hide additional matches.
+            $result['search_limit_reached'] = count($results) >= $limit;
+            $result['skipped_static_count'] = $skippedStatic;
+            $result['search_complete'] = !$result['search_limit_reached'] && $skippedStatic === 0;
+        }
+        return $result;
     }
 
     private static function hit($type, $object, array $map, $query, $content, $caseSensitive)

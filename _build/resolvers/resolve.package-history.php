@@ -4,9 +4,8 @@
  * EN: Retire superseded installation markers only after complete component removal.
  *
  * This resolver runs near the end of the reverse-order uninstall, after the
- * assets/settings and core file vehicles. It never removes package records,
- * archives, or unrelated data; native Package Management can remove retired
- * records without replaying their obsolete uninstall vehicles.
+ * assets/settings and core file vehicles. Retain usable rollback packages;
+ * remove only verified local orphan records, never archives or unrelated data.
  */
 if (!isset($transport) || !is_object($transport) || !isset($transport->xpdo)) {
     return false;
@@ -22,7 +21,7 @@ $modeKey = constant($transportClass . '::PREEXISTING_MODE');
 if (isset($options[$modeKey]) && (int)$options[$modeKey] === constant($transportClass . '::RESTORE_PREEXISTING')) {
     return true;
 }
-$logError = 3;
+$logError = 1;
 $version = $modx->getVersionData();
 $is3 = isset($version['version']) && (int)$version['version'] >= 3;
 $prefix = $is3 ? 'modx3mcp' : 'modx2mcp';
@@ -77,20 +76,44 @@ if (!$absent($ns . 'modSystemSetting', 'key', array('key:LIKE' => 'modxmcp.%'))
 $records = $modx->getCollection($packageClass, array('signature:LIKE' => $prefix . '-%'), false);
 if (!is_array($records)) return false;
 $retire = array();
+$orphans = array();
+$packageRoot = rtrim(MODX_CORE_PATH, '/\\') . DIRECTORY_SEPARATOR . 'packages';
+$packageRootSafe = is_dir($packageRoot) && !is_link($packageRoot) && is_readable($packageRoot) && is_executable($packageRoot);
+$standardWorkspace = function ($record) use ($packageRoot) {
+    $workspace = $record->getOne('Workspace');
+    if (!$workspace) return false;
+    $path = (string)$workspace->get('path');
+    return $path !== '' && realpath(rtrim($path, '/\\') . DIRECTORY_SEPARATOR . 'packages') === realpath($packageRoot);
+};
 $foundCurrent = false;
 foreach ($records as $record) {
     $old = $record->get('signature');
     $installed = $record->get('installed');
     if ($old === $signature) { $foundCurrent = true; continue; }
-    if (!$installed || $installed === '0000-00-00 00:00:00') continue;
-    if (!in_array(strtolower((string)$record->get('package_name')), $names, true)
-        || !is_string($old) || !preg_match($pattern, $old)
-        || call_user_func(array($transportClass, 'compareSignature'), $old, $signature) !== -1) {
+    $active = $installed && $installed !== '0000-00-00 00:00:00';
+    $knownOlder = is_string($old) && preg_match($pattern, $old)
+        && in_array(strtolower((string)$record->get('package_name')), $names, true)
+        && call_user_func(array($transportClass, 'compareSignature'), $old, $signature) === -1;
+    if (!$active && !$knownOlder) continue;
+    if (!$knownOlder) {
         // A newer or unfamiliar active record makes the ownership ambiguous.
         $modx->log($logError, '[modxMCP] Package history unchanged: unexpected active version.');
         return false;
     }
-    $retire[] = $record;
+    if ($active) $retire[] = $record;
+    // A provider registration may permit re-download; a local archive or
+    // unpacked tree may be needed for rollback. Neither is an orphan.
+    if ($packageRootSafe && (int)$record->get('workspace') === 1 && $standardWorkspace($record)
+        && (int)$record->get('provider') === 0
+        && in_array((string)$record->get('source'), array('', $old . '.transport.zip'), true)) {
+        $zip = $packageRoot . DIRECTORY_SEPARATOR . $old . '.transport.zip';
+        $tree = $packageRoot . DIRECTORY_SEPARATOR . $old;
+        clearstatcache(true, $zip);
+        clearstatcache(true, $tree);
+        if (!file_exists($zip) && !is_link($zip) && !file_exists($tree) && !is_link($tree)) {
+            $orphans[] = array($old, $zip, $tree);
+        }
+    }
 }
 if (!$foundCurrent) return false;
 foreach ($retire as $record) {
@@ -101,6 +124,23 @@ foreach ($retire as $record) {
     }
 }
 if ($retire) {
-    $modx->log(1, '[modxMCP] Retired ' . count($retire) . ' superseded package installation marker(s); archives retained.');
+    $modx->log(3, '[modxMCP] Retired ' . count($retire) . ' superseded package installation marker(s); archives retained.');
+}
+foreach ($orphans as $item) {
+    list($old, $zip, $tree) = $item;
+    $record = $modx->getObject($packageClass, array('signature' => $old), false);
+    clearstatcache(true, $zip);
+    clearstatcache(true, $tree);
+    if (!$record || $record->get('installed') || (int)$record->get('provider') !== 0
+        || (int)$record->get('workspace') !== 1 || !$standardWorkspace($record)
+        || !in_array((string)$record->get('source'), array('', $old . '.transport.zip'), true)
+        || !in_array(strtolower((string)$record->get('package_name')), $names, true)
+        || !is_dir($packageRoot) || is_link($packageRoot) || !is_readable($packageRoot) || !is_executable($packageRoot)
+        || file_exists($zip) || is_link($zip) || file_exists($tree) || is_link($tree)) continue;
+    // Never call obsolete uninstall vehicles again.
+    if (!$record->removePackage(false, false)) {
+        $modx->log($logError, '[modxMCP] Could not remove an orphaned historical package registration.');
+        return false;
+    }
 }
 return true;

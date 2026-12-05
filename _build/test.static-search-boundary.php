@@ -8,6 +8,11 @@ namespace ModxMcp\Tools {
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/StaticFileWriteSupport.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/ElementContentSupport.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/SearchSupport.php';
+    require_once __DIR__.'/../core/components/modxmcp/src/Tools/ToolInterface.php';
+    require_once __DIR__.'/../core/components/modxmcp/src/Tools/ElementSupport.php';
+    require_once __DIR__.'/../core/components/modxmcp/src/Tools/ElementMutationSupport.php';
+    require_once __DIR__.'/../core/components/modxmcp/src/Tools/FindUsagesTool.php';
+    require_once __DIR__.'/../core/components/modxmcp/src/Tools/ReplaceAcrossTool.php';
 }
 namespace {
 class ModxMCPClientException extends \RuntimeException {}
@@ -17,15 +22,15 @@ class SearchFakeQuery {
     public function limit($value){return $this;}
 }
 class SearchFakeChunk {
-    public $file;
+    public $file;public $id;public $name;
     public $getContentCalls=0;
-    public function __construct($file){$this->file=$file;}
+    public function __construct($file,$id=77,$name="static-fixture"){$this->file=$file;$this->id=$id;$this->name=$name;}
     public function get($name){
         switch($name){
             case 'static':return 1;
             case 'static_file':return $this->file;
-            case 'name':return 'static-fixture';
-            case 'id':return 77;
+            case 'name':return $this->name;
+            case 'id':return $this->id;
             case 'snippet':return 'DB_FALLBACK';
         }
         return null;
@@ -36,7 +41,7 @@ class SearchFakeChunk {
     }
 }
 class SearchFakeModx {
-    public $root;public $chunk;
+    public $root;public $chunk;public $others=array();public $template=null;
     public function __construct($root,$chunk){$this->root=$root;$this->chunk=$chunk;}
     public function getOption($name){
         if($name==='core_path')return $this->root.'/core/';
@@ -44,12 +49,19 @@ class SearchFakeModx {
         if($name==='assets_path')return $this->root.'/assets/';
         return null;
     }
-    public function newQuery($class){return new SearchFakeQuery();}
+    public function getCount($class,$query){return 0;}
+    public function newQuery($class,$criteria=array()){return new SearchFakeQuery();}
+    public function getObject($class,$criteria,$cache=false){
+        if($class==='template')return $this->template;
+        if($class!=='FakeChunk')return null;
+        foreach(array_merge(array($this->chunk),$this->others) as $o)if($o->id===$criteria)return $o;
+        return null;
+    }
     public function getCollection($class,$query){
         if($class!=='FakeChunk')return array();
         foreach($query->conditions as $condition){
             if(is_array($condition) && ($condition['static']??null)===1){
-                return array($this->chunk);
+                return array_merge(array($this->chunk),$this->others);
             }
         }
         return array();
@@ -93,7 +105,32 @@ try{
     ));}catch(ModxMCPClientException $e){$denied=true;}
     searchAssert($denied,'external symlink was read by static search');
     searchAssert($chunk->getContentCalls===0,'unsafe getContent invoked after path failure');
-    echo 'STATIC_SEARCH_BOUNDARY_OK checks=4'.PHP_EOL;
+    $safeChunk=new SearchFakeChunk('core/elements/chunks/safe.tpl',78,'SAFE_SEARCH_NEEDLE');
+    $ctx->m->others=array($safeChunk);
+    $find=new \ModxMcp\Tools\FindUsagesTool();
+    $partial=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE'));
+    searchAssert($partial['search_complete']===false && $partial['skipped_static_count']===1,'partial coverage missing');
+    searchAssert(count($partial['content_matches'])===1 && $partial['content_matches'][0]['id']===78,'safe match lost');
+    $ctx->m->template=$safeChunk;
+    $template=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE'));
+    searchAssert($template['template_id']===78 && !$template['search_complete'] && $template['skipped_static_count']===1,'template coverage missing');
+    $ctx->m->template=null;
+    $secret=$find->execute($ctx,array('name'=>'PRIVATE_SEARCH_NEEDLE'));
+    searchAssert(!$secret['search_complete'] && !$secret['content_matches'],'secret or false completeness');
+    searchAssert(strpos(json_encode($secret),$root)===false,'path leak');
+    $preview=\ModxMcp\Tools\ElementMutationSupport::previewDelete($ctx,'chunk',78);
+    searchAssert($preview['dry_run'] && $preview['would_delete']['id']===78 && !$preview['usages']['search_complete'] && strpos($preview['warning'],'incomplete')!==false,'unsafe preview not warned');
+    $denied=false;
+    try{\ModxMcp\Tools\ReplaceAcrossTool::validateSelection($ctx,array('find'=>'SAFE_SEARCH_NEEDLE','replacement'=>'CHANGED','types'=>array('chunk')));}
+    catch(ModxMCPClientException $e){$denied=true;}
+    searchAssert($denied,'replace_across must still fail closed');
+    searchAssert(file_get_contents($root.'/core/elements/chunks/safe.tpl')==='SAFE_SEARCH_NEEDLE','safe content modified');
+    $chunk->file='core/elements/chunks/safe.tpl';
+    $complete=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE'));
+    searchAssert($complete['search_complete']===true && $complete['skipped_static_count']===0,'complete coverage');
+    $limited=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE','limit'=>1));
+    searchAssert(!$limited['search_complete'] && $limited['search_limit_reached'],'result limit not disclosed');
+    echo 'STATIC_SEARCH_BOUNDARY_OK checks=14'.PHP_EOL;
 }finally{
     unlink($root.'/core/elements/chunks/escape');
     unlink($root.'/core/elements/chunks/safe.tpl');

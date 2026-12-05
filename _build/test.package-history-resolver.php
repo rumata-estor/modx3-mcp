@@ -16,14 +16,20 @@ class xPDOTransport {
 }
 class HistoryPackage {
     public $data;
-    public $saves=0;
+    public $saves=0;public $removes=0;public $removeFail=false;public $customWorkspace=false;
     public $fail=false;
     public function __construct($signature,$name,$installed='2026-01-01 00:00:00'){
-        $this->data=array('signature'=>$signature,'package_name'=>$name,'installed'=>$installed);
+        $this->data=array('signature'=>$signature,'package_name'=>$name,'installed'=>$installed,'workspace'=>1,'provider'=>0,'source'=>$signature.'.transport.zip');
     }
     public function get($k){return $this->data[$k];}
     public function set($k,$v){$this->data[$k]=$v;return true;}
     public function save(){$this->saves++;return !$this->fail;}
+    public function getOne($name){return new HistoryWorkspace($this->customWorkspace);}
+    public function removePackage($force=false,$uninstall=true){$this->removes++;return !$force && !$uninstall && !$this->get('installed') && !$this->removeFail;}
+}
+class HistoryWorkspace {
+    private $custom;public function __construct($custom){$this->custom=$custom;}
+    public function get($key){return $this->custom ? MODX_ASSETS_PATH : MODX_CORE_PATH;}
 }
 class HistoryQuery {
     private $value;private $fail;
@@ -58,6 +64,7 @@ class HistoryModx {
 $root=sys_get_temp_dir().'/modxmcp-history-'.bin2hex(random_bytes(8));
 mkdir($root.'/core/components',0700,true);
 mkdir($root.'/assets/components',0700,true);
+mkdir($root.'/core/packages',0700,true);
 define('MODX_CORE_PATH',$root.'/core/');
 define('MODX_ASSETS_PATH',$root.'/assets/');
 function historyRun($modx,$signature,$action=0,$restore=false){
@@ -76,7 +83,7 @@ try {
     foreach(array(2,3) as $major){
         $prefix='modx'.$major.'mcp';
         $cur=$prefix.'-1.2.8-beta5';
-        foreach(array('normal','install','upgrade','restore','files','symlink','records','query_fail','newer','unknown','missing_current','failed_save','alien','not_installed','provider_alias','unknown_alias','other_platform') as $case){
+        foreach(array('normal','install','upgrade','restore','files','symlink','records','query_fail','newer','unknown','missing_current','failed_save','alien','not_installed','provider_alias','unknown_alias','other_platform','orphan','orphan_remove_fail','custom_workspace') as $case){
             $current=new HistoryPackage($cur,strtoupper($prefix));
             $old=new HistoryPackage($prefix.'-1.2.7-pl',strtoupper($prefix));
             $older=new HistoryPackage($prefix.'-1.2.4-pl',strtoupper($prefix));
@@ -97,23 +104,34 @@ try {
             if($case==='failed_save')$old->fail=true;
             if($case==='provider_alias') {
                 $old->data['signature']=$prefix.'-1.2.7-pl-2';
+                $old->data['source']=$old->get('signature').'.transport.zip';
+                $old->data['provider']=1;
                 $old->data['package_name']='MODX MCP';
                 $older->data['package_name']=($major===3?'MODX3 MCP':'MODX2 MCP');
             }
             if($case==='unknown_alias')$old->data['package_name']='unknown';
             if($case==='other_platform')$m->records[]=new HistoryPackage(($major===3?'modx2mcp':'modx3mcp').'-1.2.7-pl-2','MODX MCP');
             if($case==='not_installed')$current->data['installed']=null;
+            $older->data['provider']=2;
+            $archive=MODX_CORE_PATH.'packages/'.$old->get('signature').'.transport.zip';
+            if(!in_array($case,array('orphan','orphan_remove_fail','custom_workspace'),true))file_put_contents($archive,'ROLLBACK_FIXTURE');
+            if($case==='orphan_remove_fail')$old->removeFail=true;
+            if($case==='custom_workspace')$old->customWorkspace=true;
             $result=historyRun($m,$cur,$action,$restore);
             historyCheck($current->saves===0 && $inactive->saves===0,'current or inactive mutated: '.$case);
-            if(in_array($case,array('normal','alien','provider_alias','other_platform'),true)){
+            if(in_array($case,array('normal','alien','provider_alias','other_platform','orphan','custom_workspace'),true)){
                 historyCheck($result===true && $old->saves===1 && $older->saves===1
                     && $old->get('installed')===null && $older->get('installed')===null,'normal retirement');
+                historyCheck($old->removes===($case==='orphan'?1:0) && $older->removes===0 && $inactive->removes===1,'only local orphans removed');
+            }elseif($case==='orphan_remove_fail'){
+                historyCheck($result===false && $old->removes===1,'orphan failure reported');
             }elseif($case==='failed_save'){
                 historyCheck($result===false && $old->saves===1 && $older->saves===0,'save failure stops');
             }else{
                 $expected=in_array($case,array('install','upgrade','restore'),true);
                 historyCheck($result===$expected && $old->saves===0 && $older->saves===0,'unexpected retirement: '.$case);
             }
+            if(is_file($archive))unlink($archive);
             if($case==='files')rmdir(MODX_CORE_PATH.'components/modxmcp');
             if($case==='symlink')unlink(MODX_ASSETS_PATH.'components/modxmcp');
         }
@@ -153,6 +171,7 @@ try {
 } finally {
     if(is_dir(MODX_CORE_PATH.'components/modxmcp'))rmdir(MODX_CORE_PATH.'components/modxmcp');
     if(is_link(MODX_ASSETS_PATH.'components/modxmcp'))unlink(MODX_ASSETS_PATH.'components/modxmcp');
+    rmdir(MODX_CORE_PATH.'packages');
     foreach(array('core','assets') as $part){rmdir($root.'/'.$part.'/components');rmdir($root.'/'.$part);}
     rmdir($root);
 }

@@ -8,7 +8,7 @@ name: Test MODX MCP Beta 5 transport lifecycle (disposable)
 on:
   workflow_dispatch:
   push:
-    branches: ['test/128-transport-history-uninstall-20261128', 'test/128-pr195-auth-mode-20261204', 'fix/128-provider-package-identity-20261205']
+    branches: ['test/128-transport-history-uninstall-20261128', 'test/128-pr195-auth-mode-20261204', 'fix/128-provider-package-identity-20261205', 'fix/128-static-search-preview-20261205']
 
 permissions:
   contents: read
