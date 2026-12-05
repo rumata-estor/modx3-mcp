@@ -29,13 +29,14 @@ $prefix = $is3 ? 'modx3mcp' : 'modx2mcp';
 $ns = $is3 ? 'MODX\\Revolution\\' : '';
 $packageClass = $is3 ? $ns . 'Transport\\modTransportPackage' : 'transport.modTransportPackage';
 $signature = isset($transport->signature) ? $transport->signature : '';
-$pattern = '/\A' . $prefix . '-[0-9]+\.[0-9]+\.[0-9]+-(?:pl|beta|rc|alpha)[0-9]*\z/D';
+$pattern = '/\A' . $prefix . '-[0-9]+\.[0-9]+\.[0-9]+-(?:pl(?:[0-9]+|-[1-9][0-9]*)?|(?:beta|rc|alpha|dev)[0-9]*)\z/D';
+$names = array($prefix, 'modx mcp', ($is3 ? 'modx3 mcp' : 'modx2 mcp'));
 if (!is_string($signature) || !preg_match($pattern, $signature)) {
     return false;
 }
 $current = $modx->getObject($packageClass, array('signature' => $signature), false);
 if (!$current || $current->get('signature') !== $signature
-    || strtolower((string)$current->get('package_name')) !== $prefix
+    || !in_array(strtolower((string)$current->get('package_name')), $names, true)
     || !$current->get('installed') || $current->get('installed') === '0000-00-00 00:00:00') {
     return false;
 }
@@ -73,7 +74,7 @@ if (!$absent($ns . 'modSystemSetting', 'key', array('key:LIKE' => 'modxmcp.%'))
     $modx->log($logError, '[modxMCP] Package history unchanged: component records still exist or could not be verified.');
     return false;
 }
-$records = $modx->getCollection($packageClass, array('package_name' => $current->get('package_name')), false);
+$records = $modx->getCollection($packageClass, array('signature:LIKE' => $prefix . '-%'), false);
 if (!is_array($records)) return false;
 $retire = array();
 $foundCurrent = false;
@@ -82,7 +83,7 @@ foreach ($records as $record) {
     $installed = $record->get('installed');
     if ($old === $signature) { $foundCurrent = true; continue; }
     if (!$installed || $installed === '0000-00-00 00:00:00') continue;
-    if (strtolower((string)$record->get('package_name')) !== $prefix
+    if (!in_array(strtolower((string)$record->get('package_name')), $names, true)
         || !is_string($old) || !preg_match($pattern, $old)
         || call_user_func(array($transportClass, 'compareSignature'), $old, $signature) !== -1) {
         // A newer or unfamiliar active record makes the ownership ambiguous.

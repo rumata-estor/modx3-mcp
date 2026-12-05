@@ -8,14 +8,14 @@ name: Test MODX MCP Beta 5 transport lifecycle (disposable)
 on:
   workflow_dispatch:
   push:
-    branches: ['test/128-transport-history-uninstall-20261128', 'test/128-pr195-auth-mode-20261204']
+    branches: ['test/128-transport-history-uninstall-20261128', 'test/128-pr195-auth-mode-20261204', 'fix/128-provider-package-identity-20261205']
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Disposable ${{ matrix.platform }} / PHP ${{ matrix.php_version }} / from ${{ matrix.baseline }}
+    name: Disposable ${{ matrix.platform }} / PHP ${{ matrix.php_version }} / from ${{ matrix.baseline }} / provider fixture ${{ matrix.provider_fixture || '0' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     # RU: PHP 8.4 — исследовательский тест, не блокирующий релизную матрицу.
@@ -27,8 +27,11 @@ jobs:
           - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', signature: 'modx2mcp-1.2.7-pl', baseline: '1.2.7'}
           - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', signature: 'modx3mcp-1.2.7-pl', baseline: '1.2.7'}
           - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', signature: 'modx3mcp-1.2.4-pl', baseline: '1.2.4'}
+          - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', baseline: '1.2.7', provider_fixture: '1'}
+          - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', baseline: '1.2.7', provider_fixture: '1'}
     env:
       BETA5_BASELINE: ${{ matrix.baseline }}
+      BETA5_PROVIDER_FIXTURE: ${{ matrix.provider_fixture || '0' }}
     services:
       mariadb:
         image: mariadb:10.11
@@ -154,6 +157,9 @@ jobs:
           grep -Fq "define('PKG_VERSION', '1.2.8');" "$RUNNER_TEMP/stage-128/_build/build.config.php"
           grep -Fq "define('PKG_RELEASE', 'beta5');" "$RUNNER_TEMP/stage-128/_build/build.config.php"
           grep -Fq "const VERSION = '1.2.8';" "$RUNNER_TEMP/stage-128/core/components/modxmcp/model/modxmcp.class.php"
+          if [ "$BETA5_PROVIDER_FIXTURE" = "1" ]; then
+            MODXMCP_DISPOSABLE_CI=1 php _build/test.ci-beta5-package-lifecycle.php local-registration
+          fi
           php "$RUNNER_TEMP/stage-128/_build/install.transport.php" \
             --signature="${BUILD_PLATFORM}mcp-1.2.8-beta5"
       # RU: Существующие ACL-строки из 1.2.7, явный DDL только в disposable DB.
@@ -247,3 +253,24 @@ jobs:
           status=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18765/assets/components/modxmcp/api.php)
           test "$status" = 404
           echo "BETA5_FINAL_FRONTEND_OK API_HTTP_404"
+      - name: Preserve the exact lifecycle-tested transport and provenance
+        if: matrix.provider_fixture == '1'
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          sig="${BUILD_PLATFORM}mcp-1.2.8-beta5"
+          mkdir -p "$RUNNER_TEMP/provider-lifecycle-artifact"
+          cp "$RUNNER_TEMP/beta5-lifecycle.transport.zip" "$RUNNER_TEMP/provider-lifecycle-artifact/$sig.transport.zip"
+          cd "$RUNNER_TEMP/provider-lifecycle-artifact"
+          sha256sum "$sig.transport.zip" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > SOURCE_COMMIT.txt
+      - name: Upload provider-lifecycle-verified ZIP (unpublished)
+        if: matrix.provider_fixture == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}mcp-1.2.8-beta5-PROVIDER-LIFECYCLE-VERIFIED
+          path: ${{ runner.temp }}/provider-lifecycle-artifact/
+          if-no-files-found: error
+          retention-days: 90

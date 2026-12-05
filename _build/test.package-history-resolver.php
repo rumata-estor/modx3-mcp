@@ -22,7 +22,7 @@ class HistoryPackage {
         $this->data=array('signature'=>$signature,'package_name'=>$name,'installed'=>$installed);
     }
     public function get($k){return $this->data[$k];}
-    public function set($k,$v){$this->data[$k]=$v;}
+    public function set($k,$v){$this->data[$k]=$v;return true;}
     public function save(){$this->saves++;return !$this->fail;}
 }
 class HistoryQuery {
@@ -45,7 +45,12 @@ class HistoryModx {
         foreach($this->records as $r)if($r->get('signature')===$criteria['signature'])return $r;
         return null;
     }
-    public function getCollection($class,$criteria,$cache=false){return $this->records;}
+    public function getCollection($class,$criteria,$cache=false){
+        $prefix=substr($criteria['signature:LIKE'],0,-1);
+        return array_values(array_filter($this->records,function($r)use($prefix){
+            return strpos($r->get('signature'),$prefix)===0;
+        }));
+    }
     public function newQuery($class,$criteria){return new HistoryQuery($this->present?'existing':false,$this->queryFail);}
     public function escape($v){return $v;}
     public function log($level,$message){}
@@ -60,13 +65,18 @@ function historyRun($modx,$signature,$action=0,$restore=false){
     $options=array('package_action'=>$action,'preexisting_mode'=>$restore?2:0);
     return include __DIR__.'/resolvers/resolve.package-history.php';
 }
+function identityRun($modx,$signature,$action){
+    $transport=(object)array('xpdo'=>$modx,'signature'=>$signature);
+    $options=array('package_action'=>$action);
+    return include __DIR__.'/resolvers/resolve.package-identity.php';
+}
 function historyCheck($condition,$label){global $checks;if(!$condition)throw new RuntimeException($label);$checks++;}
 $checks=0;
 try {
     foreach(array(2,3) as $major){
         $prefix='modx'.$major.'mcp';
         $cur=$prefix.'-1.2.8-beta5';
-        foreach(array('normal','install','upgrade','restore','files','symlink','records','query_fail','newer','unknown','missing_current','failed_save','alien','not_installed') as $case){
+        foreach(array('normal','install','upgrade','restore','files','symlink','records','query_fail','newer','unknown','missing_current','failed_save','alien','not_installed','provider_alias','unknown_alias','other_platform') as $case){
             $current=new HistoryPackage($cur,strtoupper($prefix));
             $old=new HistoryPackage($prefix.'-1.2.7-pl',strtoupper($prefix));
             $older=new HistoryPackage($prefix.'-1.2.4-pl',strtoupper($prefix));
@@ -85,10 +95,17 @@ try {
             if($case==='alien')$m->records[]=new HistoryPackage('other-1.0.0-pl','other');
             if($case==='missing_current')$m->missingCurrent=true;
             if($case==='failed_save')$old->fail=true;
+            if($case==='provider_alias') {
+                $old->data['signature']=$prefix.'-1.2.7-pl-2';
+                $old->data['package_name']='MODX MCP';
+                $older->data['package_name']=($major===3?'MODX3 MCP':'MODX2 MCP');
+            }
+            if($case==='unknown_alias')$old->data['package_name']='unknown';
+            if($case==='other_platform')$m->records[]=new HistoryPackage(($major===3?'modx2mcp':'modx3mcp').'-1.2.7-pl-2','MODX MCP');
             if($case==='not_installed')$current->data['installed']=null;
             $result=historyRun($m,$cur,$action,$restore);
             historyCheck($current->saves===0 && $inactive->saves===0,'current or inactive mutated: '.$case);
-            if($case==='normal'){
+            if(in_array($case,array('normal','alien','provider_alias','other_platform'),true)){
                 historyCheck($result===true && $old->saves===1 && $older->saves===1
                     && $old->get('installed')===null && $older->get('installed')===null,'normal retirement');
             }elseif($case==='failed_save'){
@@ -99,6 +116,37 @@ try {
             }
             if($case==='files')rmdir(MODX_CORE_PATH.'components/modxmcp');
             if($case==='symlink')unlink(MODX_ASSETS_PATH.'components/modxmcp');
+        }
+    }
+    foreach(array(2,3) as $major){
+        $prefix='modx'.$major.'mcp';
+        $sig=$prefix.'-1.2.8-beta5';
+        foreach(array('install','upgrade','provider_current','uninstall','unknown','newer','missing','failed_save') as $case){
+            $current=new HistoryPackage($sig,$case==='provider_current'?'MODX MCP':$prefix,null);
+            $old=new HistoryPackage($prefix.'-1.2.7-pl-2','MODX MCP');
+            $old->data['provider']=1;
+            $inactive=new HistoryPackage($prefix.'-1.2.6-dev',strtoupper($prefix),null);
+            $other=new HistoryPackage(($major===3?'modx2mcp':'modx3mcp').'-1.2.7-pl-2','MODX MCP');
+            $m=new HistoryModx($major,array($current,$old,$inactive,$other));
+            if($case==='unknown')$old->data['package_name']='unknown';
+            if($case==='newer')$old->data['signature']=$prefix.'-1.2.9-pl';
+            if($case==='missing')array_shift($m->records);
+            if($case==='failed_save')$old->fail=true;
+            $transport=(object)array('xpdo'=>$m,'signature'=>$sig);
+            $options=array('package_action'=>$case==='uninstall'?0:($case==='upgrade'?2:1));
+            $before=$old->data;
+            $result=identityRun($m,$sig,$options['package_action']);
+            historyCheck($other->saves===0,'other platform untouched');
+            if(in_array($case,array('install','upgrade','provider_current'),true)){
+                historyCheck($result===true && $current->get('package_name')===$prefix && $old->get('package_name')===$prefix && $inactive->get('package_name')===$prefix,'identity canonical');
+                $before['package_name']=$prefix;
+                historyCheck($old->data===$before,'identity preserves all other metadata');
+                historyCheck($current->get('installed')===null && $inactive->get('installed')===null,'no installation marker changes');
+            }elseif($case==='failed_save'){
+                historyCheck($result===false && $old->saves===1 && $inactive->saves===0,'identity failed save stops');
+            }else{
+                historyCheck($result===($case==='uninstall') && $old->saves===0 && $inactive->saves===0,'identity fail closed '.$case);
+            }
         }
     }
     echo 'PACKAGE_HISTORY_RESOLVER_OK checks='.$checks.PHP_EOL;
