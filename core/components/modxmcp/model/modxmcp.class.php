@@ -3083,12 +3083,21 @@ class modxMCP {
 
         if ($isList) {
             $decoded = json_decode($response->getResponse(), true);
-            return array(
+            $result = array(
                 'total'   => isset($decoded['total']) ? (int) $decoded['total'] : 0,
                 'results' => $this->stripNoiseFields(isset($decoded['results']) ? $decoded['results'] : array()),
             );
+        } else {
+            $result = $this->normalizeProcessorResponse($response);
         }
-        return $this->normalizeProcessorResponse($response);
+        if (in_array($action, array(
+            'list_context_settings', 'get_context_setting', 'create_context_setting',
+            'update_context_setting', 'delete_context_setting'
+        ), true)) {
+            require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/SettingSecretSupport.php';
+            return \ModxMcp\Tools\SettingSecretSupport::contextResponse($result);
+        }
+        return $result;
     }
 
     /**
@@ -3698,7 +3707,8 @@ class modxMCP {
                 $out['context_values'][(string) $value->get('context')] = $value->get('value');
             }
         }
-        return $out;
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/SettingSecretSupport.php';
+        return \ModxMcp\Tools\SettingSecretSupport::row($out);
     }
 
     private function listClientConfigSettings($data) {

@@ -77,7 +77,13 @@ class ProcessorMutationTool implements ToolInterface
             $route === '' ? $this->group() : $route,
             $this->auditPayload($props)
         );
-        return ProcessorSupport::normalize($response);
+        $result = ProcessorSupport::normalize($response);
+        if ($route === 'context' && in_array($this->toolName, array(
+            'create_context_setting', 'update_context_setting', 'delete_context_setting'
+        ), true)) {
+            return SettingSecretSupport::contextResponse($result);
+        }
+        return $result;
     }
 
     private function prepareContext(array &$props)

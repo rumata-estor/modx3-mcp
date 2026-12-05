@@ -10,9 +10,10 @@ class ContextSettingListTool implements ToolInterface
 
     public function execute($context, array $data)
     {
-        return ProcessorSupport::run(
+        $result = ProcessorSupport::run(
             $context, 'context/setting/getlist', $data, true,
             array('core:default', 'core:context', 'core:setting')
         );
+        return SettingSecretSupport::contextResponse($result);
     }
 }

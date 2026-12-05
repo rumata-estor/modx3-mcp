@@ -52,7 +52,7 @@ class ClientConfigSupport
                     = $value->get('value');
             }
         }
-        return $out;
+        return SettingSecretSupport::row($out);
     }
 
     public static function applyFields($setting, array $data)

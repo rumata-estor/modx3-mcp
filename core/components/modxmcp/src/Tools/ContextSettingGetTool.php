@@ -10,9 +10,10 @@ class ContextSettingGetTool implements ToolInterface
 
     public function execute($context, array $data)
     {
-        return ProcessorSupport::run(
+        $result = ProcessorSupport::run(
             $context, 'context/setting/get', $data, false,
             array('core:default', 'core:context', 'core:setting')
         );
+        return SettingSecretSupport::contextResponse($result);
     }
 }
