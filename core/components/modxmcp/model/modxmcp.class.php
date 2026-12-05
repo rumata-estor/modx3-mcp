@@ -1850,11 +1850,13 @@ class modxMCP {
     }
 
     private function createMediaFile($data) {
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/FilesystemSupport.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
         $source = $this->initMediaSource($data);
         // createObject concatenates container + name, so the container must end with "/".
-        $dir = isset($data['path']) ? trim((string) $data['path'], '/') : '';
+        $dir = isset($data['path']) ? \ModxMcp\Tools\MediaSourceMutationSupport::relativePath($data['path'], true) : '';
         $dir = ($dir === '') ? '/' : $dir . '/';
-        $name = isset($data['name']) ? (string) $data['name'] : '';
+        $name = \ModxMcp\Tools\MediaSourceMutationSupport::leafName(isset($data['name']) ? $data['name'] : '');
         if ($name === '') { throw new ModxMCPClientException('create_media_file: "name" is required.'); }
         $res = $source->createObject($dir, $name, isset($data['content']) ? (string) $data['content'] : '');
         if ($res === false) { throw new ModxMCPClientException('create_media_file failed: ' . $this->mediaSourceError($source, 'unknown error')); }
@@ -1864,8 +1866,10 @@ class modxMCP {
     }
 
     private function updateMediaFile($data) {
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/FilesystemSupport.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
         $source = $this->initMediaSource($data);
-        $path = isset($data['path']) ? (string) $data['path'] : '';
+        $path = \ModxMcp\Tools\MediaSourceMutationSupport::relativePath(isset($data['path']) ? $data['path'] : '');
         if ($path === '') { throw new ModxMCPClientException('update_media_file: "path" (file) is required.'); }
         if (!array_key_exists('content', $data)) { throw new ModxMCPClientException('update_media_file: "content" is required.'); }
         $res = $source->updateObject($path, (string) $data['content']);
@@ -1876,8 +1880,10 @@ class modxMCP {
     }
 
     private function deleteMediaFile($data) {
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/FilesystemSupport.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
         $source = $this->initMediaSource($data);
-        $path = isset($data['path']) ? (string) $data['path'] : '';
+        $path = \ModxMcp\Tools\MediaSourceMutationSupport::relativePath(isset($data['path']) ? $data['path'] : '');
         if ($path === '') { throw new ModxMCPClientException('delete_media_file: "path" is required.'); }
         $res = $source->removeObject($path);
         if ($res === false) { throw new ModxMCPClientException('delete_media_file failed: ' . $this->mediaSourceError($source, 'unknown error')); }
@@ -1887,9 +1893,11 @@ class modxMCP {
     }
 
     private function renameMediaFile($data) {
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/FilesystemSupport.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
         $source = $this->initMediaSource($data);
-        $path = isset($data['path']) ? (string) $data['path'] : '';
-        $newName = isset($data['new_name']) ? (string) $data['new_name'] : '';
+        $path = \ModxMcp\Tools\MediaSourceMutationSupport::relativePath(isset($data['path']) ? $data['path'] : '');
+        $newName = \ModxMcp\Tools\MediaSourceMutationSupport::leafName(isset($data['new_name']) ? $data['new_name'] : '');
         if ($path === '' || $newName === '') { throw new ModxMCPClientException('rename_media_file: "path" and "new_name" are required.'); }
         $res = $source->renameObject($path, $newName);
         if ($res === false) { throw new ModxMCPClientException('rename_media_file failed: ' . $this->mediaSourceError($source, 'unknown error')); }
@@ -1899,9 +1907,15 @@ class modxMCP {
     }
 
     private function createMediaFolder($data) {
+        if (array_key_exists('path', $data)) {
+            throw new ModxMCPClientException('create_media_folder: unsupported path field; use parent for the destination directory.');
+        }
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/FilesystemSupport.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
         $source = $this->initMediaSource($data);
-        $parent = isset($data['parent']) ? (string) $data['parent'] : '/';
-        $name = isset($data['name']) ? (string) $data['name'] : '';
+        $parent = \ModxMcp\Tools\MediaSourceMutationSupport::relativePath(isset($data['parent']) ? $data['parent'] : '/', true);
+        $parent = $parent === '' ? '/' : $parent . '/';
+        $name = \ModxMcp\Tools\MediaSourceMutationSupport::leafName(isset($data['name']) ? $data['name'] : '');
         if ($name === '') { throw new ModxMCPClientException('create_media_folder: "name" is required.'); }
         $res = $source->createContainer($name, $parent);
         if ($res === false) { throw new ModxMCPClientException('create_media_folder failed: ' . $this->mediaSourceError($source, 'unknown error')); }
@@ -1911,8 +1925,10 @@ class modxMCP {
     }
 
     private function deleteMediaFolder($data) {
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/FilesystemSupport.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
         $source = $this->initMediaSource($data);
-        $rel = isset($data['path']) ? trim((string) $data['path'], '/') : '';
+        $rel = \ModxMcp\Tools\MediaSourceMutationSupport::relativePath(isset($data['path']) ? $data['path'] : '');
         if ($rel === '') { throw new ModxMCPClientException('delete_media_folder: "path" is required (refusing to remove the source root).'); }
         // MODX 3 media sources require paths relative to the source root.
         $path = $rel;

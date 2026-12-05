@@ -10,14 +10,20 @@ class MediaFolderCreateTool implements ToolInterface
 
     public function execute($context, array $data)
     {
-        $source = MediaSourceMutationSupport::resolveForFileOperation($context, $data);
-        $parent = isset($data['parent']) ? (string)$data['parent'] : '/';
-        $name = isset($data['name']) ? (string)$data['name'] : '';
-        if ($name === '') {
+        if (array_key_exists('path', $data)) {
             throw new \ModxMCPClientException(
-                'create_media_folder: "name" is required.'
+                'create_media_folder: unsupported path field; use parent for the destination directory.'
             );
         }
+        $source = MediaSourceMutationSupport::resolveForFileOperation($context, $data);
+        $parentDir = MediaSourceMutationSupport::relativePath(
+            isset($data['parent']) ? $data['parent'] : '/',
+            true
+        );
+        $parent = $parentDir === '' ? '/' : $parentDir . '/';
+        $name = MediaSourceMutationSupport::leafName(
+            isset($data['name']) ? $data['name'] : ''
+        );
         $result = $source->createContainer($name, $parent);
         if ($result === false) {
             throw new \ModxMCPClientException(
