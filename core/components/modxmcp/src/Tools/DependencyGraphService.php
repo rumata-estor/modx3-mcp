@@ -58,6 +58,7 @@ class DependencyGraphService
         $edges = array();   // "from|to|kind" => array(from, to, kind)
         $missing = array(); // "from|kind|name" => row
         $sources = array(); // node index => list of refs found in its source
+        $skippedStatic = 0;
 
         // --- Nodes: every element is a node (structure, not content). ---
         foreach ($elementTypes as $type => $m) {
@@ -91,9 +92,17 @@ class DependencyGraphService
                 // EN: graph analysis; use the common safe-read boundary.
                 if ($o->get('static')) {
                     $contentMap = ElementContentSupport::map($context, $type);
-                    list($raw) = ElementContentSupport::read(
-                        $context, $o, $contentMap
-                    );
+                    try {
+                        list($raw) = ElementContentSupport::read(
+                            $context, $o, $contentMap
+                        );
+                    } catch (\ModxMCPClientException $error) {
+                        // RU: Не читаем запрещённый файл и не подменяем его данными БД.
+                        // EN: Never read the denied file or substitute stale DB content.
+                        ++$skippedStatic;
+                        $nodes[$i]['content_unavailable'] = true;
+                        $raw = '';
+                    }
                 } else {
                     $raw = (string)$o->get($m['content']);
                 }
@@ -292,7 +301,7 @@ class DependencyGraphService
         // large sites (where a content LIKE scan is too costly); `verify_orphans` forces it.
         $resTotal = (int) $modx->getCount($platform->className('resource'));
         $verified = isset($data['verify_orphans']) ? !empty($data['verify_orphans']) : ($resTotal <= 5000);
-        foreach ($candidates as $n) {
+        foreach ($skippedStatic === 0 ? $candidates : array() as $n) {
             if ($verified) {
                 $prefix = ($n['type'] === 'chunk') ? '[[$' : (($n['type'] === 'tv') ? '[[*' : '[[');
                 $unc    = ($n['type'] === 'chunk') ? '[[!$' : (($n['type'] === 'tv') ? '[[!*' : '[[!');
@@ -309,6 +318,20 @@ class DependencyGraphService
                 'name'   => $n['name'],
                 'reason' => ($n['type'] === 'tv') ? 'not attached to any template and never referenced' : 'never referenced',
             );
+        }
+        // RU: Непрочитанный элемент может ссылаться на любой другой элемент.
+        // EN: An unread source may reference any node; suppress all orphan claims.
+        $graphComplete = $skippedStatic === 0;
+        if (!$graphComplete) {
+            $orphans = array();
+            $verified = false;
+        }
+        $coverage = array(
+            'graph_complete' => $graphComplete,
+            'skipped_static_count' => $skippedStatic,
+        );
+        if (!$graphComplete) {
+            $coverage['warning'] = 'Dependency graph is incomplete: some static element content could not be read safely. Known links are shown; absence of a link does not establish that an element is unused. Orphan candidates are withheld.';
         }
         $missing = array_values($missing);
 
@@ -340,10 +363,12 @@ class DependencyGraphService
             . '. An add-on can still reference an element from its own tables, and dynamic names'
             . ' ($modx->getChunk($var)) are invisible. Confirm with delete_element {dry_run:true}.';
 
+        if (!$graphComplete) { $orphanNote = $coverage['warning']; }
+
         if ($format === 'summary') {
             return array('stats' => $stats, 'missing' => $missing, 'orphans' => $orphans,
                 'orphans_note' => $orphanNote,
-                'note' => 'Health summary only. Call again without format:"summary" for the nodes/edges graph.');
+                'note' => 'Health summary only. Call again without format:"summary" for the nodes/edges graph.') + $coverage;
         }
 
         // --- Optional focus: keep only what is within `depth` hops of one element. ---
@@ -400,7 +425,7 @@ class DependencyGraphService
             $result['orphans'] = $orphans;
             if ($orphans) { $result['orphans_note'] = $orphanNote; }
         }
-        return $result;
+        return $result + $coverage;
     }
 
     /** BFS `depth` hops out of / into a focus node. `focus` is "name" or "type:name". */
