@@ -1,0 +1,86 @@
+<?php
+// Disposable integration regression: partial resource updates must retain
+// editor, search and cache flags; explicitly supplied flags must persist.
+$config=(string)getenv('MODX_CONFIG_CORE');
+$temp=(string)getenv('RUNNER_TEMP');
+if(PHP_SAPI!=='cli' || getenv('MODXMCP_DISPOSABLE_CI')!=='1'
+    || strpos($temp,'/home/runner/')!==0 || !is_file($config)
+    || realpath($config)!==realpath($temp.'/modx-site/config.core.php'))exit(3);
+require $config;
+$is2=!is_file(MODX_CORE_PATH.'src/Revolution/modX.php');
+if($is2){
+    require_once MODX_CORE_PATH.'model/modx/modx.class.php';
+    $modx=new modX();$resourceClass='modResource';
+}else{
+    require_once MODX_CORE_PATH.'vendor/autoload.php';
+    $modx=\MODX\Revolution\modX::getInstance();
+    $resourceClass='MODX\\Revolution\\modResource';
+}
+$modx->initialize('mgr');
+require_once MODX_CORE_PATH.'components/modxmcp/model/modxmcp.class.php';
+$api=new modxMCP($modx);
+$checks=0;
+function flagsCheck($condition,$label){
+    global $checks;
+    if(!$condition)throw new RuntimeException($label);
+    $checks++;
+}
+function flagsRpc($action,array $data=array()){
+    global $modx,$api;
+    $modx->setOption('modxmcp.disabled_groups','');
+    return $api->processRequest($action,'',$data);
+}
+function flagsRead($id){
+    global $modx,$resourceClass;
+    $r=$modx->getObject($resourceClass,array('id'=>$id),false);
+    flagsCheck((bool)$r,'RESOURCE_FLAGS_FIXTURE_MISSING');
+    return $r;
+}
+function flagsAssert($id,array $expected,$phase){
+    $row=flagsRead($id);
+    $read=flagsRpc('get_element',array('type'=>'resource','id'=>$id));
+    foreach($expected as $field=>$value){
+        flagsCheck((int)$row->get($field)===$value,
+            'RESOURCE_FLAGS_DEFECT '.$phase.' '.$field);
+        flagsCheck(isset($read[$field]) && (int)$read[$field]===$value,
+            'RESOURCE_FLAGS_READBACK_MISMATCH '.$phase.' '.$field);
+    }
+}
+$id=0;
+$tag=bin2hex(random_bytes(6));
+try{
+    $created=flagsRpc('create_element',array(
+        'type'=>'resource','name'=>'CI resource flags '.$tag,
+        'alias'=>'ci-flags-'.$tag,'content'=>'BEFORE',
+        'published'=>0,'hidemenu'=>1,'template'=>0,'parent'=>0));
+    $id=(int)($created['id']??0);
+    flagsCheck($id>0,'RESOURCE_FLAGS_CREATE_FAILED');
+    // Simulate prior administrator edits via the native MODX object API.
+    // This does not depend on MCP's ability to accept those fields on create.
+    foreach(array(0,1) as $value){
+        $expected=array('richtext'=>$value,'searchable'=>$value,'cacheable'=>$value);
+        $row=flagsRead($id);
+        foreach($expected as $field=>$flag)$row->set($field,$flag);
+        flagsCheck($row->save(),'RESOURCE_FLAGS_FIXTURE_SAVE_FAILED');
+        flagsAssert($id,$expected,'seed');
+        $content='AFTER_'.$value;
+        flagsRpc('update_element',array('type'=>'resource','id'=>$id,'content'=>$content));
+        flagsCheck((string)flagsRead($id)->get('content')===$content,'RESOURCE_CONTENT_UPDATE_FAILED');
+        flagsAssert($id,$expected,'partial');
+    }
+    $expected=array('richtext'=>0,'searchable'=>0,'cacheable'=>0);
+    flagsRpc('update_element',array('type'=>'resource','id'=>$id)+$expected);
+    flagsAssert($id,$expected,'explicit_update');
+    // Explicit creation also uses the same field filter.
+    $created=flagsRpc('create_element',array(
+        'type'=>'resource','name'=>'CI resource flags explicit '.$tag,
+        'alias'=>'ci-flags-explicit-'.$tag,'content'=>'EXPLICIT',
+        'published'=>0,'hidemenu'=>1,'template'=>0,'parent'=>0)+$expected);
+    $second=(int)($created['id']??0);
+    flagsCheck($second>0,'RESOURCE_FLAGS_EXPLICIT_CREATE_FAILED');
+    try{flagsAssert($second,$expected,'explicit_create');}
+    finally{flagsRpc('delete_element',array('type'=>'resource','id'=>$second));}
+    echo 'RESOURCE_FLAGS_E2E_OK platform='.($is2?'modx2':'modx3').' checks='.$checks.PHP_EOL;
+}finally{
+    if($id>0)flagsRpc('delete_element',array('type'=>'resource','id'=>$id));
+}
