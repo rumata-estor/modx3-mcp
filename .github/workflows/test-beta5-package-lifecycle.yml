@@ -253,3 +253,24 @@ jobs:
           status=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18765/assets/components/modxmcp/api.php)
           test "$status" = 404
           echo "BETA5_FINAL_FRONTEND_OK API_HTTP_404"
+      - name: Preserve the exact lifecycle-tested transport and provenance
+        if: matrix.provider_fixture == '1'
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          sig="${BUILD_PLATFORM}mcp-1.2.8-beta5"
+          mkdir -p "$RUNNER_TEMP/provider-lifecycle-artifact"
+          cp "$RUNNER_TEMP/beta5-lifecycle.transport.zip" "$RUNNER_TEMP/provider-lifecycle-artifact/$sig.transport.zip"
+          cd "$RUNNER_TEMP/provider-lifecycle-artifact"
+          sha256sum "$sig.transport.zip" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > SOURCE_COMMIT.txt
+      - name: Upload provider-lifecycle-verified ZIP (unpublished)
+        if: matrix.provider_fixture == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}mcp-1.2.8-beta5-PROVIDER-LIFECYCLE-VERIFIED
+          path: ${{ runner.temp }}/provider-lifecycle-artifact/
+          if-no-files-found: error
+          retention-days: 90
