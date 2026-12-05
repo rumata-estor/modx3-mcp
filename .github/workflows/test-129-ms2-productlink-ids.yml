@@ -1,0 +1,34 @@
+name: 1.2.9 miniShop2 product-link input boundary
+on:
+  push:
+    branches: ['test/129-ms2-productlink-ids']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.2']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Confirm baseline and validate candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ms2-baseline/_build"
+          git archive fdf5b74b75bebaa5d6f7e87194985444791d0fe2 core/components/modxmcp | tar -xf - -C "$RUNNER_TEMP/ms2-baseline"
+          cp _build/test.ms2-productlink-ids-129.php "$RUNNER_TEMP/ms2-baseline/_build/"
+          for platform in modx2 modx3; do
+            VARIANT=baseline php -n "$RUNNER_TEMP/ms2-baseline/_build/test.ms2-productlink-ids-129.php" "$platform"
+            VARIANT=candidate php -n _build/test.ms2-productlink-ids-129.php "$platform"
+          done
+          python3 _build/test.modx2-php-compat.py
+          python3 _build/test.client-server-actions.py

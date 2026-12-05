@@ -2645,6 +2645,10 @@ class modxMCP {
         $cfg = $map[$action];
         $props = is_array($data) ? $data : array();
         unset($props['action'], $props['elementType']);
+        if (in_array($action, array('ms2_create_product_link', 'ms2_delete_product_link'), true)) {
+            require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MiniShop2Support.php';
+            $props = \ModxMcp\Tools\MiniShop2Support::productLinkPayload($props);
+        }
         if (!empty($cfg['list']) && !isset($props['limit'])) { $props['limit'] = 0; }
 
         // A category is an msCategory resource. The ms2 category create/update processors extend
