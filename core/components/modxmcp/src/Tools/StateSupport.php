@@ -76,7 +76,7 @@ class StateSupport
         }
         $path = $modx->getOption($pathOption, null, $default);
         if (!is_string($path) || $path === '' || !is_dir($path)) {
-            throw new \ModxMCPClientException($message);
+            throw new \ModxMCPClientException('OPTIONAL_ADDON_UNAVAILABLE: ' . $message);
         }
     }
 

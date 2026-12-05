@@ -7,7 +7,7 @@ class RegistryUserFake {
     public function get($key) { return in_array($key, array('active','sudo'), true) ? 1 : null; }
 }
 class RegistryModxFake {
-    public $user; public $disabled = '';
+    public $user; public $disabled = ''; public $userMissing = false;
     public function getOption($key, $options = null, $default = null) {
         if ($key === 'modxmcp.service_user_id') return 1;
         if ($key === 'modxmcp.disabled_groups') return $this->disabled;
@@ -16,7 +16,7 @@ class RegistryModxFake {
     public function getObject($class, $where) {
         if ($where !== array('id'=>1) || !in_array($class, array('modUser','MODX\\Revolution\\modUser'), true))
             throw new RuntimeException('Unexpected legacy database access');
-        return new RegistryUserFake();
+        return $this->userMissing ? null : new RegistryUserFake();
     }
 }
 class RegistryToolFake {
@@ -44,7 +44,7 @@ $class = new ReflectionClass('modxMCP');
 $runtimeProperty = $class->getProperty('modularRuntime');
 $runtimeProperty->setAccessible(true);
 $checks = 0;
-foreach (array('no_runtime','unknown','unsupported','disappeared','support_changed','missing_cas','disabled_group','success') as $case) {
+foreach (array('no_runtime','unknown','unsupported','disappeared','support_changed','missing_cas','disabled_group','missing_service_user','success') as $case) {
     $instance = $class->newInstanceWithoutConstructor();
     $instance->modx = new RegistryModxFake();
     $runtime = new RegistryRuntimeFake();
@@ -57,6 +57,7 @@ foreach (array('no_runtime','unknown','unsupported','disappeared','support_chang
     if ($case === 'missing_cas') $tool->mutation = true;
     $runtimeProperty->setValue($instance, $case === 'no_runtime' ? null : $runtime);
     if ($case === 'disabled_group') $instance->modx->disabled = 'property_sets';
+    if ($case === 'missing_service_user') $instance->modx->userMissing = true;
     $action = $case === 'disabled_group' ? 'list_property_sets' : ($case === 'missing_cas' ? 'update_element' : 'get_element');
     try {
         $result = $instance->processRequest($action, 'chunk', array('id'=>42));
@@ -64,7 +65,12 @@ foreach (array('no_runtime','unknown','unsupported','disappeared','support_chang
         checkResult($result === array('id'=>42,'type'=>'chunk') && $tool->calls === 1, 'read did not use module');
     } catch (ModxMCPClientException $e) {
         $prefix = $case === 'missing_cas' ? 'CAS_REQUIRED:' : 'CAS_RUNTIME_REQUIRED:';
-        $denied = $case === 'disabled_group' ? strpos($e->getMessage(), 'property_sets') !== false : strpos($e->getMessage(), $prefix) === 0;
+        if ($case === 'disabled_group') $prefix = 'CAPABILITY_DISABLED:';
+        if ($case === 'missing_service_user') $prefix = 'SERVICE_USER_INVALID:';
+        $denied = strpos($e->getMessage(), $prefix) === 0;
+        $diagnostic = \ModxMcp\Diagnostics\ErrorCatalog::fields($e->getMessage());
+        checkResult($diagnostic['code'] === rtrim($prefix, ':')
+            && $diagnostic['outcome'] === 'not_applied', $case.' wrong diagnostic');
         checkResult($case !== 'success' && $denied && $tool->calls === 0, $case.' wrong refusal');
     }
     $checks++;
