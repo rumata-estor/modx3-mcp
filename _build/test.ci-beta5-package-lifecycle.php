@@ -122,7 +122,7 @@ if($mode==='baseline'){
 if($mode==='local-registration'){
     lcCheck($providerFixture,'local registration only in provider fixture');
     lcCheck(!$modx->getObject($package,array('signature'=>$beta),false),'candidate not registered yet');
-    lcObject($modx,$package,array('signature'=>$beta,'package_name'=>$prefix,'workspace'=>1,
+    lcObject($modx,$package,array('signature'=>$beta,'source'=>$beta.'.transport.zip','package_name'=>$prefix,'workspace'=>1,
         'provider'=>0,'state'=>1,'version_major'=>1,'version_minor'=>2,'version_patch'=>8,
         'release'=>'beta','release_index'=>5));
     echo "BETA5_LOCAL_SCAN_REGISTRATION_REPRODUCED\n";exit(0);
