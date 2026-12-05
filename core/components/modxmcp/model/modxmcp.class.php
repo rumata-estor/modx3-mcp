@@ -5550,10 +5550,16 @@ class modxMCP {
     }
 
     private function normalizeSystemSetting(modSystemSetting $setting) {
+        // Mask credential values in setting responses, not in storage.
+        $key = (string)$setting->get('key');
+        $isSecret = preg_match(
+            '/(?:\A|[._-])(?:token|secret|password|passwd|private_key|api_key|access_key|credentials)(?:\z|[._-])/iD',
+            $key
+        ) === 1;
         return [
             'id' => $setting->get('id'),
-            'key' => $setting->get('key'),
-            'value' => $setting->get('value'),
+            'key' => $key,
+            'value' => $isSecret ? '[REDACTED]' : $setting->get('value'),
             'xtype' => $setting->get('xtype'),
             'namespace' => $setting->get('namespace'),
             'area' => $setting->get('area'),
