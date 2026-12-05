@@ -86,6 +86,12 @@ e-mail templates (`body_user`/`body_manager`, which reference chunks **by id**).
 
 ## Accuracy — what it does and does not see
 
+- **Partial static coverage:** if a static source cannot be read within the existing safety
+  boundary, the graph keeps known nodes and links and returns `graph_complete:false`,
+  `skipped_static_count` and a warning in every mode. Unread nodes are marked
+  `content_unavailable:true`. No orphan candidates are reported. Missing links in a partial
+  graph never establish that an element is unused. The denied file is not read.
+
 - **Reported as `missing` only for explicit `[[$chunk]]` / `[[snippet]]` tags.** Property and PHP
   references become edges when they resolve, but are never reported as broken — they are
   heuristics and would produce false alarms.
@@ -103,8 +109,8 @@ e-mail templates (`body_user`/`body_manager`, which reference chunks **by id**).
 
 ## Typical workflows
 
-**Before deleting a chunk** — `{"focus":"chunk:oldPromo","direction":"in"}`; empty result plus an
-entry in `orphans` means it is genuinely unused. Then `modx_delete_element` with `dry_run:true`.
+**Before deleting a chunk** — `{"focus":"chunk:oldPromo","direction":"in"}`; a complete graph with no inbound links and an
+entry in `orphans` identifies only an unused candidate, not proof. Then `modx_delete_element` with `dry_run:true`.
 
 **Before renaming** — the same call lists every element that must be updated; feed those names to
 `modx_replace_across` (with `dry_run:true` first).

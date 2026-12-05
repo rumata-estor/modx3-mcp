@@ -8,6 +8,7 @@ namespace ModxMcp\Tools {
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/StaticFileWriteSupport.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/ElementContentSupport.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/SearchSupport.php';
+    require_once __DIR__.'/../core/components/modxmcp/src/Tools/DependencyGraphService.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/ToolInterface.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/ElementSupport.php';
     require_once __DIR__.'/../core/components/modxmcp/src/Tools/ElementMutationSupport.php';
@@ -20,6 +21,7 @@ class SearchFakeQuery {
     public $conditions=array();
     public function where($value){$this->conditions[]=$value;return $this;}
     public function limit($value){return $this;}
+    public function select($value){return $this;}
 }
 class SearchFakeChunk {
     public $file;public $id;public $name;
@@ -49,7 +51,7 @@ class SearchFakeModx {
         if($name==='assets_path')return $this->root.'/assets/';
         return null;
     }
-    public function getCount($class,$query){return 0;}
+    public function getCount($class,$query=null){return 0;}
     public function newQuery($class,$criteria=array()){return new SearchFakeQuery();}
     public function getObject($class,$criteria,$cache=false){
         if($class==='template')return $this->template;
@@ -57,8 +59,9 @@ class SearchFakeModx {
         foreach(array_merge(array($this->chunk),$this->others) as $o)if($o->id===$criteria)return $o;
         return null;
     }
-    public function getCollection($class,$query){
+    public function getCollection($class,$query=null){
         if($class!=='FakeChunk')return array();
+        if($query===null)return array_merge(array($this->chunk),$this->others);
         foreach($query->conditions as $condition){
             if(is_array($condition) && ($condition['static']??null)===1){
                 return array_merge(array($this->chunk),$this->others);
@@ -131,6 +134,28 @@ try{
     $limited=$find->execute($ctx,array('name'=>'SAFE_SEARCH_NEEDLE','limit'=>1));
     searchAssert(!$limited['search_complete'] && $limited['search_limit_reached'],'result limit not disclosed');
     echo 'STATIC_SEARCH_BOUNDARY_OK checks=14'.PHP_EOL;
+    // RU: Реальный построитель графа должен сохранить разрешённые связи,
+    // RU: не читать внешний файл и не объявлять элементы неиспользуемыми.
+    // EN: Real graph builder must retain readable edges, never read outside
+    // EN: the boundary, and suppress orphan claims when coverage is incomplete.
+    file_put_contents($root.'/core/elements/chunks/safe.tpl','[[$static-fixture]]');
+    file_put_contents($root.'/outside/secret.txt','[[$PRIVATE_GRAPH_NEEDLE]]');
+    $chunk->file='core/elements/chunks/escape/secret.txt';
+    foreach(array(array(),array('format'=>'summary'),
+        array('focus'=>'chunk:static-fixture','direction'=>'in')) as $args){
+        $graph=\ModxMcp\Tools\DependencyGraphService::build($ctx,$args);
+        searchAssert($graph['graph_complete']===false && $graph['skipped_static_count']===1,'graph partial coverage missing');
+        searchAssert($graph['stats']['orphans_verified']===false && $graph['stats']['orphans']===0,'unsafe orphan claims');
+        searchAssert(empty($graph['orphans']) && !empty($graph['warning']),'graph warning missing');
+        searchAssert($graph['stats']['edges']===1,'valid dependency lost');
+        searchAssert(strpos(json_encode($graph),'PRIVATE_GRAPH_NEEDLE')===false && strpos(json_encode($graph),$root)===false,'graph leaked external data or path');
+        if(isset($graph['nodes']))searchAssert(count($graph['nodes'])===2 && count($graph['edges'])===1,'partial graph lost known relationship');
+    }
+    searchAssert($chunk->getContentCalls===0 && $safeChunk->getContentCalls===0,'graph unsafe native read');
+    $chunk->file='core/elements/chunks/safe.tpl';
+    $graph=\ModxMcp\Tools\DependencyGraphService::build($ctx,array('format'=>'summary'));
+    searchAssert($graph['graph_complete']===true && $graph['skipped_static_count']===0 && $graph['stats']['orphans_verified']===true,'complete graph regression');
+    echo 'DEPENDENCY_GRAPH_PARTIAL_STATIC_OK modes=3'.PHP_EOL;
 }finally{
     unlink($root.'/core/elements/chunks/escape');
     unlink($root.'/core/elements/chunks/safe.tpl');
