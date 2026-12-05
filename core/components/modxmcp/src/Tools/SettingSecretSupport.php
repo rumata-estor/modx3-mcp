@@ -13,7 +13,7 @@ final class SettingSecretSupport
 
     public static function row(array $row)
     {
-        if (!self::isSensitiveKey((string)($row['key'] ?? ''))) { return $row; }
+        if (!self::isSensitiveKey((isset($row['key']) ? (string)$row['key'] : ''))) { return $row; }
         foreach (array('value', 'default', 'default_value') as $field) {
             if (array_key_exists($field, $row)) { $row[$field] = '[REDACTED]'; }
         }
