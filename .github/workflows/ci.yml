@@ -91,6 +91,7 @@ jobs:
           python3 _build/test.security-source-wiring.py
           python3 _build/test.http-error-redaction.py
           php _build/test.error-catalog.php
+          php _build/test.cas-snapshot-diagnostics.php
           php _build/test.error-log-lookup.php
           node _build/test.error-presenter.cjs
           php _build/test.secret-redaction-integration.php

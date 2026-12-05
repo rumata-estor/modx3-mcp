@@ -5,6 +5,10 @@
 const assert = require("assert");
 const presenter = require("../client/error-presenter");
 const cases = [
+  { code: "CAS_SNAPSHOT_INVALID", outcome: "not_applied", retry_policy: "after_client_fix" },
+  { code: "CAS_SELECTOR_INVALID", outcome: "not_applied", retry_policy: "after_client_fix" },
+  { code: "CAS_TARGET_INCOMPLETE", outcome: "not_applied", retry_policy: "after_client_fix" },
+  { code: "CAS_LOCK_UNAVAILABLE", outcome: "not_applied", retry_policy: "after_admin_check" },
   { code: "TV_RENDERING_DISABLED", outcome: "not_applied", retry_policy: "after_admin_check" },
   { code: "AUTH_DENIED", outcome: "not_applied", retry_policy: "after_authorization" },
   { code: "MANUAL_REVIEW_REQUIRED", outcome: "not_applied", retry_policy: "after_review" },
@@ -31,6 +35,10 @@ for (const c of cases) {
   assert(!visible.includes("SUPER_SECRET"), "server exception must not be printed");
   assert(!presenter.debugLine(result).includes("SUPER_SECRET"));
 }
+const nativeStale = presenter.fromHttp({error:'STALE_STATE {"status":"STALE_STATE","reason":"target_changed"}'},400,"update_element");
+assert.strictEqual(nativeStale.code,"STALE_STATE");
+assert.strictEqual(nativeStale.outcome,"not_applied");
+assert.strictEqual(nativeStale.retry_policy,"after_review");
 const legacy = presenter.fromHttp(
   { error: "CAS_REQUIRED: token=SUPER_SECRET" }, 400, "update_element");
 assert.strictEqual(legacy.code, "CAS_REQUIRED");

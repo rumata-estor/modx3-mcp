@@ -11,6 +11,10 @@ function checkError($value, $label) {
     if (!$value) throw new RuntimeException('ERROR_CATALOG_FAIL ' . $label);
 }
 $cases = array(
+    array('CAS_SNAPSHOT_INVALID: password=SUPER_SECRET', 'CAS_SNAPSHOT_INVALID', 'not_applied', 'after_client_fix'),
+    array('CAS_SELECTOR_INVALID: password=SUPER_SECRET', 'CAS_SELECTOR_INVALID', 'not_applied', 'after_client_fix'),
+    array('CAS_TARGET_INCOMPLETE: password=SUPER_SECRET', 'CAS_TARGET_INCOMPLETE', 'not_applied', 'after_client_fix'),
+    array('CAS_LOCK_UNAVAILABLE: password=SUPER_SECRET', 'CAS_LOCK_UNAVAILABLE', 'not_applied', 'after_admin_check'),
     array(\ModxMcp\Security\MutationOutcomeGuard::POST_COMMIT_MESSAGE,
         'MUTATION_OUTCOME_UNCERTAIN', 'unknown', 'verify_before_retry'),
     array('TV_RENDERING_DISABLED: raw only', 'TV_RENDERING_DISABLED', 'not_applied', 'after_admin_check'),
@@ -19,6 +23,7 @@ $cases = array(
     array('MANUAL_REVIEW_REQUIRED: conflict unknown', 'MANUAL_REVIEW_REQUIRED', 'not_applied', 'after_review'),
     array('CAS_REQUIRED: revision required', 'CAS_REQUIRED', 'not_applied', 'after_refresh'),
     array('AUTH_DENIED: no permission', 'AUTH_DENIED', 'not_applied', 'after_authorization'),
+    array('STALE_STATE {"status":"STALE_STATE","reason":"target_changed"}', 'STALE_STATE', 'not_applied', 'after_review'),
     array('STALE_STATE: changed', 'STALE_STATE', 'not_applied', 'after_review'),
     array('MUTATION_OUTCOME_UNCERTAIN: failure', 'MUTATION_OUTCOME_UNCERTAIN', 'unknown', 'verify_before_retry'),
     array('SECURE_STATIC_IO_UNAVAILABLE: refuse', 'SECURE_STATIC_IO_UNAVAILABLE', 'unknown', 'after_admin_check'),

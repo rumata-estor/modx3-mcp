@@ -6,6 +6,7 @@ const crypto = require("crypto");
 
 const SAFE_CODES = new Set([
   "AUTH_DENIED", "CAS_REQUIRED", "STALE_STATE", "MANUAL_REVIEW_REQUIRED", "MUTATION_OUTCOME_UNCERTAIN",
+  "CAS_SNAPSHOT_INVALID", "CAS_SELECTOR_INVALID", "CAS_TARGET_INCOMPLETE", "CAS_LOCK_UNAVAILABLE",
   "SECURE_STATIC_IO_UNAVAILABLE", "STATIC_READ_FAILED", "ACL_INDEX_REQUIRED",
   "PROJECT_BUSY", "BACKUP_FAILED", "HTTPS_REQUIRED", "METHOD_NOT_ALLOWED",
   "MCP_DISABLED", "IP_NOT_ALLOWED", "UNAUTHORIZED", "PAYLOAD_TOO_LARGE",
@@ -31,6 +32,22 @@ const FALLBACK = {
     "Отсутствуют обязательные CAS-предусловия.",
     "Если используется старый Node MCP-клиент, обновите клиент MODX MCP до соответствующей версии и перезапустите MCP-приложение. При прямом HTTP-подключении исправьте формат запроса. Получите актуальное состояние через get_site_state и передайте обязательные CAS-предусловия; не отключайте защиту. https://github.com/rumata-estor/modx3-mcp/releases",
     "not_applied", "after_refresh"],
+  CAS_SNAPSHOT_INVALID: ["Не удалось получить снимок состояния.",
+    "Список объектов read_set должен быть массивом, содержащим не более 32 элементов.",
+    "Агенту нужно исправить формат списка или разбить его на несколько запросов get_site_state.",
+    "not_applied", "after_client_fix"],
+  CAS_SELECTOR_INVALID: ["Не удалось определить объект для проверки состояния.",
+    "В read_set указан неподдерживаемый тип объекта или отсутствует его идентификатор.",
+    "Агенту нужно проверить тип объекта и указать его id, name или key согласно схеме get_site_state.",
+    "not_applied", "after_client_fix"],
+  CAS_TARGET_INCOMPLETE: ["Нельзя проверить только часть изменяемого объекта.",
+    "Для защиты от перезаписи чужих изменений нужен полный отпечаток целевого объекта.",
+    "Агенту нужно запросить get_site_state с ролью target без ограничения fields до подготовки изменения.",
+    "not_applied", "after_client_fix"],
+  CAS_LOCK_UNAVAILABLE: ["Не удалось получить общую блокировку сайта.",
+    "База данных не подтвердила получение защитной блокировки. Возможно, выполняется другая операция или блокировка недоступна.",
+    "Повторите чтение состояния после завершения другой операции. Если ошибка сохраняется, попросите администратора проверить поддержку и доступность блокировок базы данных. Не отключайте защиту.",
+    "not_applied", "after_admin_check"],
   STALE_STATE: ["Данные изменились после предыдущего чтения.",
     "Сохранённый снимок устарел.",
     "Сравните актуальные данные и согласуйте новую запись; не затирайте чужие изменения.",
@@ -160,6 +177,7 @@ function safeCode(raw) {
 }
 function legacyCode(text) {
   if (typeof text !== "string") return null;
+  if (text.startsWith("STALE_STATE {")) return "STALE_STATE";
   const match = /^([A-Z][A-Z0-9_]{2,63}):/.exec(text);
   if (match) {
     if (match[1] === "CAS_CONFLICT" || match[1] === "STALE_REVISION") return "STALE_STATE";
