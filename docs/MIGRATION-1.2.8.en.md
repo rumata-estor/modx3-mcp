@@ -28,3 +28,9 @@ Update the Node client together with the component if you use it. Direct HTTP in
 5. On `MUTATION_OUTCOME_UNCERTAIN`, stop, inspect actual state and do not retry or compensate automatically. To return to 1.2.7 restore verified file and database backups; installing an old ZIP over Beta is not a proven rollback.
 
 See the [community test plan](BETA-1.2.8-TESTING.md). Report ordinary defects in [Issues](https://github.com/rumata-estor/modx3-mcp/issues); report suspected vulnerabilities [privately](https://github.com/rumata-estor/modx3-mcp/security/advisories/new). Never publish secrets.
+
+### Package history and rollback
+- Known provider and local ZIP identities for the same MCP platform are reconciled into one Manager group during upgrade. Usable rollback history is retained. Full uninstall retires superseded installation markers and removes verified local orphan records without an archive or unpacked tree.
+- Do not uninstall a historical package separately while the new version uses shared files. Full uninstall and fresh installation generate a new token; use verified backups to restore original configuration.
+- If Manager selects an inactive local `1.2.7-pl` over installed provider `1.2.7-pl-2`, MODX has tied their version ordering. Verify the exact signature and installation state, retain the inactive ZIP and unpacked tree outside `core/packages`, and remove only the confirmed inactive registration using native Package Management. Never uninstall the working version or bulk-delete package records.
+- When testing revised builds with the same signature, preserve both old ZIP and old unpacked tree outside the scanned directory, and verify the new archive and deployed code hashes. This is not required for normal upgrades to a different signature.

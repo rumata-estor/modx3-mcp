@@ -16,7 +16,7 @@ class xPDOTransport {
 }
 class HistoryPackage {
     public $data;
-    public $saves=0;public $removes=0;public $removeFail=false;
+    public $saves=0;public $removes=0;public $removeFail=false;public $customWorkspace=false;
     public $fail=false;
     public function __construct($signature,$name,$installed='2026-01-01 00:00:00'){
         $this->data=array('signature'=>$signature,'package_name'=>$name,'installed'=>$installed,'workspace'=>1,'provider'=>0,'source'=>$signature.'.transport.zip');
@@ -24,7 +24,12 @@ class HistoryPackage {
     public function get($k){return $this->data[$k];}
     public function set($k,$v){$this->data[$k]=$v;return true;}
     public function save(){$this->saves++;return !$this->fail;}
+    public function getOne($name){return new HistoryWorkspace($this->customWorkspace);}
     public function removePackage($force=false,$uninstall=true){$this->removes++;return !$force && !$uninstall && !$this->get('installed') && !$this->removeFail;}
+}
+class HistoryWorkspace {
+    private $custom;public function __construct($custom){$this->custom=$custom;}
+    public function get($key){return $this->custom ? MODX_ASSETS_PATH : MODX_CORE_PATH;}
 }
 class HistoryQuery {
     private $value;private $fail;
@@ -78,7 +83,7 @@ try {
     foreach(array(2,3) as $major){
         $prefix='modx'.$major.'mcp';
         $cur=$prefix.'-1.2.8-beta5';
-        foreach(array('normal','install','upgrade','restore','files','symlink','records','query_fail','newer','unknown','missing_current','failed_save','alien','not_installed','provider_alias','unknown_alias','other_platform','orphan','orphan_remove_fail') as $case){
+        foreach(array('normal','install','upgrade','restore','files','symlink','records','query_fail','newer','unknown','missing_current','failed_save','alien','not_installed','provider_alias','unknown_alias','other_platform','orphan','orphan_remove_fail','custom_workspace') as $case){
             $current=new HistoryPackage($cur,strtoupper($prefix));
             $old=new HistoryPackage($prefix.'-1.2.7-pl',strtoupper($prefix));
             $older=new HistoryPackage($prefix.'-1.2.4-pl',strtoupper($prefix));
@@ -109,11 +114,12 @@ try {
             if($case==='not_installed')$current->data['installed']=null;
             $older->data['provider']=2;
             $archive=MODX_CORE_PATH.'packages/'.$old->get('signature').'.transport.zip';
-            if(!in_array($case,array('orphan','orphan_remove_fail'),true))file_put_contents($archive,'ROLLBACK_FIXTURE');
+            if(!in_array($case,array('orphan','orphan_remove_fail','custom_workspace'),true))file_put_contents($archive,'ROLLBACK_FIXTURE');
             if($case==='orphan_remove_fail')$old->removeFail=true;
+            if($case==='custom_workspace')$old->customWorkspace=true;
             $result=historyRun($m,$cur,$action,$restore);
             historyCheck($current->saves===0 && $inactive->saves===0,'current or inactive mutated: '.$case);
-            if(in_array($case,array('normal','alien','provider_alias','other_platform','orphan'),true)){
+            if(in_array($case,array('normal','alien','provider_alias','other_platform','orphan','custom_workspace'),true)){
                 historyCheck($result===true && $old->saves===1 && $older->saves===1
                     && $old->get('installed')===null && $older->get('installed')===null,'normal retirement');
                 historyCheck($old->removes===($case==='orphan'?1:0) && $older->removes===0 && $inactive->removes===1,'only local orphans removed');

@@ -79,6 +79,12 @@ $retire = array();
 $orphans = array();
 $packageRoot = rtrim(MODX_CORE_PATH, '/\\') . DIRECTORY_SEPARATOR . 'packages';
 $packageRootSafe = is_dir($packageRoot) && !is_link($packageRoot) && is_readable($packageRoot) && is_executable($packageRoot);
+$standardWorkspace = function ($record) use ($packageRoot) {
+    $workspace = $record->getOne('Workspace');
+    if (!$workspace) return false;
+    $path = (string)$workspace->get('path');
+    return $path !== '' && realpath(rtrim($path, '/\\') . DIRECTORY_SEPARATOR . 'packages') === realpath($packageRoot);
+};
 $foundCurrent = false;
 foreach ($records as $record) {
     $old = $record->get('signature');
@@ -97,7 +103,7 @@ foreach ($records as $record) {
     if ($active) $retire[] = $record;
     // A provider registration may permit re-download; a local archive or
     // unpacked tree may be needed for rollback. Neither is an orphan.
-    if ($packageRootSafe && (int)$record->get('workspace') === 1
+    if ($packageRootSafe && (int)$record->get('workspace') === 1 && $standardWorkspace($record)
         && (int)$record->get('provider') === 0
         && in_array((string)$record->get('source'), array('', $old . '.transport.zip'), true)) {
         $zip = $packageRoot . DIRECTORY_SEPARATOR . $old . '.transport.zip';
@@ -126,7 +132,7 @@ foreach ($orphans as $item) {
     clearstatcache(true, $zip);
     clearstatcache(true, $tree);
     if (!$record || $record->get('installed') || (int)$record->get('provider') !== 0
-        || (int)$record->get('workspace') !== 1
+        || (int)$record->get('workspace') !== 1 || !$standardWorkspace($record)
         || !in_array((string)$record->get('source'), array('', $old . '.transport.zip'), true)
         || !in_array(strtolower((string)$record->get('package_name')), $names, true)
         || !is_dir($packageRoot) || is_link($packageRoot) || !is_readable($packageRoot) || !is_executable($packageRoot)
