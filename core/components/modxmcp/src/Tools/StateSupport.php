@@ -137,7 +137,7 @@ class StateSupport
         $requested = $arguments['read_set'];
         if (!is_array($requested) || count($requested) > 32) {
             throw new \ModxMCPClientException(
-                'Invalid CAS read_set snapshot request (max 32).'
+                'CAS_SNAPSHOT_INVALID: Invalid CAS read_set snapshot request (max 32).'
             );
         }
         return self::withMutationLock($context, function () use ($context, $requested) {
@@ -153,7 +153,7 @@ class StateSupport
                     ), true)
                     || (empty($item['id']) && empty($item['name']) && empty($item['key']))) {
                     throw new \ModxMCPClientException(
-                        'Invalid CAS fingerprint request selector.'
+                        'CAS_SELECTOR_INVALID: Invalid CAS fingerprint request selector.'
                     );
                 }
                 $role = isset($item['role']) && $item['role'] === 'dependency'
@@ -162,7 +162,7 @@ class StateSupport
                 // tracking but NEVER valid for a write target.
                 if ($role === 'target' && !empty($item['fields'])) {
                     throw new \ModxMCPClientException(
-                        'CAS target fingerprint must cover complete state.'
+                        'CAS_TARGET_INCOMPLETE: CAS target fingerprint must cover complete state.'
                     );
                 }
                 $selector = array(
