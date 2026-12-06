@@ -8,10 +8,10 @@ MODX MCP permet à un client IA standard compatible MCP de travailler avec **MOD
 
 ## 1. Choisir le paquet MODX
 
-- **MODX 2.8.x :** `modx2mcp-1.2.7-pl.transport.zip`.
-- **MODX 3.x :** `modx3mcp-1.2.7-pl.transport.zip`.
+- **MODX 2.8.x :** `modx2mcp-1.2.8.transport.zip`.
+- **MODX 3.x :** `modx3mcp-1.2.8.transport.zip`.
 
-> La version 1.2.8 est en préparation ; la dernière version stable publiée est [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Version stable : [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Les deux variantes utilisent le même contrat public d’outils et le même client Node.js. Téléchargez le paquet approprié depuis [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) ou un fournisseur de paquets MODX pris en charge.
 
@@ -54,7 +54,7 @@ Sur la machine exécutant votre application IA, installez **Node.js 18+** avec n
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.7"
+        "github:rumata-estor/modx3-mcp#v1.2.8"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",

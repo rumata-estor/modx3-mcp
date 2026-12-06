@@ -8,10 +8,10 @@ MODX MCP ermöglicht einem standardkonformen MCP-kompatiblen KI-Client die Arbei
 
 ## 1. MODX-Paket auswählen
 
-- **MODX 2.8.x:** `modx2mcp-1.2.7-pl.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.7-pl.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
 
-> Version 1.2.8 wird vorbereitet; die zuletzt veröffentlichte stabile Version ist [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Änderungen an Sicherheit und Datenverarbeitung können zu Kompatibilitätsproblemen führen. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Stabile Version: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Änderungen an Sicherheit und Datenverarbeitung können zu Kompatibilitätsproblemen führen. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Beide Varianten verwenden denselben öffentlichen Tool-Vertrag und denselben Node.js-Client. Laden Sie das passende Paket von [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) oder einem unterstützten MODX-Paketanbieter herunter.
 
@@ -54,7 +54,7 @@ Installieren Sie auf dem Rechner Ihrer KI-Anwendung **Node.js 18+** mit npm/`npx
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.7"
+        "github:rumata-estor/modx3-mcp#v1.2.8"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",

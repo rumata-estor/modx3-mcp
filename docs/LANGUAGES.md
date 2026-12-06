@@ -22,4 +22,4 @@ Detailed per-tool input-schema tables remain in the canonical [English API](API.
 
 All API names, JSON fields, command-line flags, paths and environment variables are intentionally left unchanged in translated guides.
 
-[Last published transport release 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+[Current stable transport release 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8)

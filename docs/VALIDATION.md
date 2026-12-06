@@ -8,7 +8,7 @@
 - [Combined regression](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778): 6/6 jobs, 594 checks per platform including unit tests, MODX 2.8.9 and 3.2.4.
 - [Property Sets](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693): 4/4 jobs, 36 native candidate checks per platform and 94 unit checks. Valid definitions, rejection before persistence and both dispatchers verified.
 - Earlier eight-fix candidate: [native tests](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620217407) of miniShop2 2.9.3-pl on MODX 2 (31 checks) and relative paths in native file media sources (22 checks per platform). [Stock MCP client](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620753767): connection and read calls verified on both platforms.
-- Final nine-fix transport ZIPs have not yet been built; real-site acceptance and native Package Manager rollback are not verified.
+- [No-suffix transport matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/47633268675): 7/7 jobs. Fresh installation and upgrades from both 1.2.7 signature forms, token preservation and native package discovery passed on disposable MODX. Prior packages were built from the tag; original provider archives, manual site acceptance and native rollback were not verified.
 - These tests do not guarantee absolute security. Masking depends on recognized setting names; custom media-source drivers and filesystem races remain unverified.
 
 
@@ -165,7 +165,7 @@ Migrated actions:
 - `ms2_get_option`
 - `ms2_get_product_options`
 
-## Current modular mutation coverage (1.2.2)
+## Historical modular mutation coverage (1.2.2)
 
 The modular runtime now owns all **112** mutation actions.
 

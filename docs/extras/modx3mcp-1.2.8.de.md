@@ -10,7 +10,7 @@ MODX MCP verbindet KI-Assistenten über das Model Context Protocol mit einer MOD
 
 ## Herunterladen
 
-> Version 1.2.8 wird vorbereitet; die zuletzt veröffentlichte stabile Version ist [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+> Stabile Version: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
 ## Schnellstart
 

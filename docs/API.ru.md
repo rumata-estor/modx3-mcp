@@ -1,6 +1,6 @@
 # MODX MCP — технический справочник инструментов
 
-**Русская редакция · 1.2.8 (неопубликованный кандидат)**
+**Русская редакция · 1.2.8**
 
 [English](API.md) · [Русский](API.ru.md) · [Español](API.es.md) · [Deutsch](API.de.md) · [Français](API.fr.md) · [Українська](API.uk.md) · [Қазақша](API.kk.md) · [Nederlands](API.nl.md) · [Polski](API.pl.md) · [Установка](INSTALL.ru.md) · [Возможности](CAPABILITIES.ru.md) · [Безопасность](SECURITY.ru.md)
 
@@ -19,7 +19,7 @@
 - [Ограничения и безопасность](#ограничения-и-безопасность)
 - [Источники и актуализация](#источники-и-актуализация)
 
-> Версия 1.2.8 готовится к выпуску; последняя опубликованная стабильная версия — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Безопасность и стабильность; без новых возможностей.
+> Стабильный релиз: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Безопасность и стабильность; без новых возможностей.
 
 ## Подключение MCP-клиента
 
@@ -30,7 +30,7 @@
   "mcpServers": {
     "modx": {
       "command": "npx",
-      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.7"],
+      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.8"],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
         "MODX_MCP_TOKEN": "ВАШ_ТОКЕН_MODX_MCP"

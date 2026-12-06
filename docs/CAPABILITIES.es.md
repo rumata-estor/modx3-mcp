@@ -1,6 +1,6 @@
 # MODX MCP — capacidades y catálogo de herramientas
 
-> La versión 1.2.8 está en preparación; la última versión estable publicada es [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+> Versión estable: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
 [English](CAPABILITIES.md) · [Русский](CAPABILITIES.ru.md) · [Español](CAPABILITIES.es.md) · [Deutsch](CAPABILITIES.de.md) · [Français](CAPABILITIES.fr.md) · [Українська](CAPABILITIES.uk.md) · [Қазақша](CAPABILITIES.kk.md) · [Nederlands](CAPABILITIES.nl.md) · [Polski](CAPABILITIES.pl.md) · [Instalación](INSTALL.es.md) · [Referencia de la API](API.es.md)
 

@@ -2,10 +2,16 @@
 
 ## 1.2.8
 
-1.2.8 нұсқасы шығарылымға дайындалуда; соңғы жарияланған тұрақты нұсқа — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Қауіпсіздік пен тұрақтылық, жаңа мүмкіндіктер қосылмаған.
+Тұрақты шығарылым: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Қауіпсіздік пен тұрақтылық, жаңа мүмкіндіктер қосылмаған.
 
 
-## 1.2.5 — source validation
+## 1.2.7 тұрақты нұсқасы (2026 жылғы 20 қараша)
+
+[Релиз](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Сәтті оқшауланған CI матрицасы](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Екі пакет MODX 2.8.9 (PHP 7.4/8.2) және MODX 3.2.4 (PHP 8.2) жүйелерінде тексерілді: 1.2.3 нұсқасынан жаңарту, токеннің сақталуы және CAS метадеректерінің сәйкестігі. 1.2.4 нұсқасынан жаңарту бөлек тексерілмеді. 199 серверлік әрекет (83 оқу, 116 өзгерту), 198 ашық MCP құралы; тізілімнің қамтылуы әр әрекеттің немесе қатар орындалатын жазулардың толық тексерілгенін білдірмейді.
+
+## Бұрынғы тексерулер
+
+### 1.2.5 — source validation
 
 1.2.5 кодының тексерулері PHP, MODX 2/3 үйлесімділігі және алты modCategory құралын қамтиды. 1.2.5 transport ZIP пакеттері нақты орнатумен әлі расталмаған.
 

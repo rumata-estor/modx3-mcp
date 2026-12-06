@@ -10,7 +10,7 @@ MODX MCP ЖИ көмекшілерін Model Context Protocol арқылы MODX 
 
 ## Жүктеп алу
 
-> 1.2.8 нұсқасы шығарылымға дайындалуда; соңғы жарияланған тұрақты нұсқа — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+> Тұрақты шығарылым: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
 ## Жылдам бастау
 

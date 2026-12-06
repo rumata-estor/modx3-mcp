@@ -2,10 +2,16 @@
 
 ## 1.2.8
 
-Version 1.2.8 wird vorbereitet; die zuletzt veröffentlichte stabile Version ist [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Sicherheit und Stabilität, keine neuen Funktionen.
+Stabile Version: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Sicherheit und Stabilität, keine neuen Funktionen.
 
 
-## 1.2.5 — source validation
+## Stabile Version 1.2.7 (20. November 2026)
+
+[Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Erfolgreiche isolierte CI-Matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Beide Pakete wurden auf MODX 2.8.9 (PHP 7.4/8.2) und MODX 3.2.4 (PHP 8.2) geprüft, einschließlich Upgrade von 1.2.3, Token-Erhalt und konsistenter CAS-Metadaten. Das Upgrade von 1.2.4 wurde nicht separat geprüft. 199 Serveraktionen (83 lesend, 116 schreibend), 198 öffentliche MCP-Werkzeuge; Registry-Abdeckung ist kein Nachweis vollständiger Einzel- oder Konkurrenztests.
+
+## Historische Validierung
+
+### 1.2.5 — source validation
 
 Die Quellcodeprüfungen für 1.2.5 umfassen PHP, MODX-2/3-Kompatibilität und sechs modCategory-Werkzeuge. Eine Installation der 1.2.5-Transport-ZIPs wurde noch nicht verifiziert.
 

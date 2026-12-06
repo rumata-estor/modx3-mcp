@@ -10,7 +10,7 @@ MODX MCP verbindt AI-assistenten met MODX-websites via het Model Context Protoco
 
 ## Downloaden
 
-> Versie 1.2.8 wordt voorbereid; de laatst gepubliceerde stabiele versie is [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+> Stabiele versie: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
 ## Snel beginnen
 

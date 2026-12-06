@@ -1,6 +1,6 @@
 # Возможности MODX MCP — понятный справочник команд
 
-**Версия интерфейса:** 1.2.8 · кандидат.
+**Версия интерфейса:** 1.2.8.
 
 [English](CAPABILITIES.md) · [Русский](CAPABILITIES.ru.md) · [Español](CAPABILITIES.es.md) · [Deutsch](CAPABILITIES.de.md) · [Français](CAPABILITIES.fr.md) · [Українська](CAPABILITIES.uk.md) · [Қазақша](CAPABILITIES.kk.md) · [Nederlands](CAPABILITIES.nl.md) · [Polski](CAPABILITIES.pl.md) · [Установка](INSTALL.ru.md) · [API](API.ru.md)
 

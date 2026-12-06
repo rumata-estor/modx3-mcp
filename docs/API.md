@@ -1,12 +1,12 @@
 # MODX MCP — API reference
 
-**1.2.8 (unpublished candidate) · 198 public MCP tools**
+**1.2.8 · 198 public MCP tools**
 
 [English](API.md) · [Русский](API.ru.md) · [Español](API.es.md) · [Deutsch](API.de.md) · [Français](API.fr.md) · [Українська](API.uk.md) · [Қазақша](API.kk.md) · [Nederlands](API.nl.md) · [Polski](API.pl.md) · [Installation](INSTALL.md) · [Capabilities](CAPABILITIES.md) · [Security](SECURITY.md)
 
 Technical reference for developers and MCP agents using **MODX Revolution 2.8.x or 3.x**. The 198 public tools belong to the standard Node.js MCP client and use the `modx_` prefix. The PHP server exposes a 199th action, `get_capabilities`, to negotiate capabilities internally. An installed site may enable fewer tools due to its version, settings, or optional add-ons. No third-party orchestration system is required.
 
-> 1.2.8 is being prepared for release; the latest published stable version is [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Security and stability; no new functionality.
+> Stable release: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Security and stability; no new functionality.
 
 ## Connecting an MCP client
 
@@ -17,7 +17,7 @@ Install the MODX transport package for your platform, then configure a compatibl
   "mcpServers": {
     "modx": {
       "command": "npx",
-      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.7"],
+      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.8"],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
         "MODX_MCP_TOKEN": "YOUR_PRIVATE_SITE_TOKEN"

@@ -10,7 +10,7 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
 
 ## Завантажити
 
-> Версія 1.2.8 готується до випуску; остання опублікована стабільна версія — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+> Стабільний випуск: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
 ## Швидкий початок
 

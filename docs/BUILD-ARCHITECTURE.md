@@ -2,9 +2,9 @@
 
 # Build architecture
 
-## Release 1.2.8 preparation
+## Release 1.2.8
 
-The 1.2.8 security and stability candidate retains the MODX2MCP / MODX3MCP identities and the same 199-action contract (198 public tools). Nine fixes passed regression testing; final transport ZIPs and acceptance remain pending.
+The 1.2.8 security and stability release retains the MODX2MCP / MODX3MCP identities and the same 199-action contract (198 public tools). Nine fixes passed regression testing. Transport installation and upgrade were verified on disposable MODX installations.
 
 > User documentation: [installation](INSTALL.md), [capabilities](CAPABILITIES.md), [API reference](API.md), [security](SECURITY.md).
 

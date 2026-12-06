@@ -1,0 +1,36 @@
+name: User experience / Отзыв об использовании
+description: Share your actual experience, good or bad / Расскажите о своём опыте, положительном или отрицательном
+title: "[Feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public feedback form, not a feature request or a bug report. Honest positive, mixed and negative feedback is welcome. Please do not include private URLs, tokens, customer data or vulnerability details.
+        Это публичная форма отзывов, а не заявка на новую функцию или баг-репорт. Можно рассказать как о положительном, так и об отрицательном опыте. Не публикуйте секреты и сведения об уязвимостях.
+  - type: textarea
+    id: experience
+    attributes:
+      label: Your experience / Ваш отзыв
+      description: What did you use MODX MCP for? What worked well, what was inconvenient? / Для чего использовали MODX MCP, что получилось, что было неудобно?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment (optional) / Версия и окружение (необязательно)
+      placeholder: "MODX 2/3, MCP version, AI client"
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: Anything else (optional) / Дополнительно (необязательно)
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public feedback / Публичный отзыв
+      options:
+        - label: I have removed secrets and sensitive information; this is not a vulnerability disclosure. / Секреты и чувствительные данные удалены; это не сообщение об уязвимости.
+          required: true

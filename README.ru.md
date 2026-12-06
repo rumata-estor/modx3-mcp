@@ -1,5 +1,11 @@
 # MODX MCP
 
+[![rumata-estor/modx3-mcp MCP server](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp)
+
+[Официальный реестр MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Клиент MCPB 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
+
+**[Сообщить об ошибке](docs/COMMUNITY.md#bug-reports) · [Сообщить об уязвимости](SECURITY.md) · [Бета-тестирование](docs/BETA-TESTING.md)**
+
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
 
 [Documentation in 9 languages](docs/LANGUAGES.md) / [Документация на 9 языках](docs/LANGUAGES.md)
@@ -12,7 +18,7 @@
 
 **MODX MCP 1.2.8 · MODX Revolution 2.8.x / 3.x · 199 серверных действий (198 публичных MCP-инструментов) · MIT**
 
-> Версия 1.2.8 готовится к выпуску; последняя опубликованная стабильная версия — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Безопасность и стабильность; без новых возможностей. [1.2.8](docs/RELEASE-1.2.8.ru.md). [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml) · [Feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+> Стабильный релиз: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Безопасность и стабильность; без новых возможностей. [1.2.8](docs/RELEASE-1.2.8.ru.md). [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml) · [Feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 
 ## MODX MCP 1.2.8 — безопасность и стабильность
 
@@ -33,6 +39,8 @@
 Приглашаем сообщество к тестированию. Будем благодарны как за сообщения об ошибках и предложения, так и за отзывы об успешном использовании компонента.
 
 В связи с изменениями в механизмах безопасности и обработки данных возможны отдельные проблемы совместимости. Если вы столкнулись с некорректной работой компонента, пожалуйста, заполните [форму Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). Предыдущая стабильная версия [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) остаётся доступной для скачивания.
+
+При подозрении на уязвимость используйте [конфиденциальную форму GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), а не публичный Bug Report.
 
 [Оставить отзыв или предложить улучшение](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 
@@ -158,7 +166,7 @@ MODX MCP сознательно не предоставляет ИИ произ�
 
 ## Возможности
 
-Серверная часть MODX MCP содержит более 180 операций, которые клиент объединяет в специализированные MCP-инструменты.
+Серверная часть MODX MCP содержит 199 серверных действий (198 публичных инструментов MCP), которые клиент объединяет в специализированные MCP-инструменты.
 
 Поддерживается работа с:
 
@@ -240,7 +248,7 @@ MODX MCP не делает работу ИИ безошибочной. Язык�
 Статус версии 1.2.1:
 
 - все **192/192** серверных действия реализованы в модульной среде выполнения; по сравнению с v1.1.0 версия 1.2.0 добавляет 10 действий: `get_site_state`, CRUD/чтение ClientConfig и дополнительные read-операции для access policy/resource group;
-- текущий контракт из 192 действий проходит статические проверки архитектуры, клиента и сервера, покрытия переноса, переносимости и подготовки релизной сборки;
+- исторический контракт из 192 действий проходит статические проверки архитектуры, клиента и сервера, покрытия переноса, переносимости и подготовки релизной сборки;
 - опубликованный **v1.1.0** был проверен на работающих MODX 3.2.4-pl и MODX 2.8.9-pl с предыдущим контрактом из **182 действий**;
 - совместимость процессоров MODX 3 для стабильной линии проверялась на 3.2.2-pl, 3.2.4-pl и актуальной на тот момент ветке 3.x;
 - **v1.2.1 — исправляющий релиз безопасности.** Транспортные пакеты обеих платформ прошли установку, переустановку, удаление, восстановление и проверки API на тестовых MODX 2.8.9-pl и MODX 3.2.4-pl. Полные 14 наборов регрессионных тестов MODX 3 и проверка всех 81 операций чтения выполнялись для v1.2.0; повторный полный прогон для 1.2.1 не заявляется.
@@ -262,10 +270,10 @@ MODX MCP не делает работу ИИ безошибочной. Язык�
 
 **Документация для каталога MODX Extras по версиям CMS:** [MODX 2.8.x — MODX2MCP 1.2.8](docs/extras/modx2mcp-1.2.8.ru.md) · [MODX 3.x — MODX MCP 1.2.8](docs/extras/modx3mcp-1.2.8.ru.md). Английские версии: [MODX 2](docs/extras/modx2mcp-1.2.8.md) · [MODX 3](docs/extras/modx3mcp-1.2.8.md).
 
-Для последней опубликованной версии 1.2.7 доступны два платформенных транспортных пакета:
+Для стабильной версии 1.2.8 доступны два платформенных транспортных пакета:
 
-- MODX 2.8.x: `modx2mcp-1.2.7-pl.transport.zip`;
-- MODX 3.x: `modx3mcp-1.2.7-pl.transport.zip`.
+- MODX 2.8.x: `modx2mcp-1.2.8.transport.zip`;
+- MODX 3.x: `modx3mcp-1.2.8.transport.zip`.
 
 Устанавливайте только пакет, соответствующий основной версии MODX. Оба пакета устанавливают одно пространство имён `modxmcp`, одинаковые настройки, точку входа MCP API и один набор модульных действий.
 
@@ -301,7 +309,7 @@ MODX_CONFIG_CORE=/full/path/to/config.core.php php _build/install.headless.php
 
 ## Настройка MCP-клиента
 
-Для рабочего использования версии 1.2.7 закрепляйте соответствующий опубликованный тег:
+Для рабочего использования версии 1.2.8 закрепляйте соответствующий опубликованный тег:
 
 ```json
 {
@@ -310,7 +318,7 @@ MODX_CONFIG_CORE=/full/path/to/config.core.php php _build/install.headless.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.7"
+        "github:rumata-estor/modx3-mcp#v1.2.8"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -356,11 +364,11 @@ MODX MCP создан на основе открытого проекта [**mod
 
 Проект распространяется по лицензии **MIT**. См. [LICENSE](LICENSE).
 
-Версия исходного кода: **1.2.8** (неопубликованный кандидат).
+Версия исходного кода: **1.2.8**.
 
-Последний опубликованный стабильный релиз с ZIP-пакетами: **[1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)**.
+Последний опубликованный стабильный релиз с ZIP-пакетами: **[1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8)**.
 
-Для 1.2.7 предусмотрены отдельные транспортные пакеты MODX 2 и 3; обновление сохраняет настройки и токен.
+Для 1.2.8 предусмотрены отдельные транспортные пакеты MODX 2 и 3; обновление сохраняет настройки и токен.
 
 ---
 

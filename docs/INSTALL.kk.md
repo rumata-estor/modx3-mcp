@@ -8,10 +8,10 @@ MODX MCP стандартты MCP-үйлесімді ЖИ клиентіне **M
 
 ## 1. MODX пакетін таңдау
 
-- **MODX 2.8.x:** `modx2mcp-1.2.7-pl.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.7-pl.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
 
-> 1.2.8 нұсқасы шығарылымға дайындалуда; соңғы жарияланған тұрақты нұсқа — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Тұрақты шығарылым: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Екі нұсқа да бірдей жария құралдар келісімшартын және Node.js клиентін пайдаланады. Тиісті пакетті [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) бетінен немесе қолдау көрсетілетін MODX пакет провайдерінен жүктеңіз.
 
@@ -54,7 +54,7 @@ https://example.com/assets/components/modxmcp/api.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.7"
+        "github:rumata-estor/modx3-mcp#v1.2.8"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",

@@ -33,6 +33,8 @@
 
 В связи с изменениями в механизмах безопасности и обработки данных возможны отдельные проблемы совместимости. Если вы столкнулись с некорректной работой компонента, пожалуйста, заполните [форму Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). Предыдущая стабильная версия [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) остаётся доступной для скачивания.
 
+При подозрении на уязвимость используйте [конфиденциальную форму GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), а не публичный Bug Report.
+
 [Оставить отзыв или предложить улучшение](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 
 Абсолютной безопасности мы не обещаем: наша цель — минимизация рисков и предсказуемое поведение компонента.

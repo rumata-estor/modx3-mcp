@@ -8,10 +8,10 @@ MODX MCP lets a standard MCP-compatible AI client work with **MODX Revolution 2.
 
 ## 1. Choose the MODX package
 
-- **MODX 2.8.x:** `modx2mcp-1.2.7-pl.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.7-pl.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
 
-> 1.2.8 is being prepared for release; the latest published stable version is [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Security and data-handling changes may cause compatibility issues. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Stable release: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Security and data-handling changes may cause compatibility issues. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Both variants use the same public tool contract and Node.js client. Download the appropriate package from [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) or a supported MODX package provider.
 
@@ -54,7 +54,7 @@ On the machine running your AI application, install **Node.js 18+** with npm/`np
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.7"
+        "github:rumata-estor/modx3-mcp#v1.2.8"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
