@@ -22,4 +22,4 @@ the snapshot with the same CAS operation in the opposite direction.
 This operation edits element *default* properties, not named Property Sets
 or parameters supplied in individual snippet calls.
 
-This operation was published in 1.2.2 and remains part of the stable 1.2.7 contract. Test your own element and CAS workflow on a disposable MODX instance before using it in production. The separate Site Agent wrapper is not required by MODX MCP.
+This operation was published in 1.2.2 and remains part of the stable 1.2.8 contract. Test your own element and CAS workflow on a disposable MODX instance before using it in production. The separate Site Agent wrapper is not required by MODX MCP.

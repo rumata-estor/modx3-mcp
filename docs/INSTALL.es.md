@@ -77,7 +77,7 @@ Reinicie la integración MCP o actualice los servidores del host. Busque el serv
 Show the MODX version and an overview of the site structure. Make no changes.
 ```
 
-Esto puede utilizar `modx_system_info` y `modx_project_overview`. El host puede mostrar menos de 192 herramientas, según la compilación del servidor, los grupos deshabilitados y los complementos instalados.
+Esto puede utilizar `modx_system_info` y `modx_project_overview`. El host puede mostrar menos de 198 herramientas, según la compilación del servidor, los grupos deshabilitados y los complementos instalados.
 
 La [referencia completa de ajustes del sistema](SETTINGS.es.md) documenta **los 16 ajustes**, sus valores predeterminados, comportamiento e implicaciones de seguridad.
 
