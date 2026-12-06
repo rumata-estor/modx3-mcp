@@ -78,7 +78,7 @@ if ($fullVersion === '' || version_compare($fullVersion, '2.8.0', '<') || versio
     exit(3);
 }
 
-$desiredSignature = strtolower(PKG_NAME) . '-' . PKG_VERSION . '-' . PKG_RELEASE;
+$desiredSignature = strtolower(PKG_NAME) . '-' . PKG_VERSION . (PKG_RELEASE !== '' ? '-' . PKG_RELEASE : '');
 $installedPackage = $modx->getObject('transport.modTransportPackage', array('signature' => $desiredSignature));
 if ($installedPackage && !empty($installedPackage->get('installed'))) {
     fwrite(
@@ -91,7 +91,7 @@ if ($installedPackage && !empty($installedPackage->get('installed'))) {
 
 $modx->setLogLevel(modX::LOG_LEVEL_INFO);
 $modx->setLogTarget('ECHO');
-$modx->log(modX::LOG_LEVEL_INFO, 'Building MODX 2 MCP ' . PKG_VERSION . '-' . PKG_RELEASE . ' ...');
+$modx->log(modX::LOG_LEVEL_INFO, 'Building MODX 2 MCP ' . PKG_VERSION . (PKG_RELEASE !== '' ? '-' . PKG_RELEASE : '') . ' ...');
 
 $modx->loadClass('transport.modPackageBuilder', '', false, true);
 

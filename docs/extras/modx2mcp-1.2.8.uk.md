@@ -4,7 +4,7 @@
 
 [Встановлення](../INSTALL.uk.md) · [Безпека](../SECURITY.uk.md) · [Налаштування](../SETTINGS.uk.md) · [GitHub source](https://github.com/rumata-estor/modx3-mcp/tree/main)
 
-**MODX Revolution 2.8.x · 1.2.8-pl**
+**MODX Revolution 2.8.x · 1.2.8**
 
 MODX MCP підключає ШІ-асистентів до сайтів MODX через Model Context Protocol. PHP-компонент надає захищений HTTP API, а локальний клієнт Node.js передає його сумісним MCP-застосункам через stdio. Окремий сервер оркестрації не потрібен.
 

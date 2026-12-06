@@ -53,7 +53,7 @@ foreach ($args as $arg) {
         list($k,$val)=explode('=',substr($arg,2),2); $options[$k]=$val;
     }
 }
-$signature = isset($options['signature']) ? preg_replace('/[^a-zA-Z0-9._-]/','',$options['signature']) : strtolower(PKG_NAME).'-'.PKG_VERSION.'-'.PKG_RELEASE;
+$signature = isset($options['signature']) ? preg_replace('/[^a-zA-Z0-9._-]/','',$options['signature']) : strtolower(PKG_NAME).'-'.PKG_VERSION.(PKG_RELEASE !== '' ? '-'.PKG_RELEASE : '');
 $action = isset($options['action']) ? strtolower((string)$options['action']) : 'install';
 if (!in_array($action,array('install','uninstall'),true)) { fwrite(STDERR,"Unsupported --action.\n"); exit(2); }
 $package = $modx->getObject('transport.modTransportPackage',array('signature'=>$signature));

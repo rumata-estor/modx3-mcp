@@ -99,7 +99,7 @@ foreach ($args as $arg) {
     }
 }
 
-$defaultSignature = strtolower(PKG_NAME) . '-' . PKG_VERSION . '-' . PKG_RELEASE;
+$defaultSignature = strtolower(PKG_NAME) . '-' . PKG_VERSION . (PKG_RELEASE !== '' ? '-' . PKG_RELEASE : '');
 $signature = isset($options['signature']) ? preg_replace('/[^a-zA-Z0-9._-]/', '', $options['signature']) : $defaultSignature;
 $action = isset($options['action']) ? strtolower((string)$options['action']) : 'install';
 if (!in_array($action, array('install', 'uninstall'), true)) {

@@ -15,7 +15,7 @@ expected_packages = {
 
 def php_define(name, text):
     match = re.search(
-        r"define\('" + re.escape(name) + r"',\s*'([^']+)'\)",
+        r"define\('" + re.escape(name) + r"',\s*'([^']*)'\)",
         text,
     )
     return None if not match else match.group(1)
@@ -72,6 +72,8 @@ with tempfile.TemporaryDirectory() as td:
                 f'{platform}: staged PKG_VERSION={staged_version!r}, '
                 f'expected {expected_version!r}'
             )
+        if php_define('PKG_RELEASE', build_config) != '':
+            errors.append(f'{platform}: unexpected release suffix')
         staged_name = php_define('PKG_NAME', build_config)
         if staged_name != expected_packages[platform]:
             errors.append(

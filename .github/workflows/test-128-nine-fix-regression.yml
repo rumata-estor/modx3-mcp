@@ -51,7 +51,7 @@ jobs:
           python3 _build/test.capabilities-cas-metadata.py
           python3 _build/prepare-release.py --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/modxmcp-stage"
           grep -Fq "define('PKG_VERSION', '1.2.8');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
-          grep -Fq "define('PKG_RELEASE', 'pl');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
+          grep -Fq "define('PKG_RELEASE', '');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
       - name: Install official MODX on disposable CI database
         env:
           MODX_VERSION: ${{ matrix.modx_version }}
@@ -110,7 +110,7 @@ jobs:
           export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
           stage="$RUNNER_TEMP/modxmcp-stage"
           php "$stage/_build/build.transport.php"
-          php "$stage/_build/install.transport.php" --signature="${BUILD_PLATFORM}mcp-1.2.8-pl"
+          php "$stage/_build/install.transport.php" --signature="${BUILD_PLATFORM}mcp-1.2.8"
           diff -qr "$stage/core/components/modxmcp/src" "$RUNNER_TEMP/modx-site/core/components/modxmcp/src"
           cmp "$stage/core/components/modxmcp/model/modxmcp.class.php" "$RUNNER_TEMP/modx-site/core/components/modxmcp/model/modxmcp.class.php"
           echo COMBINED_PACKAGE_EXACT_SOURCE_OK

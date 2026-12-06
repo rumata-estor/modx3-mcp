@@ -83,7 +83,7 @@ $modx->initialize('mgr');
 $modx->setLogLevel(modX::LOG_LEVEL_INFO);
 $modx->setLogTarget('ECHO');
 
-$desiredSignature = strtolower(PKG_NAME) . '-' . PKG_VERSION . '-' . PKG_RELEASE;
+$desiredSignature = strtolower(PKG_NAME) . '-' . PKG_VERSION . (PKG_RELEASE !== '' ? '-' . PKG_RELEASE : '');
 $installedPackage = $modx->getObject(modTransportPackage::class, array('signature' => $desiredSignature));
 if ($installedPackage && !empty($installedPackage->get('installed'))) {
     fwrite(
@@ -94,7 +94,7 @@ if ($installedPackage && !empty($installedPackage->get('installed'))) {
     exit(5);
 }
 
-$modx->log(modX::LOG_LEVEL_INFO, 'Building modxMCP ' . PKG_VERSION . '-' . PKG_RELEASE . ' ...');
+$modx->log(modX::LOG_LEVEL_INFO, 'Building modxMCP ' . PKG_VERSION . (PKG_RELEASE !== '' ? '-' . PKG_RELEASE : '') . ' ...');
 
 $sources = array(
     'resolvers'     => $buildDir . 'resolvers/',

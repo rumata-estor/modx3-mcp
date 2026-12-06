@@ -4,7 +4,7 @@
 
 [Installatie](../INSTALL.nl.md) · [Beveiliging](../SECURITY.nl.md) · [Instellingen](../SETTINGS.nl.md) · [GitHub source](https://github.com/rumata-estor/modx3-mcp/tree/main)
 
-**MODX Revolution 2.8.x · 1.2.8-pl**
+**MODX Revolution 2.8.x · 1.2.8**
 
 MODX MCP verbindt AI-assistenten met MODX-websites via het Model Context Protocol. De PHP-component biedt een geauthenticeerde HTTP-API en een lokale Node.js-client stelt die beschikbaar aan MCP-toepassingen via stdio. Een aparte orkestratieserver is niet nodig.
 

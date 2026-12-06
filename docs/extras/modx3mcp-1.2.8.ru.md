@@ -1,4 +1,4 @@
-# MODX MCP для MODX 3 — публикация в MODX Extras, версия 1.2.8-pl
+# MODX MCP для MODX 3 — публикация в MODX Extras, версия 1.2.8
 
 [English](modx3mcp-1.2.8.md) · [Русский](modx3mcp-1.2.8.ru.md) · [Español](modx3mcp-1.2.8.es.md) · [Deutsch](modx3mcp-1.2.8.de.md) · [Français](modx3mcp-1.2.8.fr.md) · [Українська](modx3mcp-1.2.8.uk.md) · [Қазақша](modx3mcp-1.2.8.kk.md) · [Nederlands](modx3mcp-1.2.8.nl.md) · [Polski](modx3mcp-1.2.8.pl.md)
 
@@ -6,9 +6,9 @@
 
 - **Название в каталоге:** MODX MCP
 - **Идентификатор пакета:** MODX3MCP
-- **Версия:** 1.2.8-pl
+- **Версия:** 1.2.8
 - **Для CMS:** MODX Revolution 3.x (не MODX 2)
-- **Транспортный пакет:** `modx3mcp-1.2.8-pl.transport.zip`
+- **Транспортный пакет:** `modx3mcp-1.2.8.transport.zip`
 - **Лицензия:** MIT
 - **Документация:** [Установка](../INSTALL.ru.md) · [README](../../README.ru.md)
 > Версия 1.2.8 готовится к выпуску; последняя опубликованная стабильная версия — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
@@ -19,7 +19,7 @@ MODX MCP подключает ИИ-агентов к MODX Revolution 3.x чер�
 
 ## Установка и обновление
 
-1. Установите `modx3mcp-1.2.8-pl.transport.zip` через менеджер пакетов MODX 3 или обновите существующий пакет `modx3mcp`. При обычном обновлении существующие настройки `modxmcp.*` и API-токен сохраняются.
+1. Установите `modx3mcp-1.2.8.transport.zip` через менеджер пакетов MODX 3 или обновите существующий пакет `modx3mcp`. При обычном обновлении существующие настройки `modxmcp.*` и API-токен сохраняются.
 2. При новой установке API **отключён по умолчанию**. Проверьте безопасность и включите компонент в его настройках, получите токен от авторизованного администратора.
 3. На компьютере или сервере MCP-клиента требуется Node.js **18+**. Настройте запуск `npx` с `github:rumata-estor/modx3-mcp#v1.2.7`.
 4. Укажите `MODX_MCP_SITE_URL=https://your-site.example/assets/components/modxmcp/api.php` и секретный `MODX_MCP_TOKEN`. Используйте HTTPS.

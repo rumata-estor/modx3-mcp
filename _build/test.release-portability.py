@@ -68,7 +68,7 @@ if build_platform and build_platform not in {"modx2", "modx3"}:
     fail(f"invalid BUILD_PLATFORM={build_platform!r}")
 
 def php_define(name, text):
-    m = re.search(rf"define\('{re.escape(name)}',\s*'([^']+)'\)", text)
+    m = re.search(rf"define\('{re.escape(name)}',\s*'([^']*)'\)", text)
     return None if not m else m.group(1)
 
 def model_version(text):
@@ -91,6 +91,11 @@ if modx2_model_text is not None:
 for source, version in versions.items():
     if version != EXPECTED_VERSION:
         fail(f"{source}: version={version!r}, expected {EXPECTED_VERSION}")
+
+if php_define("PKG_RELEASE", build_config) != "":
+    fail("transport release suffix must be empty")
+if modx2_build_config is not None and php_define("PKG_RELEASE", modx2_build_config) != "":
+    fail("MODX 2 transport release suffix must be empty")
 
 selected_pkg_name = php_define("PKG_NAME", build_config)
 if build_platform == "modx2":

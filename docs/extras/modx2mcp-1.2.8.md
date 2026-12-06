@@ -1,13 +1,13 @@
-# MODX2MCP — MODX Extras release 1.2.8-pl
+# MODX2MCP — MODX Extras release 1.2.8
 
 [English](modx2mcp-1.2.8.md) · [Русский](modx2mcp-1.2.8.ru.md) · [Español](modx2mcp-1.2.8.es.md) · [Deutsch](modx2mcp-1.2.8.de.md) · [Français](modx2mcp-1.2.8.fr.md) · [Українська](modx2mcp-1.2.8.uk.md) · [Қазақша](modx2mcp-1.2.8.kk.md) · [Nederlands](modx2mcp-1.2.8.nl.md) · [Polski](modx2mcp-1.2.8.pl.md)
 
 **English** | [Русский](modx2mcp-1.2.8.ru.md)
 
 - **Extra name:** MODX2MCP
-- **Version:** 1.2.8-pl
+- **Version:** 1.2.8
 - **Supported MODX:** Revolution 2.8.x (not MODX 3)
-- **Package:** `modx2mcp-1.2.8-pl.transport.zip`
+- **Package:** `modx2mcp-1.2.8.transport.zip`
 - **License:** MIT
 - **Documentation:** [Installation guide](../INSTALL.md) · [Full documentation](../../README.md)
 > 1.2.8 is being prepared for release; the latest published stable version is [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
@@ -18,7 +18,7 @@ MODX MCP connects compatible AI assistants to MODX Revolution 2.8.x through a co
 
 ## Install or update
 
-1. Use MODX 2.8.x Package Management to install `modx2mcp-1.2.8-pl.transport.zip`. Do not install the MODX 3 package on MODX 2.
+1. Use MODX 2.8.x Package Management to install `modx2mcp-1.2.8.transport.zip`. Do not install the MODX 3 package on MODX 2.
 2. **Migrating from the older MODX 2 package named `modxmcp`:** fully uninstall that old package first, then install `modx2mcp`. These are separate package identities and must not coexist. A full uninstall removes the previous `modxmcp.*` settings and API token, so back up configuration and update client credentials as needed.
 3. **Upgrading an existing `modx2mcp` installation:** use a normal package upgrade. Existing settings and API token are preserved.
 4. On a fresh installation, the MCP endpoint is **disabled by default**. Review security settings and enable it deliberately using the component settings. Obtain the token through an authorized Manager account.

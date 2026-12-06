@@ -4,8 +4,8 @@
 
 Jedna baza kodu generuje dwa osobne pakiety transportowe dla MODX 2.8.x i MODX 3.x. Wspólne narzędzia, rejestr i API znajdują się w `core/components/modxmcp/src/`.
 
-- MODX 2.8.x: `modx2mcp-1.2.8-pl.transport.zip`
-- MODX 3.x: `modx3mcp-1.2.8-pl.transport.zip`
+- MODX 2.8.x: `modx2mcp-1.2.8.transport.zip`
+- MODX 3.x: `modx3mcp-1.2.8.transport.zip`
 
 ```bash
 python3 _build/prepare-release.py --platform modx2 --output /tmp/modxmcp-modx2

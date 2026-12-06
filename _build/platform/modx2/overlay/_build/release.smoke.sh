@@ -75,7 +75,7 @@ stage="build-transport"
 signature="$(
   ROOT="$ROOT" "$PHP_BIN" -r '
     require getenv("ROOT") . "/_build/build.config.php";
-    echo strtolower(PKG_NAME) . "-" . PKG_VERSION . "-" . PKG_RELEASE;
+    echo strtolower(PKG_NAME) . "-" . PKG_VERSION . (PKG_RELEASE !== "" ? "-" . PKG_RELEASE : "");
   '
 )"
 if [[ -z "$signature" ]]; then

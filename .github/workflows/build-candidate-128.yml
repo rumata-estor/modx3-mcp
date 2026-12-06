@@ -17,11 +17,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {platform: modx2, modx_version: '2.8.9', php_version: '7.4', mode: upgrade, signature: 'modx2mcp-1.2.8-pl'}
-          - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', mode: fresh, signature: 'modx2mcp-1.2.8-pl'}
-          - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', mode: upgrade, signature: 'modx2mcp-1.2.8-pl'}
-          - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', mode: fresh, signature: 'modx3mcp-1.2.8-pl'}
-          - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', mode: upgrade, signature: 'modx3mcp-1.2.8-pl'}
+          - {platform: modx2, modx_version: '2.8.9', php_version: '7.4', mode: upgrade, prior_release: 'pl', signature: 'modx2mcp-1.2.8'}
+          - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', mode: fresh, prior_release: '', signature: 'modx2mcp-1.2.8'}
+          - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', mode: upgrade, prior_release: 'pl', signature: 'modx2mcp-1.2.8'}
+          - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', mode: fresh, prior_release: '', signature: 'modx3mcp-1.2.8'}
+          - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', mode: upgrade, prior_release: 'pl', signature: 'modx3mcp-1.2.8'}
+          - {platform: modx2, modx_version: '2.8.9', php_version: '8.2', mode: upgrade, prior_release: '', signature: 'modx2mcp-1.2.8'}
+          - {platform: modx3, modx_version: '3.2.4', php_version: '8.2', mode: upgrade, prior_release: '', signature: 'modx3mcp-1.2.8'}
     services:
       mariadb:
         image: mariadb:10.11
@@ -50,7 +52,7 @@ jobs:
           python3 _build/test.capabilities-cas-metadata.py
           python3 _build/prepare-release.py --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/modxmcp-stage"
           grep -Fq "define('PKG_VERSION', '1.2.8');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
-          grep -Fq "define('PKG_RELEASE', 'pl');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
+          grep -Fq "define('PKG_RELEASE', '');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
       - name: Install official MODX on disposable CI database
         env:
           MODX_VERSION: ${{ matrix.modx_version }}
@@ -100,19 +102,37 @@ jobs:
         if: matrix.mode == 'upgrade'
         env:
           BUILD_PLATFORM: ${{ matrix.platform }}
+          PRIOR_RELEASE: ${{ matrix.prior_release }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/modxmcp-v127"
           git archive v1.2.7 | tar -x -C "$RUNNER_TEMP/modxmcp-v127"
           python3 "$RUNNER_TEMP/modxmcp-v127/_build/prepare-release.py" \
             --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/modxmcp-v127-stage"
+          prior_stage="$RUNNER_TEMP/modxmcp-v127-stage"
+          if [ -z "$PRIOR_RELEASE" ]; then
+            python3 - "$prior_stage" <<'PYFIX'
+          import sys
+          from pathlib import Path
+          root=Path(sys.argv[1])/'_build'
+          p=root/'build.config.php'
+          p.write_text(p.read_text().replace("define('PKG_RELEASE', 'pl');","define('PKG_RELEASE', '');"))
+          for f in ('build.transport.php','install.transport.php'):
+              p=root/f
+              s=p.read_text()
+              s=s.replace("strtolower(PKG_NAME) . '-' . PKG_VERSION . '-' . PKG_RELEASE","strtolower(PKG_NAME) . '-' . PKG_VERSION . (PKG_RELEASE !== '' ? '-' . PKG_RELEASE : '')")
+              s=s.replace("strtolower(PKG_NAME).'-'.PKG_VERSION.'-'.PKG_RELEASE","strtolower(PKG_NAME).'-'.PKG_VERSION.(PKG_RELEASE !== '' ? '-'.PKG_RELEASE : '')")
+              p.write_text(s)
+          PYFIX
+          fi
+          prior_signature="${BUILD_PLATFORM}mcp-1.2.7${PRIOR_RELEASE:+-$PRIOR_RELEASE}"
           export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
           export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
           php "$RUNNER_TEMP/modxmcp-v127-stage/_build/build.transport.php"
           php "$RUNNER_TEMP/modxmcp-v127-stage/_build/install.transport.php" \
-            --signature='${{ matrix.platform }}mcp-1.2.7-pl'
+            --signature="$prior_signature"
           php -r '$db=new PDO("mysql:host=127.0.0.1;dbname=modx_build;charset=utf8mb4","modx_ci","ci-throwaway-only-user");$s=$db->prepare("SELECT value FROM modx_system_settings WHERE `key`=?");$s->execute(["modxmcp.api_token"]);$v=$s->fetchColumn();if(!is_string($v)||strlen($v)!==64)exit(3);file_put_contents(getenv("RUNNER_TEMP")."/original-token-sha256",hash("sha256",$v));'
-          echo "HISTORIC_MODXMCP_127_INSTALLED ${{ matrix.platform }}"
+          echo "HISTORIC_MODXMCP_127_INSTALLED $prior_signature"
       - name: Build real 1.2.8 transport ZIP on disposable MODX
         env:
           EXPECTED_SIGNATURE: ${{ matrix.signature }}
@@ -136,6 +156,24 @@ jobs:
           set -euo pipefail
           export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
           export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          php -r '
+          require getenv("MODX_CONFIG_CORE");
+          if (getenv("BUILD_PLATFORM")==="modx3") {
+            require MODX_CORE_PATH."vendor/autoload.php";
+            $m=\MODX\Revolution\modX::getInstance();
+            $class=\MODX\Revolution\Transport\modTransportPackage::class;
+          } else {
+            require MODX_CORE_PATH."model/modx/modx.class.php";
+            $m=new modX();
+            $class="transport.modTransportPackage";
+          }
+          $m->initialize("mgr");
+          $res=$m->runProcessor("workspace/packages/scanlocal",array("workspace"=>1));
+          if (!$res || $res->isError()) throw new Exception("Native scanlocal failed");
+          $p=$m->getObject($class,array("signature"=>getenv("EXPECTED_SIGNATURE")));
+          if (!$p || strtolower($p->get("package_name"))!==getenv("BUILD_PLATFORM")."mcp" || (int)$p->get("version_major")!==1 || (int)$p->get("version_minor")!==2 || (int)$p->get("version_patch")!==8) throw new Exception("Native package identity/version mismatch");
+          echo "NATIVE_SCAN_NO_SUFFIX_OK ".$p->get("signature")."\n";
+          '
           php "$RUNNER_TEMP/modxmcp-stage/_build/install.transport.php" --signature="$EXPECTED_SIGNATURE"
           if [ "$MODE" = upgrade ]; then
             php -r '$db=new PDO("mysql:host=127.0.0.1;dbname=modx_build;charset=utf8mb4","modx_ci","ci-throwaway-only-user");$s=$db->prepare("SELECT value FROM modx_system_settings WHERE `key`=?");$s->execute(["modxmcp.api_token"]);$v=$s->fetchColumn();if(!is_string($v)||!hash_equals(trim(file_get_contents(getenv("RUNNER_TEMP")."/original-token-sha256")),hash("sha256",$v)))exit(4);echo "TOKEN_PRESERVED\n";'
@@ -170,9 +208,9 @@ jobs:
           cmp "$RUNNER_TEMP/modxmcp-stage/core/components/modxmcp/src/Tools/PropertySetValidation.php" "$RUNNER_TEMP/modx-site/core/components/modxmcp/src/Tools/PropertySetValidation.php"
           php _build/test.ci-propertyset-compatibility-128.php
       - uses: actions/upload-artifact@v4
-        if: matrix.php_version == '8.2' && matrix.mode == 'upgrade'
+        if: matrix.php_version == '8.2' && matrix.mode == 'upgrade' && matrix.prior_release == 'pl'
         with:
-          name: ${{ matrix.platform }}mcp-1.2.8-pl-CANDIDATE-NOT-PUBLISHED
+          name: ${{ matrix.platform }}mcp-1.2.8-CANDIDATE-NOT-PUBLISHED
           path: |
             ${{ runner.temp }}/artifacts/${{ matrix.signature }}.transport.zip
             ${{ runner.temp }}/artifacts/SHA256SUMS

@@ -4,7 +4,7 @@
 
 [Орнату](../INSTALL.kk.md) · [Қауіпсіздік](../SECURITY.kk.md) · [Баптаулар](../SETTINGS.kk.md) · [GitHub source](https://github.com/rumata-estor/modx3-mcp/tree/main)
 
-**MODX Revolution 3.x · 1.2.8-pl**
+**MODX Revolution 3.x · 1.2.8**
 
 MODX MCP ЖИ көмекшілерін Model Context Protocol арқылы MODX сайтына қосады. PHP компоненті токенмен қорғалған HTTP API ұсынады, ал жергілікті Node.js клиенті оны stdio арқылы MCP сервері ретінде қолжетімді етеді. Қосымша оркестрация сервері қажет емес.
 
