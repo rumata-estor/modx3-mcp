@@ -79,7 +79,7 @@ Herstart de MCP-integratie of vernieuw de servers van de host. Zoek de server `m
 Show the MODX version and an overview of the site structure. Make no changes.
 ```
 
-Hiervoor kunnen `modx_system_info` en `modx_project_overview` worden gebruikt. Uw host kan minder dan 192 tools tonen, afhankelijk van de serverbuild, uitgeschakelde groepen en geïnstalleerde uitbreidingen.
+Hiervoor kunnen `modx_system_info` en `modx_project_overview` worden gebruikt. Uw host kan minder dan 198 tools tonen, afhankelijk van de serverbuild, uitgeschakelde groepen en geïnstalleerde uitbreidingen.
 
 De [volledige referentie voor systeeminstellingen](SETTINGS.nl.md) beschrijft **alle 16 instellingen**, hun standaardwaarden, gedrag en gevolgen voor de beveiliging.
 

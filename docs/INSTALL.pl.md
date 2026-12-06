@@ -77,7 +77,7 @@ Uruchom ponownie integrację MCP lub odśwież serwery w aplikacji hostującej. 
 Show the MODX version and an overview of the site structure. Make no changes.
 ```
 
-Można do tego użyć `modx_system_info` i `modx_project_overview`. Aplikacja hostująca może wyświetlać mniej niż 192 narzędzia, zależnie od kompilacji serwera, wyłączonych grup i zainstalowanych dodatków.
+Można do tego użyć `modx_system_info` i `modx_project_overview`. Aplikacja hostująca może wyświetlać mniej niż 198 narzędzi, zależnie od kompilacji serwera, wyłączonych grup i zainstalowanych dodatków.
 
 [Pełna dokumentacja ustawień systemowych](SETTINGS.pl.md) opisuje **wszystkie 16 ustawień**, wartości domyślne, działanie i konsekwencje dla bezpieczeństwa.
 

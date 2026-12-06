@@ -47,13 +47,13 @@ Build each transport package on a MODX installation of the matching major versio
 
 Both MODX 2 and MODX 3 builds transform repository-relative README and CHANGELOG links **only in transport package metadata**, pinning links and images to the package version tag instead of the MODX manager's current path. The source Markdown remains unchanged. Both platform ZIPs passed integrity and manifest checks, installed on authorized test sites, preserved all 16 settings and the API token, and passed authenticated HTTP read-only smoke tests (193 server actions).
 
-## Current release: 1.2.2 platform build
+## Historical release: 1.2.2 platform build
 
-The two platform-specific transports retain `MODX2MCP` / `MODX3MCP` package identities and a shared `modxmcp` namespace. The MODX 2 staging overlay replaces both manager controllers (`index`, `graph`) and the new `gettoken3` / `savesettings3` processors with `modProcessor`-compatible variants. The responsive dashboards, graph CSS/JS and lexicons are shared. The current **published** v1.2.2 contract has 193 server actions (81 reads / 112 mutations), including 192 public MCP tools and the internal `get_capabilities` action. The two platform-specific v1.2.2 transport archives were built, installed and smoke-tested on authorized MODX 2.8.9-pl and MODX 3.2.4-pl test sites. Previous release 1.2.1 notes below are historical.
+The two platform-specific transports retain `MODX2MCP` / `MODX3MCP` package identities and a shared `modxmcp` namespace. The MODX 2 staging overlay replaces both manager controllers (`index`, `graph`) and the new `gettoken3` / `savesettings3` processors with `modProcessor`-compatible variants. The responsive dashboards, graph CSS/JS and lexicons are shared. The published v1.2.2 contract had 193 server actions (81 reads / 112 mutations), including 192 public MCP tools and the internal `get_capabilities` action. The two platform-specific v1.2.2 transport archives were built, installed and smoke-tested on authorized MODX 2.8.9-pl and MODX 3.2.4-pl test sites. Previous release 1.2.1 notes below are historical.
 
 ## Historical validation: version 1.2.1
 
-At its release, v1.2.1 supported both MODX generations with **192/192** server actions: 81 reads and 111 mutations. These are **historical 1.2.1 results**, not the current 1.2.2 contract. Relative to v1.1.0, the 1.2.0 line added 10 actions and Runtime CAS/stale-state protection.
+At its release, v1.2.1 supported both MODX generations with **192/192** server actions: 81 reads and 111 mutations. These are **historical 1.2.1 results**, not the contract of subsequent releases. Relative to v1.1.0, the 1.2.0 line added 10 actions and Runtime CAS/stale-state protection.
 
 - v1.2.1 modular action coverage: **192/192**;
 - MODX 3.2.4-pl: the complete 14-suite live regression belongs to the historical v1.2.0 validation; v1.2.1 also passed its own transport release-smoke;

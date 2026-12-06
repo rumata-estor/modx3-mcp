@@ -77,7 +77,7 @@ Starten Sie die MCP-Integration neu oder aktualisieren Sie die Serverliste des H
 Show the MODX version and an overview of the site structure. Make no changes.
 ```
 
-Dafür können `modx_system_info` und `modx_project_overview` verwendet werden. Abhängig vom Server-Build, deaktivierten Gruppen und installierten Erweiterungen kann Ihr Host weniger als 192 Tools anzeigen.
+Dafür können `modx_system_info` und `modx_project_overview` verwendet werden. Abhängig vom Server-Build, deaktivierten Gruppen und installierten Erweiterungen kann Ihr Host weniger als 198 Tools anzeigen.
 
 Die [vollständige Referenz der Systemeinstellungen](SETTINGS.de.md) dokumentiert **alle 16 Einstellungen**, Standardwerte, Verhalten und Sicherheitsauswirkungen.
 

@@ -77,7 +77,7 @@ Redémarrez l’intégration MCP ou actualisez les serveurs de l’hôte. Recher
 Show the MODX version and an overview of the site structure. Make no changes.
 ```
 
-Cela peut utiliser `modx_system_info` et `modx_project_overview`. Votre hôte peut afficher moins de 192 outils, selon la version du serveur, les groupes désactivés et les extensions installées.
+Cela peut utiliser `modx_system_info` et `modx_project_overview`. Votre hôte peut afficher moins de 198 outils, selon la version du serveur, les groupes désactivés et les extensions installées.
 
 La [référence complète des paramètres système](SETTINGS.fr.md) décrit **les 16 paramètres**, leurs valeurs par défaut, leur comportement et leurs implications de sécurité.
 
