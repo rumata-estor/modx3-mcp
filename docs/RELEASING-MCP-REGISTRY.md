@@ -4,6 +4,8 @@ Server identity: `io.github.rumata-estor/modx3-mcp`. [Public registry record](ht
 
 The first stable publication, 1.2.7, succeeded on 2026-12-03 ([workflow run](https://github.com/rumata-estor/modx3-mcp/actions/runs/47183912773)). The MCPB is a distribution of the Node.js stdio client, not the MODX transport package. It does not contain site credentials. Registration is not a security certification.
 
+Stable 1.2.8 was published on 2026-12-06 ([workflow](https://github.com/rumata-estor/modx3-mcp/actions/runs/47640477303)). The exact reviewed bundle from run 47638340765 was published with maintainer approval after a dependency applicability review; the audit retained findings. The transport assets and stable tag were unchanged. Version-specific 1.2.8 metadata is in [.github/mcp-registry/1.2.8](../.github/mcp-registry/1.2.8), and the [publication workflow](../.github/workflows/publish-mcp-registry-128.yml) records the approved archive digest. Earlier registry metadata remains for the historical 1.2.7 workflow.
+
 ## Required gate for each subsequent stable release
 
 1. Obtain explicit release approval. Verify the public GitHub release is neither a draft nor a prerelease, uses a strict stable tag `vMAJOR.MINOR.PATCH`, and includes validated matching MODX 2 and MODX 3 transport packages and checksums. Never publish beta, RC, test or development branches to the stable registry entry.

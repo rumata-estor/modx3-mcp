@@ -120,3 +120,7 @@ Plaats API-tokens niet in querystrings of probleemmeldingen. Aangepaste HTTP-cli
 - [Beveiliging](SECURITY.nl.md) — risico’s en beschermende configuratie.
 - [Project-README](../README.nl.md) — projectoverzicht.
 - [Validatie](VALIDATION.nl.md) — opmerkingen over compatibiliteitstests.
+
+MCPB 1.2.8 is beschikbaar in het officiële register. Gebruik bij een HTTP(S)-proxy exacte hostnamen of IP-adressen in `NO_PROXY`; de gebundelde Axios-versie verwerkt CIDR-uitzonderingen niet betrouwbaar. De bevindingen van de afhankelijkheidsaudit zijn voor deze release beoordeeld; er blijven meldingen bestaan.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

@@ -120,3 +120,7 @@ https://example.com/assets/components/modxmcp/api.php
 - [Безопасность](SECURITY.ru.md) — доверенная модель, риски и меры защиты.
 - [README репозитория](../README.ru.md) — обзор проекта.
 - [Статус проверки совместимости](VALIDATION.ru.md) — сведения о тестировании сборок.
+
+MCPB 1.2.8 доступен в официальном реестре. При использовании HTTP(S)-прокси указывайте в `NO_PROXY` точные имена хостов или IP-адреса: версия Axios в сборке не обеспечивает надёжную обработку исключений CIDR. Замечания аудита зависимостей рассмотрены для этого выпуска; аудит не является чистым.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

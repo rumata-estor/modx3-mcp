@@ -118,3 +118,7 @@ Nie umieszczaj tokenów API w parametrach adresu URL ani w zgłoszeniach problem
 - [Bezpieczeństwo](SECURITY.pl.md) — zagrożenia i konfiguracja zabezpieczeń.
 - [README projektu](../README.pl.md) — przegląd projektu.
 - [Walidacja](VALIDATION.pl.md) — uwagi dotyczące testów zgodności.
+
+MCPB 1.2.8 jest dostępny w oficjalnym rejestrze. Jeśli używasz proxy HTTP(S), wpisz w `NO_PROXY` dokładne nazwy hostów lub adresy IP; dołączona wersja Axios nie obsługuje niezawodnie wykluczeń CIDR. Wyniki audytu zależności przeanalizowano dla tego wydania; audyt nadal zawiera ostrzeżenia.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

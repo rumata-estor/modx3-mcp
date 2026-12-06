@@ -2,9 +2,9 @@
 
 [![rumata-estor/modx3-mcp MCP server](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp)
 
-[Offizielles MCP-Register](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB-Client 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
+[Offizielles MCP-Register](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB-Client 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb)
 
-Das MCPB im Register hat weiterhin Version 1.2.7. Für 1.2.8 verwenden Sie den unten beschriebenen Client mit festem Node.js-Release-Tag.
+MCPB 1.2.8 ist im offiziellen Register verfügbar. Geben Sie bei Verwendung eines HTTP(S)-Proxys in `NO_PROXY` genaue Hostnamen oder IP-Adressen an; die enthaltene Axios-Version verarbeitet CIDR-Ausnahmen nicht zuverlässig. Die Befunde der Abhängigkeitsprüfung wurden für diese Version bewertet; die Prüfung ist nicht ohne Befunde.
 
 **[Fehler melden](docs/COMMUNITY.md#bug-reports) · [Sicherheitslücke melden](SECURITY.md) · [Beta-Tests](docs/BETA-TESTING.md)**
 

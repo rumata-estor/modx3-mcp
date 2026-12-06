@@ -118,3 +118,7 @@ Show the MODX version and an overview of the site structure. Make no changes.
 - [Безпека](SECURITY.uk.md) — ризики та захисна конфігурація.
 - [README проєкту](../README.uk.md) — огляд проєкту.
 - [Валідація](VALIDATION.uk.md) — примітки щодо тестування сумісності.
+
+MCPB 1.2.8 доступний в офіційному реєстрі. Якщо використовуєте HTTP(S)-проксі, указуйте в `NO_PROXY` точні імена хостів або IP-адреси: версія Axios у збірці ненадійно обробляє винятки CIDR. Зауваження аудиту залежностей розглянуто для цього випуску; аудит не є чистим.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

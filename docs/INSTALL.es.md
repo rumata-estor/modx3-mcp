@@ -118,3 +118,7 @@ No incluya tokens de la API en cadenas de consulta ni en informes de incidencias
 - [Seguridad](SECURITY.es.md) — riesgos y configuración defensiva.
 - [README del proyecto](../README.es.md) — descripción general del proyecto.
 - [Validación](VALIDATION.es.md) — notas de pruebas de compatibilidad.
+
+MCPB 1.2.8 está disponible en el registro oficial. Si utiliza un proxy HTTP(S), indique hosts o direcciones IP exactos en `NO_PROXY`; la versión de Axios incluida no admite de forma fiable las exclusiones CIDR. Se revisaron los hallazgos de la auditoría de dependencias para esta versión; la auditoría no está libre de avisos.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

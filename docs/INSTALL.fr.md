@@ -118,3 +118,7 @@ Ne placez pas les jetons API dans les chaînes de requête des URL ni dans les s
 - [Sécurité](SECURITY.fr.md) — risques et configuration de protection.
 - [README du projet](../README.fr.md) — présentation du projet.
 - [Validation](VALIDATION.fr.md) — notes sur les tests de compatibilité.
+
+MCPB 1.2.8 est disponible dans le registre officiel. Si vous utilisez un proxy HTTP(S), indiquez les noms d’hôtes ou les adresses IP exacts dans `NO_PROXY` ; la version d’Axios incluse ne gère pas de façon fiable les exclusions CIDR. Les résultats de l’audit des dépendances ont été examinés pour cette version ; des alertes subsistent.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

@@ -118,3 +118,7 @@ Do not put API tokens into query strings or issue reports. Custom HTTP clients m
 - [Security](SECURITY.md) — risks and defensive configuration.
 - [Project README](../README.md) — project overview.
 - [Validation](VALIDATION.md) — compatibility test notes.
+
+MCPB 1.2.8 is available in the official registry. If you use an HTTP(S) proxy, specify exact hosts or IP addresses in `NO_PROXY`; CIDR exclusions are not supported reliably by the bundled Axios version. Dependency audit findings were reviewed for this release; the audit is not clean.
+
+[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).

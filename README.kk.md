@@ -2,9 +2,9 @@
 
 [![rumata-estor/modx3-mcp MCP server](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp)
 
-[Ресми MCP тізілімі](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB клиенті 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
+[Ресми MCP тізілімі](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB клиенті 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb)
 
-Тізілімдегі MCPB әзірге 1.2.7 нұсқасында. 1.2.8 үшін төменде сипатталған тегке бекітілген Node.js клиентін пайдаланыңыз.
+MCPB 1.2.8 ресми тізілімде қолжетімді. HTTP(S) проксиін пайдалансаңыз, `NO_PROXY` ішінде нақты хост атауларын немесе IP мекенжайларын көрсетіңіз: жинақтағы Axios нұсқасы CIDR ерекшеліктерін сенімді өңдемейді. Осы шығарылым үшін тәуелділіктер аудитінің ескертулері қаралды; аудитте ескертулер бар.
 
 **[Қате туралы хабарлау](docs/COMMUNITY.md#bug-reports) · [Осалдық туралы хабарлау](SECURITY.md) · [Бета-тестілеу](docs/BETA-TESTING.md)**
 
