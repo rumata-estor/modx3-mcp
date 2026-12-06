@@ -4,6 +4,8 @@
 
 [Ресми MCP тізілімі](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB клиенті 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
 
+Тізілімдегі MCPB әзірге 1.2.7 нұсқасында. 1.2.8 үшін төменде сипатталған тегке бекітілген Node.js клиентін пайдаланыңыз.
+
 **[Қате туралы хабарлау](docs/COMMUNITY.md#bug-reports) · [Осалдық туралы хабарлау](SECURITY.md) · [Бета-тестілеу](docs/BETA-TESTING.md)**
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
@@ -29,6 +31,8 @@
 Барлық пікірлер мен ұсыныстар үшін алғыс айтамыз. Олар даму жоспарында ескерілді. Жақсартулар біртіндеп енгізіледі. Қауымдастықты сынаққа шақырамыз; қателер туралы хабарлар мен сәтті қолдану тәжірибесі туралы пікірлерді күтеміз.
 
 Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Қате туралы хабарлау](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Алдыңғы тұрақты 1.2.7 нұсқасы қолжетімді.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+Осалдыққа күдік болса, жария қате есебін емес, [GitHub құпия хабарлау нысанын](https://github.com/rumata-estor/modx3-mcp/security/advisories/new) пайдаланыңыз.
 
 [Пікір қалдыру](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 

@@ -51,9 +51,14 @@ Wenn Sie eine eigene HTTP-Integration schreiben, implementieren Sie eigene Siche
 
 ## Geheimnisse und private Informationen in Tool-Antworten
 
+Seit 1.2.8 werden erkannte vertrauliche Werte in Antworten zu System- und Kontexteinstellungen sowie ClientConfig als `[REDACTED]` maskiert, ohne gespeicherte Werte zu verändern. Die Erkennung basiert auf Einstellungsnamen, nicht auf einer Analyse jedes Werts. Dies ist kein umfassender Geheimnisfilter: Prüfen Sie Ergebnisse vor der Weitergabe.
+
 `modx_list_system_settings` und `modx_get_system_setting` können Werte zurückgeben, die **API-Tokens und andere Geheimnisse** enthalten. Leiten Sie vollständige Ergebnisse nicht in öffentliche Protokolle, Fehlerberichte, Analyse-Pipelines oder an ein externes Modell weiter, ohne das Vertraulichkeitsrisiko zu bewerten.
 
 Dateiinhalte, Fehlerprotokolle, Benutzerdatensätze und Bestelldaten aus dem E-Commerce können ebenfalls private oder sensible Informationen enthalten.
+
+Bei Verdacht auf eine Sicherheitslücke nutzen Sie die [vertrauliche GitHub-Meldung](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), nicht den öffentlichen Bug Report.
+
 
 ## Schutzumfang
 

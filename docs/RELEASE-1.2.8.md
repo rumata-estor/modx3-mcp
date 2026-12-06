@@ -17,7 +17,7 @@ This release focuses on security and operational stability. No new functionality
 - Improve validation of media-source file and folder paths and names.
 - Validate Property Sets while preserving valid original definitions.
 
-All nine fixes passed automated and integration tests on MODX 2 and MODX 3.
+All nine fixes passed automated and integration tests on MODX 2 and MODX 3. The native miniShop2 product-link lifecycle was tested on MODX 2 only.
 
 ## Acknowledgements
 

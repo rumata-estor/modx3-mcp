@@ -4,6 +4,8 @@
 
 [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [MCPB client 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
 
+The registry-listed MCPB is still version 1.2.7. For 1.2.8 use the version-pinned Node.js client below.
+
 **[Report a bug](docs/COMMUNITY.md#bug-reports) · [Report a vulnerability](SECURITY.md) · [Beta testing](docs/BETA-TESTING.md)**
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
@@ -273,8 +275,10 @@ After that, you can move to more complex workflows and enable only the capabilit
 
 The stable release 1.2.8 has two platform-specific transport packages:
 
-- MODX 2.8.x: `modx2mcp-1.2.8.transport.zip`;
-- MODX 3.x: `modx3mcp-1.2.8.transport.zip`.
+- MODX 2.8.x: [`modx2mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx2mcp-1.2.8.transport.zip);
+- MODX 3.x: [`modx3mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip).
+
+[SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
 
 Install only the package that matches the MODX major version. Both packages install the same `modxmcp` namespace, settings, MCP endpoint and modular action surface.
 

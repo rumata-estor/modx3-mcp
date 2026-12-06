@@ -12,11 +12,16 @@ MODX MCP connecte les assistants IA aux sites MODX grâce au Model Context Proto
 
 > Version stable : [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
+[`modx3mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
+
 ## Démarrage rapide
 
 1. Connectez-vous au gestionnaire MODX et installez le ZIP approprié via la gestion des paquets.
 2. Ouvrez « Composants → MODX MCP ». Vérifiez HTTPS, les autorisations et le jeton API ; une nouvelle installation est désactivée par défaut.
 3. Activez `modxmcp.enabled` uniquement lorsque l’accès est sécurisé. Placez le jeton dans la configuration privée du client.
+
+Installez Node.js 18+ sur l’hôte MCP, fixez le client à `github:rumata-estor/modx3-mcp#v1.2.8`, renseignez `MODX_MCP_SITE_URL` avec l’URL HTTPS complète de l’API et `MODX_MCP_TOKEN` avec le jeton privé du site. Redémarrez le client et vérifiez une lecture authentifiée avant d’autoriser l’écriture.
+
 
 ## Mettre à jour une installation existante
 
@@ -41,8 +46,12 @@ Cette version privilégie la sécurité et la stabilité, sans ajouter de foncti
 - Validation des chemins et noms de fichiers et dossiers des sources média.
 - Validation des Property Sets sans modifier les définitions valides.
 
-Les neuf corrections ont réussi les tests automatisés et d’intégration sur MODX 2 et 3.
+Les neuf corrections ont réussi les tests automatisés et d’intégration sur MODX 2 et 3. Le cycle complet des relations entre produits avec miniShop2 installé a été testé uniquement sur MODX 2.
 
 Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Signaler un bogue](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [La version stable précédente 1.2.7 reste disponible.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
 
 [1.2.8](../RELEASE-1.2.8.fr.md)
+
+En cas de suspicion de vulnérabilité, utilisez le [formulaire confidentiel GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), et non un signalement public.
+
+[Donner un avis](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).

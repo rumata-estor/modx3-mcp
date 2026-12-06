@@ -53,9 +53,14 @@ Als u een eigen HTTP-integratie schrijft, implementeer dan uw eigen back-ups, au
 
 ## Geheimen en privégegevens in toolantwoorden
 
+Sinds 1.2.8 worden herkende gevoelige waarden in antwoorden over systeem- en contextinstellingen en ClientConfig gemaskeerd als `[REDACTED]`, zonder opgeslagen waarden te wijzigen. Herkenning is gebaseerd op namen van instellingen, niet op inspectie van elke waarde. Dit is geen volledige geheimenfilter: controleer resultaten voordat u ze deelt.
+
 `modx_list_system_settings` en `modx_get_system_setting` kunnen waarden met **API-tokens en andere geheimen** retourneren. Stuur volledige resultaten niet door naar openbare logboeken, probleemmeldingen, analysepijplijnen of een extern model zonder het vertrouwelijkheidsrisico te beoordelen.
 
 Ook gelezen bestanden, foutlogboeken, gebruikersrecords en bestelgegevens van webwinkels kunnen privégegevens of gevoelige informatie bevatten.
+
+Gebruik bij een vermoeden van een kwetsbaarheid het [vertrouwelijke GitHub-meldformulier](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), niet een openbare bugmelding.
+
 
 ## Reikwijdte van de bescherming
 

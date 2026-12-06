@@ -11,7 +11,7 @@ It is written so that an experienced developer can quickly understand the projec
 For a normal installation, the published release and MCP client configuration are usually enough. Development, server-side changes, security settings, production upgrades, and unusual failures require more technical experience. If, after reading the relevant section, you still cannot clearly explain what will change and how you will verify it, do not experiment on a live site. Use a test environment or involve someone with the right experience.
 
 
-MODX MCP 1.2.7 is designed for **MODX Revolution 2.8.x and 3.x** from one shared source tree. The two MODX generations differ in PHP class names, namespaces, core bootstrap, manager internals and processor routing, so platform-specific behavior must go through the platform adapters and release overlays rather than be copied between versions mechanically.
+MODX MCP 1.2.8 is designed for **MODX Revolution 2.8.x and 3.x** from one shared source tree. The two MODX generations differ in PHP class names, namespaces, core bootstrap, manager internals and processor routing, so platform-specific behavior must go through the platform adapters and release overlays rather than be copied between versions mechanically.
 
 > **The main rule of the project: do not give AI the widest possible access. Give it the correct, limited, and verifiable access to MODX objects.**
 
@@ -57,7 +57,7 @@ The basic setup is:
 5. Start with read-only operations.
 6. Enable write or dangerous operations only when they are actually needed.
 
-For production use, pin the latest published stable release. The current stable tag is `v1.2.8`; pin `v1.2.7` rather than `main`.
+For production use, pin the latest published stable release. The current stable tag is `v1.2.8`; pin `v1.2.8` rather than `main`.
 
 Example MCP client configuration:
 
@@ -193,7 +193,7 @@ For example, the tool `modx_example_action` normally maps to the server action `
 
 An automated test checks that the Node.js tools and PHP server actions do not drift apart.
 
-Version 1.2.7 exposes **198 public MCP client tools and 199 server actions** (including the internal `get_capabilities` action). These are registered in the shared modular Runtime and platform adapters.
+Version 1.2.8 exposes **198 public MCP client tools and 199 server actions** (including the internal `get_capabilities` action). These are registered in the shared modular Runtime and platform adapters.
 
 ### Project version
 
@@ -219,7 +219,7 @@ If you add a setting, add it to both installation methods.
 
 ## 5. Platform architecture: MODX 2 and MODX 3
 
-Version 1.2.7 continues to use one shared modular Runtime for MODX Revolution 2.8.x and 3.x.
+Version 1.2.8 continues to use one shared modular Runtime for MODX Revolution 2.8.x and 3.x.
 
 The shared Tool classes must not depend directly on one MODX major version. Platform differences are isolated behind `PlatformInterface` and the release/bootstrap boundary:
 
@@ -779,4 +779,4 @@ and makes an all-or-nothing transactional update. siteState now advertises
 precondition_version=2. Existing v1 clients remain compatible, but Runtime
 must refuse TV CAS until a server advertising v2 is installed.
 
-Transactional resource-TV CAS v2 was included in earlier stable packages; version 1.2.7 also fixes consistent CAS v2 capability reporting across the modular and adapter endpoints. The proposed raw-value comparison and TV read optimization remain **unmerged** in [draft PR #46](https://github.com/rumata-estor/modx3-mcp/pull/46), originating from [PR #40](https://github.com/rumata-estor/modx3-mcp/pull/40). These changes require separate MODX 2/3 integration verification before any future release.
+Transactional resource-TV CAS v2 was included in earlier stable packages; version 1.2.7 also fixes consistent CAS v2 capability reporting across the modular and adapter endpoints. The proposed raw-value comparison and TV read optimization remain **unmerged** in [closed, unmerged PR #46](https://github.com/rumata-estor/modx3-mcp/pull/46), originating from [PR #40](https://github.com/rumata-estor/modx3-mcp/pull/40). These changes require separate MODX 2/3 integration verification before any future release.

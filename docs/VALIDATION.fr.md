@@ -5,13 +5,19 @@
 Version stable : [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Sécurité et stabilité, sans nouvelles fonctionnalités.
 
 
+[Matrice finale des paquets](https://github.com/rumata-estor/modx3-mcp/actions/runs/47635833802) : 7/7 tâches réussies sur MODX 2.8.9 (PHP 7.4/8.2) et 3.2.4 (PHP 8.2). Installation neuve, mises à jour depuis 1.2.7 et 1.2.7-pl, conservation du jeton et détection native vérifiées. Les anciens paquets ont été construits depuis le tag, et non à partir des archives originales des fournisseurs. La recette manuelle et le retour arrière natif n’ont pas été vérifiés séparément. Le masquage dépend des noms reconnus ; les sources média personnalisées et les conditions de concurrence du système de fichiers restent non vérifiées. Ces tests ne garantissent pas une sécurité absolue.
+
+
+Le cycle complet des relations entre produits avec miniShop2 installé a été testé uniquement sur MODX 2. [CI](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620217407).
+
+
 ## Version stable 1.2.7 (20 novembre 2026)
 
 [Publication](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Matrice CI isolée réussie](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Les deux paquets ont été vérifiés sur MODX 2.8.9 (PHP 7.4/8.2) et MODX 3.2.4 (PHP 8.2), y compris la mise à niveau depuis 1.2.3, la conservation du jeton et la cohérence des métadonnées CAS. La mise à niveau depuis 1.2.4 n'a pas été vérifiée séparément. 199 actions serveur (83 en lecture, 116 en écriture), 198 outils MCP publics ; la couverture du registre ne prouve pas des tests exhaustifs par opération ou en concurrence.
 
 ## Validation historique
 
-### 1.2.5 — source validation
+### 1.2.5 — Validation du code source
 
 Les vérifications du code 1.2.5 couvrent PHP, MODX 2/3 et six outils modCategory. Les ZIP de transport 1.2.5 ne sont pas encore validés par une installation réelle.
 

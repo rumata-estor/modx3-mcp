@@ -13,6 +13,8 @@ MODX MCP permet à un client IA standard compatible MCP de travailler avec **MOD
 
 > Version stable : [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
+En cas de suspicion de vulnérabilité, utilisez le [formulaire confidentiel GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), et non un signalement public.
+
 Les deux variantes utilisent le même contrat public d’outils et le même client Node.js. Téléchargez le paquet approprié depuis [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) ou un fournisseur de paquets MODX pris en charge.
 
 **Installations MODX 2 existantes :** lors de la migration de l’ancienne identité de paquet `modxmcp` vers `modx2mcp`, il est recommandé de désinstaller proprement l’ancien paquet, puis d’installer `modx2mcp`. Une désinstallation complète supprime les anciens paramètres `modxmcp.*` et le jeton API. Conservez la configuration utile selon vos besoins et mettez ensuite à jour les identifiants de votre client. Les mises à niveau normales ultérieures de `modx2mcp` conservent le jeton actuel.

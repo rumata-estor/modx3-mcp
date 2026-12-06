@@ -51,9 +51,14 @@ Si escribe su propia integración HTTP, implemente sus propias copias de segurid
 
 ## Secretos e información privada en las respuestas de herramientas
 
+Desde 1.2.8, las respuestas con valores sensibles reconocidos de ajustes del sistema, de contexto y de ClientConfig los enmascaran como `[REDACTED]`, sin modificar los datos almacenados. El reconocimiento se basa en los nombres de los ajustes, no en el análisis de cada valor. No es un filtro universal de secretos: revise los resultados antes de compartirlos.
+
 `modx_list_system_settings` y `modx_get_system_setting` pueden devolver valores que contengan **tokens de API y otros secretos**. No reenvíe resultados completos a registros públicos, informes de incidencias, sistemas de análisis ni a un modelo externo sin evaluar el riesgo para la confidencialidad.
 
 Las lecturas de archivos, los registros de errores, los registros de usuarios y los datos de pedidos de comercio electrónico también pueden contener información privada o sensible.
+
+Si sospecha de una vulnerabilidad, use el [formulario confidencial de GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), no un informe público de errores.
+
 
 ## Alcance de la protección
 

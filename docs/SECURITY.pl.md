@@ -51,9 +51,14 @@ Jeśli tworzysz własną integrację HTTP, zaimplementuj własne kopie zapasowe,
 
 ## Sekrety i informacje prywatne w odpowiedziach narzędzi
 
+Od 1.2.8 rozpoznane poufne wartości ustawień systemowych, kontekstowych i ClientConfig są maskowane w odpowiedziach jako `[REDACTED]`, bez zmiany zapisanych danych. Rozpoznawanie opiera się na nazwach ustawień, a nie na analizie każdej wartości. Nie jest to uniwersalny filtr sekretów: sprawdzaj wyniki przed udostępnieniem.
+
 `modx_list_system_settings` i `modx_get_system_setting` mogą zwracać wartości zawierające **tokeny API i inne sekrety**. Nie przekazuj pełnych wyników do publicznych dzienników, zgłoszeń problemów, potoków analitycznych ani zewnętrznego modelu bez oceny ryzyka dla poufności.
 
 Odczyty plików, dzienniki błędów, rekordy użytkowników i dane zamówień sklepu również mogą zawierać informacje prywatne lub wrażliwe.
+
+W razie podejrzenia luki skorzystaj z [poufnego formularza GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), a nie z publicznego zgłoszenia błędu.
+
 
 ## Zakres ochrony
 

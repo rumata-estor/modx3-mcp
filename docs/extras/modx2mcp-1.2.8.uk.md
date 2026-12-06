@@ -12,11 +12,16 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
 
 > Стабільний випуск: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
+[`modx2mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx2mcp-1.2.8.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
+
 ## Швидкий початок
 
 1. Увійдіть до менеджера MODX та встановіть відповідний ZIP через менеджер пакетів.
 2. Відкрийте «Компоненти → MODX MCP». Перевірте HTTPS, дозволи й API-токен; після нової інсталяції компонент вимкнений.
 3. Увімкніть `modxmcp.enabled` лише після захисту доступу. Зберігайте токен у приватній конфігурації MCP-клієнта.
+
+Установіть Node.js 18+ на хості MCP, зафіксуйте клієнт на `github:rumata-estor/modx3-mcp#v1.2.8`, укажіть повну HTTPS-адресу API в `MODX_MCP_SITE_URL` і приватний токен сайту в `MODX_MCP_TOKEN`. Перезапустіть клієнт і перевірте авторизоване читання перед дозволом запису.
+
 
 ## Оновлення наявної інсталяції
 
@@ -41,8 +46,12 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
 - Покращено перевірку шляхів та імен файлів і папок медіаджерел.
 - Додано валідацію Property Sets зі збереженням коректних визначень.
 
-Усі дев’ять виправлень пройшли автоматизовані та інтеграційні тести на MODX 2 і 3.
+Усі дев’ять виправлень пройшли автоматизовані та інтеграційні тести на MODX 2 і 3. Повний цикл роботи зі зв’язками товарів у встановленому miniShop2 перевірено лише на MODX 2.
 
 Зміни механізмів безпеки й обробки даних можуть спричинити проблеми сумісності. [Повідомити про помилку](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Попередня стабільна версія 1.2.7 залишається доступною.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
 
 [1.2.8](../RELEASE-1.2.8.uk.md)
+
+Якщо підозрюєте вразливість, скористайтеся [конфіденційною формою GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), а не публічним звітом про помилку.
+
+[Залишити відгук](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).

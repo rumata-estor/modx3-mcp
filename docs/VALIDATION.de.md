@@ -5,13 +5,19 @@
 Stabile Version: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Sicherheit und Stabilität, keine neuen Funktionen.
 
 
+[Abschließende Paketmatrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/47635833802): 7/7 Aufgaben auf MODX 2.8.9 (PHP 7.4/8.2) und 3.2.4 (PHP 8.2) bestanden. Neuinstallation, Upgrade von 1.2.7 und 1.2.7-pl, Token-Erhalt und native Paketerkennung wurden geprüft. Die Vorgängerpakete wurden aus dem Tag gebaut, nicht aus Originalarchiven der Anbieter. Manuelle Abnahme und natives Rollback wurden nicht separat geprüft. Die Maskierung hängt von erkannten Einstellungsnamen ab; benutzerdefinierte Medienquellen und Dateisystem-Rennen bleiben ungeprüft. Die Tests garantieren keine absolute Sicherheit.
+
+
+Der vollständige Lebenszyklus der Produktbeziehungen mit installiertem miniShop2 wurde nur auf MODX 2 getestet. [CI](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620217407).
+
+
 ## Stabile Version 1.2.7 (20. November 2026)
 
 [Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Erfolgreiche isolierte CI-Matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Beide Pakete wurden auf MODX 2.8.9 (PHP 7.4/8.2) und MODX 3.2.4 (PHP 8.2) geprüft, einschließlich Upgrade von 1.2.3, Token-Erhalt und konsistenter CAS-Metadaten. Das Upgrade von 1.2.4 wurde nicht separat geprüft. 199 Serveraktionen (83 lesend, 116 schreibend), 198 öffentliche MCP-Werkzeuge; Registry-Abdeckung ist kein Nachweis vollständiger Einzel- oder Konkurrenztests.
 
 ## Historische Validierung
 
-### 1.2.5 — source validation
+### 1.2.5 — Quellcode-Validierung
 
 Die Quellcodeprüfungen für 1.2.5 umfassen PHP, MODX-2/3-Kompatibilität und sechs modCategory-Werkzeuge. Eine Installation der 1.2.5-Transport-ZIPs wurde noch nicht verifiziert.
 

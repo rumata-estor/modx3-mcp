@@ -13,6 +13,8 @@ MODX MCP umożliwia standardowemu klientowi AI zgodnemu z MCP pracę z **MODX Re
 
 > Wersja stabilna: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Zmiany zabezpieczeń i przetwarzania danych mogą powodować problemy ze zgodnością. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
+W razie podejrzenia luki skorzystaj z [poufnego formularza GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), a nie z publicznego zgłoszenia błędu.
+
 Oba warianty korzystają z tego samego publicznego kontraktu narzędzi i klienta Node.js. Pobierz odpowiedni pakiet z [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) lub od obsługiwanego dostawcy pakietów MODX.
 
 **Istniejące instalacje MODX 2:** przy migracji ze starej tożsamości pakietu `modxmcp` do `modx2mcp` zaleca się całkowite odinstalowanie starego pakietu, a następnie instalację `modx2mcp`. Całkowite odinstalowanie usuwa stare ustawienia `modxmcp.*` i token API. W razie potrzeby zachowaj odpowiednią konfigurację, a następnie zaktualizuj dane uwierzytelniające klienta. Kolejne zwykłe aktualizacje `modx2mcp` zachowują bieżący token.

@@ -5,13 +5,19 @@
 Versión estable: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Seguridad y estabilidad, sin nuevas funciones.
 
 
+[Matriz final de paquetes](https://github.com/rumata-estor/modx3-mcp/actions/runs/47635833802): 7/7 tareas superadas en MODX 2.8.9 (PHP 7.4/8.2) y 3.2.4 (PHP 8.2). Se verificaron la instalación nueva, la actualización desde 1.2.7 y 1.2.7-pl, la conservación del token y la detección nativa. Los paquetes anteriores se construyeron desde el tag, no desde los archivos originales de los proveedores. No se verificaron por separado la aceptación manual ni la reversión nativa. El enmascaramiento depende de los nombres reconocidos; las fuentes multimedia personalizadas y las condiciones de carrera de archivos siguen sin verificarse. Las pruebas no garantizan seguridad absoluta.
+
+
+El ciclo completo de relaciones de productos con miniShop2 instalado se probó solo en MODX 2. [CI](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620217407).
+
+
 ## Versión estable 1.2.7 (20 de noviembre de 2026)
 
 [Publicación](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [Matriz de CI aislada superada](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674). Ambos paquetes se verificaron en MODX 2.8.9 (PHP 7.4/8.2) y MODX 3.2.4 (PHP 8.2), incluida la actualización desde 1.2.3, la conservación del token y la coherencia de los metadatos CAS. La actualización desde 1.2.4 no se verificó por separado. 199 acciones del servidor (83 de lectura, 116 de escritura), 198 herramientas MCP públicas; la cobertura del registro no demuestra pruebas exhaustivas por operación o de concurrencia.
 
 ## Validación histórica
 
-### 1.2.5 — source validation
+### 1.2.5 — Validación del código fuente
 
 Las comprobaciones de código de 1.2.5 cubren PHP, compatibilidad MODX 2/3 y seis herramientas modCategory. Los paquetes ZIP 1.2.5 todavía no se han validado mediante instalación real.
 

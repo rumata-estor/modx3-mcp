@@ -15,6 +15,8 @@ Met MODX MCP kan een standaard MCP-compatibele AI-client werken met **MODX Revol
 
 > Stabiele versie: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Wijzigingen in beveiliging en gegevensverwerking kunnen compatibiliteitsproblemen veroorzaken. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
+Gebruik bij een vermoeden van een kwetsbaarheid het [vertrouwelijke GitHub-meldformulier](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), niet een openbare bugmelding.
+
 Beide varianten gebruiken hetzelfde openbare toolcontract en dezelfde Node.js-client. Download het juiste pakket via [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) of een ondersteunde MODX-pakketprovider.
 
 **Bestaande MODX 2-installaties:** bij de migratie van de oude pakketidentiteit `modxmcp` naar `modx2mcp` wordt aanbevolen het oude pakket volledig te deïnstalleren en vervolgens `modx2mcp` te installeren. Een volledige deïnstallatie verwijdert de oude instellingen `modxmcp.*` en het API-token. Bewaar waar nodig de relevante configuratie en werk daarna de inloggegevens van uw client bij. Latere normale upgrades van `modx2mcp` behouden het huidige token.

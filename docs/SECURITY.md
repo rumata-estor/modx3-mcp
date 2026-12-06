@@ -51,9 +51,14 @@ If you write your own HTTP integration, implement your own backups, authorizatio
 
 ## Secrets and private information in tool responses
 
+Since 1.2.8, responses containing recognized sensitive system-setting, context-setting and ClientConfig values mask them as `[REDACTED]`, without changing stored values. Recognition is based on setting names, not an inspection of every value. This is not a comprehensive secret filter: review results before sharing them.
+
 `modx_list_system_settings` and `modx_get_system_setting` can return values containing **API tokens and other secrets**. Do not forward complete results into public logs, issue reports, analytics pipelines, or an external model without assessing the confidentiality risk.
 
 File reads, error logs, user records, and ecommerce order data can also contain private or sensitive information.
+
+For suspected vulnerabilities, use [private vulnerability reporting](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), not a public Bug Report.
+
 
 ## Scope of protection
 

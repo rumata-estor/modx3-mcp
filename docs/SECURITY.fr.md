@@ -51,9 +51,14 @@ Si vous écrivez votre propre intégration HTTP, mettez en œuvre vos propres sa
 
 ## Secrets et informations privées dans les réponses des outils
 
+Depuis 1.2.8, les valeurs sensibles reconnues dans les réponses relatives aux paramètres système, de contexte et de ClientConfig sont masquées par `[REDACTED]`, sans modifier les valeurs stockées. La reconnaissance repose sur les noms des paramètres et non sur une analyse de chaque valeur. Ce filtre n’est pas exhaustif : vérifiez les résultats avant de les partager.
+
 `modx_list_system_settings` et `modx_get_system_setting` peuvent renvoyer des valeurs contenant des **jetons API et d’autres secrets**. Ne transmettez pas les résultats complets à des journaux publics, des signalements de problèmes, des chaînes de traitement analytique ou un modèle externe sans évaluer le risque pour la confidentialité.
 
 La lecture de fichiers, les journaux d’erreurs, les enregistrements utilisateurs et les données de commandes de commerce électronique peuvent aussi contenir des informations privées ou sensibles.
+
+En cas de suspicion de vulnérabilité, utilisez le [formulaire confidentiel GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), et non un signalement public.
+
 
 ## Portée de la protection
 

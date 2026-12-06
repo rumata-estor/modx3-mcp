@@ -12,11 +12,16 @@ MODX MCP łączy asystentów AI z witrynami MODX za pomocą Model Context Protoc
 
 > Wersja stabilna: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
+[`modx2mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx2mcp-1.2.8.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
+
 ## Szybki start
 
 1. Zaloguj się do panelu MODX i zainstaluj odpowiedni ZIP przez Menedżer pakietów.
 2. Otwórz „Komponenty → MODX MCP”. Sprawdź HTTPS, uprawnienia i token API; nowe instalacje są domyślnie wyłączone.
 3. Włącz `modxmcp.enabled` dopiero po zabezpieczeniu dostępu. Zapisz token w prywatnej konfiguracji klienta MCP.
+
+Zainstaluj Node.js 18+ na hoście MCP, przypnij klienta do `github:rumata-estor/modx3-mcp#v1.2.8`, ustaw `MODX_MCP_SITE_URL` na pełny adres HTTPS API i `MODX_MCP_TOKEN` na prywatny token witryny. Uruchom ponownie klienta i sprawdź uwierzytelniony odczyt przed włączeniem zapisu.
+
 
 ## Aktualizacja istniejącej instalacji
 
@@ -41,8 +46,12 @@ Wydanie koncentruje się na bezpieczeństwie i stabilności, bez dodawania nowyc
 - Walidacja ścieżek i nazw plików oraz katalogów źródeł mediów.
 - Walidacja Property Sets z zachowaniem poprawnych definicji.
 
-Wszystkie dziewięć poprawek przeszło testy automatyczne i integracyjne na MODX 2 i 3.
+Wszystkie dziewięć poprawek przeszło testy automatyczne i integracyjne na MODX 2 i 3. Pełny cykl powiązań produktów w zainstalowanym miniShop2 przetestowano wyłącznie na MODX 2.
 
 Zmiany zabezpieczeń i przetwarzania danych mogą powodować problemy ze zgodnością. [Zgłoś błąd](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Poprzednia stabilna wersja 1.2.7 pozostaje dostępna.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
 
 [1.2.8](../RELEASE-1.2.8.pl.md)
+
+W razie podejrzenia luki skorzystaj z [poufnego formularza GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), a nie z publicznego zgłoszenia błędu.
+
+[Przekaż opinię](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).

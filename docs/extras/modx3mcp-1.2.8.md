@@ -13,6 +13,8 @@
 - **Documentation:** [Installation guide](../INSTALL.md) · [Full documentation](../../README.md)
 > Stable release: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
+[`modx3mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
+
 ## About MODX MCP
 
 MODX MCP connects compatible AI assistants to MODX Revolution 3.x through a controlled HTTP API and a local Model Context Protocol (MCP) client. The shared server contract provides **199 server actions, including 198 public MCP tools**: resources, chunks, snippets, templates, TV values, system settings, ClientConfig, dependency graph analysis, change preconditions, backups and audit capabilities. This transport ZIP is **for MODX 3 only**; MODX 2 uses the separate MODX2MCP package.
@@ -28,6 +30,7 @@ MODX MCP connects compatible AI assistants to MODX Revolution 3.x through a cont
 See [complete installation instructions](../INSTALL.md), [security guidance](../SECURITY.md) and [release validation](../VALIDATION.md). `GET` returning the component version does **not** prove MCP token authentication.
 
 This release focuses on security and operational stability. No new functionality has been added.
+
 ## Changes
 
 - Correct ClientConfig cache invalidation after mutations, including context-specific values.
@@ -40,8 +43,12 @@ This release focuses on security and operational stability. No new functionality
 - Improve validation of media-source file and folder paths and names.
 - Validate Property Sets while preserving valid original definitions.
 
-All nine fixes passed automated and integration tests on MODX 2 and MODX 3.
+All nine fixes passed automated and integration tests on MODX 2 and MODX 3. The native miniShop2 product-link lifecycle was tested on MODX 2 only.
 
 Changes to security and data handling may cause compatibility issues in some configurations. If you encounter unexpected behaviour, please submit a [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). The previous stable release [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) remains available for download.
 
 [1.2.8](../RELEASE-1.2.8.md)
+
+For suspected vulnerabilities, use [private vulnerability reporting](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), not a public Bug Report.
+
+[Share feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).

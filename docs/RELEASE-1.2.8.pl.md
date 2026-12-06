@@ -17,7 +17,7 @@ Wydanie koncentruje się na bezpieczeństwie i stabilności, bez dodawania nowyc
 - Walidacja ścieżek i nazw plików oraz katalogów źródeł mediów.
 - Walidacja Property Sets z zachowaniem poprawnych definicji.
 
-Wszystkie dziewięć poprawek przeszło testy automatyczne i integracyjne na MODX 2 i 3.
+Wszystkie dziewięć poprawek przeszło testy automatyczne i integracyjne na MODX 2 i 3. Pełny cykl powiązań produktów w zainstalowanym miniShop2 przetestowano wyłącznie na MODX 2.
 
 ## Podziękowania
 
@@ -30,6 +30,8 @@ Wszystkie dziewięć poprawek przeszło testy automatyczne i integracyjne na MOD
 Dziękujemy za wszystkie uwagi i propozycje, które uwzględniliśmy w planach rozwoju. Ulepszenia będziemy wdrażać stopniowo. Zapraszamy społeczność do testów; czekamy zarówno na zgłoszenia błędów, jak i pozytywne doświadczenia.
 
 Zmiany zabezpieczeń i przetwarzania danych mogą powodować problemy ze zgodnością. [Zgłoś błąd](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Poprzednia stabilna wersja 1.2.7 pozostaje dostępna.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+W razie podejrzenia luki skorzystaj z [poufnego formularza GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), a nie z publicznego zgłoszenia błędu.
 
 [Przekaż opinię](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 

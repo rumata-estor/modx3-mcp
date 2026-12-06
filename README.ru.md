@@ -4,6 +4,8 @@
 
 [Официальный реестр MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Клиент MCPB 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
 
+В реестре пока доступен MCPB 1.2.7. Для 1.2.8 используйте закреплённый по тегу Node.js-клиент, описанный ниже.
+
 **[Сообщить об ошибке](docs/COMMUNITY.md#bug-reports) · [Сообщить об уязвимости](SECURITY.md) · [Бета-тестирование](docs/BETA-TESTING.md)**
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
@@ -272,8 +274,10 @@ MODX MCP не делает работу ИИ безошибочной. Язык�
 
 Для стабильной версии 1.2.8 доступны два платформенных транспортных пакета:
 
-- MODX 2.8.x: `modx2mcp-1.2.8.transport.zip`;
-- MODX 3.x: `modx3mcp-1.2.8.transport.zip`.
+- MODX 2.8.x: [`modx2mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx2mcp-1.2.8.transport.zip);
+- MODX 3.x: [`modx3mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip).
+
+[SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
 
 Устанавливайте только пакет, соответствующий основной версии MODX. Оба пакета устанавливают одно пространство имён `modxmcp`, одинаковые настройки, точку входа MCP API и один набор модульных действий.
 

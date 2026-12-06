@@ -12,11 +12,16 @@ MODX MCP ЖИ көмекшілерін Model Context Protocol арқылы MODX 
 
 > Тұрақты шығарылым: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
+[`modx3mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
+
 ## Жылдам бастау
 
 1. MODX басқару панеліне кіріп, сәйкес ZIP файлын пакеттер менеджері арқылы орнатыңыз.
 2. «Компоненттер → MODX MCP» бөлімін ашыңыз. HTTPS, рұқсаттар мен API токенін тексеріңіз; жаңа орнатылымда компонент әдепкіде өшірулі.
 3. Қатынау қорғалғаннан кейін ғана `modxmcp.enabled` мәнін қосыңыз. Токенді MCP клиентінің құпия конфигурациясында сақтаңыз.
+
+MCP хостына Node.js 18+ орнатыңыз, клиентті `github:rumata-estor/modx3-mcp#v1.2.8` тегіне бекітіңіз, `MODX_MCP_SITE_URL` мәніне толық HTTPS API мекенжайын, `MODX_MCP_TOKEN` мәніне сайттың құпия токенін енгізіңіз. Клиентті қайта іске қосып, жазуға рұқсат бермес бұрын авторизацияланған оқуды тексеріңіз.
+
 
 ## Бар орнатылымды жаңарту
 
@@ -41,8 +46,12 @@ MODX MCP ЖИ көмекшілерін Model Context Protocol арқылы MODX 
 - Медиа көздеріндегі файлдар мен қалталардың жолдары және атаулары тексеріледі.
 - Property Sets дұрыс анықтамаларды өзгертпей тексеріледі.
 
-Тоғыз түзету де MODX 2 және 3 жүйелерінде автоматтандырылған және интеграциялық сынақтардан өтті.
+Тоғыз түзету де MODX 2 және 3 жүйелерінде автоматтандырылған және интеграциялық сынақтардан өтті. Орнатылған miniShop2 жүйесіндегі тауар байланыстарының толық циклі тек MODX 2 жүйесінде тексерілді.
 
 Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Қате туралы хабарлау](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Алдыңғы тұрақты 1.2.7 нұсқасы қолжетімді.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
 
 [1.2.8](../RELEASE-1.2.8.kk.md)
+
+Осалдыққа күдік болса, жария қате есебін емес, [GitHub құпия хабарлау нысанын](https://github.com/rumata-estor/modx3-mcp/security/advisories/new) пайдаланыңыз.
+
+[Пікір қалдыру](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).

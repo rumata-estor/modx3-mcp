@@ -12,11 +12,16 @@ MODX MCP verbindt AI-assistenten met MODX-websites via het Model Context Protoco
 
 > Stabiele versie: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
 
+[`modx3mcp-1.2.8.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS).
+
 ## Snel beginnen
 
 1. Meld u aan bij MODX Manager en installeer het juiste ZIP-bestand via Pakketbeheer.
 2. Open ‘Componenten → MODX MCP’. Controleer HTTPS, bevoegdheden en het API-token; nieuwe installaties staan standaard uit.
 3. Schakel `modxmcp.enabled` pas in nadat u de toegang hebt beveiligd. Bewaar het token in de geheime clientconfiguratie.
+
+Installeer Node.js 18+ op de MCP-host, pin de client op `github:rumata-estor/modx3-mcp#v1.2.8`, stel `MODX_MCP_SITE_URL` in op de volledige HTTPS-API-URL en `MODX_MCP_TOKEN` op het geheime sitetoken. Herstart de client en controleer een geauthenticeerde leesactie voordat u schrijven toestaat.
+
 
 ## Bestaande installaties bijwerken
 
@@ -41,8 +46,12 @@ Deze versie richt zich op beveiliging en stabiliteit, zonder nieuwe functionalit
 - Validatie van paden en namen van bestanden en mappen in mediabronnen.
 - Validatie van Property Sets met behoud van geldige definities.
 
-Alle negen correcties hebben geautomatiseerde tests en integratietests op MODX 2 en 3 doorstaan.
+Alle negen correcties hebben geautomatiseerde tests en integratietests op MODX 2 en 3 doorstaan. De volledige cyclus van productrelaties met geïnstalleerde miniShop2 is alleen op MODX 2 getest.
 
 Wijzigingen in beveiliging en gegevensverwerking kunnen compatibiliteitsproblemen veroorzaken. [Een fout melden](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [De vorige stabiele versie 1.2.7 blijft beschikbaar.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
 
 [1.2.8](../RELEASE-1.2.8.nl.md)
+
+Gebruik bij een vermoeden van een kwetsbaarheid het [vertrouwelijke GitHub-meldformulier](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), niet een openbare bugmelding.
+
+[Feedback geven](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).

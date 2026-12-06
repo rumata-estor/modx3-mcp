@@ -17,7 +17,7 @@ Deze versie richt zich op beveiliging en stabiliteit, zonder nieuwe functionalit
 - Validatie van paden en namen van bestanden en mappen in mediabronnen.
 - Validatie van Property Sets met behoud van geldige definities.
 
-Alle negen correcties hebben geautomatiseerde tests en integratietests op MODX 2 en 3 doorstaan.
+Alle negen correcties hebben geautomatiseerde tests en integratietests op MODX 2 en 3 doorstaan. De volledige cyclus van productrelaties met geïnstalleerde miniShop2 is alleen op MODX 2 getest.
 
 ## Dankwoord
 
@@ -30,6 +30,8 @@ Alle negen correcties hebben geautomatiseerde tests en integratietests op MODX 2
 Bedankt voor alle feedback en voorstellen. Deze zijn meegenomen in onze ontwikkelplannen. Verbeteringen worden geleidelijk ingevoerd. We nodigen de community uit om te testen; zowel foutmeldingen als positieve ervaringen zijn welkom.
 
 Wijzigingen in beveiliging en gegevensverwerking kunnen compatibiliteitsproblemen veroorzaken. [Een fout melden](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [De vorige stabiele versie 1.2.7 blijft beschikbaar.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+Gebruik bij een vermoeden van een kwetsbaarheid het [vertrouwelijke GitHub-meldformulier](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), niet een openbare bugmelding.
 
 [Feedback geven](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 

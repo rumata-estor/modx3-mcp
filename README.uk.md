@@ -4,6 +4,8 @@
 
 [Офіційний реєстр MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Клієнт MCPB 1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3-mcp-1.2.7.mcpb)
 
+У реєстрі поки доступний MCPB 1.2.7. Для 1.2.8 використовуйте клієнт Node.js, зафіксований на тегу, як описано нижче.
+
 **[Повідомити про помилку](docs/COMMUNITY.md#bug-reports) · [Повідомити про вразливість](SECURITY.md) · [Бета-тестування](docs/BETA-TESTING.md)**
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
@@ -29,6 +31,8 @@
 Дякуємо за всі відгуки та пропозиції, враховані в планах розробки. Покращення впроваджуватимемо поступово. Запрошуємо спільноту до тестування та будемо вдячні за повідомлення про помилки й успішне використання.
 
 Зміни механізмів безпеки й обробки даних можуть спричинити проблеми сумісності. [Повідомити про помилку](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Попередня стабільна версія 1.2.7 залишається доступною.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+Якщо підозрюєте вразливість, скористайтеся [конфіденційною формою GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), а не публічним звітом про помилку.
 
 [Залишити відгук](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
 
