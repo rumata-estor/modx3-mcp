@@ -34,14 +34,14 @@ function psDenied($action,$data){
     try{psRpc($action,$data);return false;}
     catch(ModxMCPClientException $e){if(strpos($e->getMessage(),'VALIDATION_ERROR:')!==0)throw $e;return true;}
 }
-$tag='CI property sets '.bin2hex(random_bytes(6));
+$tag='ci_ps_'.bin2hex(random_bytes(6));
 foreach(array('modular','legacy') as $mode){
     $api=new modxMCP($modx);
     $runtime=new ReflectionProperty('modxMCP','modularRuntime');$runtime->setAccessible(true);
     psCheck($runtime->getValue($api)!==null,'runtime present');
     if($mode==='legacy')$runtime->setValue($api,null);
-    $name=$tag.' '.$mode;
-    $snippet=$modx->newObject($prefix.'modSnippet');$snippet->set('name',$name.' fixture element');
+    $name=$tag.'_'.$mode;
+    $snippet=$modx->newObject($prefix.'modSnippet');$snippet->set('name',$name.'_fixture_element');$snippet->set('snippet','return true;');
     psCheck($snippet->save(),'element fixture saved');
     $id=0;$nativeId=0;
     try{
