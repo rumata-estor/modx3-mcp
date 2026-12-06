@@ -118,6 +118,7 @@ jobs:
         env:
           MODXMCP_DISPOSABLE_CI: '1'
           VARIANT: ${{ matrix.variant }}
+          BUILD_PLATFORM: ${{ matrix.platform }}
         run: |
           set -euo pipefail
           export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"

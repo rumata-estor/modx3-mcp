@@ -7,7 +7,7 @@ if(PHP_SAPI!=='cli'||getenv('MODXMCP_DISPOSABLE_CI')!=='1'||strpos($temp,'/home/
 $variant=getenv('VARIANT');
 if(!in_array($variant,array('baseline','candidate'),true))exit(3);
 require $config;
-if(is_file(MODX_CORE_PATH.'model/modx/modx.class.php')){
+if(!is_file(MODX_CORE_PATH.'src/Revolution/modX.php')){
     require MODX_CORE_PATH.'model/modx/modx.class.php';$modx=new modX();$prefix='';
 }else{
     require MODX_CORE_PATH.'vendor/autoload.php';$modx=\MODX\Revolution\modX::getInstance();$prefix='MODX\\Revolution\\';
@@ -16,6 +16,8 @@ $modx->initialize('mgr');
 $modx->setOption('modxmcp.disabled_groups','');
 $modx->setOption('modxmcp.audit_log',false);
 require MODX_CORE_PATH.'components/modxmcp/model/modxmcp.class.php';
+$platform=$prefix===''?'modx2':'modx3';
+if(getenv('BUILD_PLATFORM')!==$platform||modxMCP::VARIANT!==$platform||(int)$modx->getVersionData()['version']!==($platform==='modx2'?2:3))throw new RuntimeException('Unexpected installed MODX platform');
 $class=$prefix.'modPropertySet';$linkClass=$prefix.'modElementPropertySet';
 $checks=0;$defects=0;
 function psCheck($ok,$label){global $checks;if(!$ok)throw new RuntimeException('PROPERTY_SET_FAIL '.$label);$checks++;}
@@ -100,4 +102,4 @@ foreach(array('modular','legacy') as $mode){
     }
 }
 if($variant==='baseline')psCheck($defects===4,'all baseline defects reproduced');
-echo 'PROPERTY_SET_NATIVE_OK variant='.$variant.' platform='.($prefix===''?'modx2':'modx3').' checks='.$checks.' baseline_defects='.$defects.PHP_EOL;
+echo 'PROPERTY_SET_NATIVE_OK variant='.$variant.' platform='.$platform.' checks='.$checks.' baseline_defects='.$defects.PHP_EOL;
