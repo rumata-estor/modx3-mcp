@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rumata-estor/modx3-mcp",
+  "title": "MODX MCP",
+  "description": "Manage MODX Revolution 2.8.x and 3.x sites with 198 MCP tools and configurable safeguards.",
+  "repository": {
+    "url": "https://github.com/rumata-estor/modx3-mcp",
+    "source": "github"
+  },
+  "version": "1.2.8",
+  "websiteUrl": "https://github.com/rumata-estor/modx3-mcp",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MODX_MCP_SITE_URL",
+          "description": "HTTPS endpoint of your installed MODX MCP component.",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "MODX_MCP_TOKEN",
+          "description": "Administrative API token from your MODX site.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.3",
+  "name": "modx3-mcp",
+  "display_name": "MODX MCP",
+  "version": "1.2.8",
+  "description": "Manage MODX Revolution 2.8.x and 3.x sites through a local MCP client.",
+  "long_description": "Requires the matching MODX MCP transport package installed on your MODX site. Provides up to 198 MCP tools, subject to site configuration and installed add-ons. The API token grants administrative access: use a trusted MCP host, protect the token and review write operations. This is the stable 1.2.8 client.",
+  "author": {
+    "name": "rumata-estor",
+    "url": "https://github.com/rumata-estor"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rumata-estor/modx3-mcp"
+  },
+  "homepage": "https://github.com/rumata-estor/modx3-mcp",
+  "documentation": "https://github.com/rumata-estor/modx3-mcp/blob/v1.2.8/docs/LANGUAGES.md",
+  "support": "https://github.com/rumata-estor/modx3-mcp/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "client/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/client/index.js"
+      ],
+      "env": {
+        "MODX_MCP_SITE_URL": "${user_config.site_url}",
+        "MODX_MCP_TOKEN": "${user_config.api_token}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "license": "MIT",
+  "keywords": [
+    "modx",
+    "cms",
+    "mcp"
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=18.14.1"
+    }
+  },
+  "user_config": {
+    "site_url": {
+      "type": "string",
+      "title": "MODX MCP HTTPS endpoint",
+      "description": "Full HTTPS URL of your installed MODX MCP API, e.g. https://example.com/assets/components/modxmcp/api.php",
+      "required": true
+    },
+    "api_token": {
+      "type": "string",
+      "title": "MODX MCP API token",
+      "description": "Administrative token from your MODX installation. Keep it private.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
