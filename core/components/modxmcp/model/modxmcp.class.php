@@ -3858,6 +3858,8 @@ class modxMCP {
     }
 
     private function savePropertySet($data, $isCreate) {
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/PropertySetValidation.php';
+        $data = \ModxMcp\Tools\PropertySetValidation::validateData($data);
         if ($isCreate) {
             if (empty($data['name'])) { throw new ModxMCPClientException('create_property_set: name is required.'); }
             $ps = $this->modx->newObject(\MODX\Revolution\modPropertySet::class);
