@@ -1,4 +1,9 @@
-# 1.2.4 нұсқасын тексеру — MODX MCP
+# 1.2.8 нұсқасын тексеру — MODX MCP
+
+## 1.2.8
+
+1.2.8 нұсқасы шығарылымға дайындалуда; соңғы жарияланған тұрақты нұсқа — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Қауіпсіздік пен тұрақтылық, жаңа мүмкіндіктер қосылмаған.
+
 
 ## 1.2.5 — source validation
 

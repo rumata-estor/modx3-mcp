@@ -1,17 +1,47 @@
-# MODX2MCP — 1.2.8-pl (unpublished release candidate)
+# MODX2MCP — MODX Extras release 1.2.8-pl
 
-[Русский](modx2mcp-1.2.8.ru.md)
+[English](modx2mcp-1.2.8.md) · [Русский](modx2mcp-1.2.8.ru.md) · [Español](modx2mcp-1.2.8.es.md) · [Deutsch](modx2mcp-1.2.8.de.md) · [Français](modx2mcp-1.2.8.fr.md) · [Українська](modx2mcp-1.2.8.uk.md) · [Қазақша](modx2mcp-1.2.8.kk.md) · [Nederlands](modx2mcp-1.2.8.nl.md) · [Polski](modx2mcp-1.2.8.pl.md)
 
-For MODX Revolution 2.8.x. Package: `modx2mcp-1.2.8-pl.transport.zip`. MIT license.
+**English** | [Русский](modx2mcp-1.2.8.ru.md)
 
-MODX MCP connects compatible AI agents to MODX through a controlled HTTP API and a local MCP client. The existing contract of 199 server actions / 198 public tools is unchanged.
+- **Extra name:** MODX2MCP
+- **Version:** 1.2.8-pl
+- **Supported MODX:** Revolution 2.8.x (not MODX 3)
+- **Package:** `modx2mcp-1.2.8-pl.transport.zip`
+- **License:** MIT
+- **Documentation:** [Installation guide](../INSTALL.md) · [Full documentation](../../README.md)
+> 1.2.8 is being prepared for release; the latest published stable version is [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
 
-This maintenance release improves ClientConfig and context cache invalidation, resource flag preservation, validation of ClientConfig and miniShop2 arguments, secret masking in setting responses, and media path handling. See [the complete changelog](../../CHANGELOG.md#128-release-candidate--not-published).
+## About MODX2MCP
 
-Before upgrading, back up files and database. Install only the transport matching your MODX major version. Use normal Package Management upgrade from the same package identity, not full uninstall. Fresh installations are disabled by default; review settings before enabling. Verify an authenticated read and a small reversible write. The existing MCP client needs no new dependency or configuration for these fixes.
+MODX MCP connects compatible AI assistants to MODX Revolution 2.8.x through a controlled HTTP API and a local Model Context Protocol (MCP) client. The shared MODX 2/3 server contract has **199 server actions, including 198 public MCP tools**: resource, element, TV, system settings and ClientConfig operations; dependency graph analysis; change preconditions; backups and audit features. The client also supports MODX 3, but **this transport ZIP is MODX 2 only**.
 
-The changes passed combined disposable MODX regression. Native miniShop2 lifecycle, custom media sources and manual acceptance remain pending. No new security guarantee is claimed. If problems occur, preserve logs with secrets removed and restore the pre-upgrade backup if needed.
+## Install or update
 
-[Installation](../INSTALL.md) · [Security](../SECURITY.md) · [Report a bug or share feedback](https://github.com/rumata-estor/modx3-mcp/issues).
+1. Use MODX 2.8.x Package Management to install `modx2mcp-1.2.8-pl.transport.zip`. Do not install the MODX 3 package on MODX 2.
+2. **Migrating from the older MODX 2 package named `modxmcp`:** fully uninstall that old package first, then install `modx2mcp`. These are separate package identities and must not coexist. A full uninstall removes the previous `modxmcp.*` settings and API token, so back up configuration and update client credentials as needed.
+3. **Upgrading an existing `modx2mcp` installation:** use a normal package upgrade. Existing settings and API token are preserved.
+4. On a fresh installation, the MCP endpoint is **disabled by default**. Review security settings and enable it deliberately using the component settings. Obtain the token through an authorized Manager account.
+5. Install Node.js **18+** on the machine running your MCP-compatible application and configure `npx` to use `github:rumata-estor/modx3-mcp#v1.2.7`.
+6. Set `MODX_MCP_SITE_URL=https://your-site.example/assets/components/modxmcp/api.php` and `MODX_MCP_TOKEN` to your **site-specific secret**. Use HTTPS. Restart the MCP client and verify a read-only operation before enabling writes.
 
-Publication withheld until manual acceptance. No 1.2.8 release tag or download link is asserted.
+See [complete installation instructions](../INSTALL.md), [security guidance](../SECURITY.md) and [release validation](../VALIDATION.md). A public `GET` response from the endpoint is **not** proof of token authentication.
+
+This release focuses on security and operational stability. No new functionality has been added.
+## Changes
+
+- Correct ClientConfig cache invalidation after mutations, including context-specific values.
+- Preserve resource flags `richtext`, `searchable` and `cacheable` on unrelated updates.
+- Improve cache invalidation for affected context settings.
+- Validate ClientConfig context values before persistence.
+- Improve protection of confidential system setting values.
+- Extend sensitive-value masking to context settings and ClientConfig responses.
+- Validate miniShop2 product-link identifiers.
+- Improve validation of media-source file and folder paths and names.
+- Validate Property Sets while preserving valid original definitions.
+
+All nine fixes passed automated and integration tests on MODX 2 and MODX 3.
+
+Changes to security and data handling may cause compatibility issues in some configurations. If you encounter unexpected behaviour, please submit a [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). The previous stable release [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) remains available for download.
+
+[1.2.8](../RELEASE-1.2.8.md)

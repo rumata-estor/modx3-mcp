@@ -2,6 +2,16 @@
 
 # Connector validation status
 
+
+## 1.2.8 — validation results
+
+- [Combined regression](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778): 6/6 jobs, 594 checks per platform including unit tests, MODX 2.8.9 and 3.2.4.
+- [Property Sets](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693): 4/4 jobs, 36 native candidate checks per platform and 94 unit checks. Valid definitions, rejection before persistence and both dispatchers verified.
+- Earlier eight-fix candidate: [native tests](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620217407) of miniShop2 2.9.3-pl on MODX 2 (31 checks) and relative paths in native file media sources (22 checks per platform). [Stock MCP client](https://github.com/rumata-estor/modx3-mcp/actions/runs/47620753767): connection and read calls verified on both platforms.
+- Final nine-fix transport ZIPs have not yet been built; real-site acceptance and native Package Manager rollback are not verified.
+- These tests do not guarantee absolute security. Masking depends on recognized setting names; custom media-source drivers and filesystem races remain unverified.
+
+
 ## 1.2.5 source / CI validation (31 October 2026)
 
 Version 1.2.5 includes six new modCategory tools and 199 server actions (198 public MCP tools). The source checks cover PHP syntax, MODX 2 compatibility, MODX 3 core-processor compatibility, category lifecycle/assignment regression, both platform staging trees, and nine-language documentation. **These checks do not establish that either v1.2.5 transport ZIP has been built, installed, or tested on a live MODX site.** See the corresponding GitHub pull request and Actions run for current CI status. Previously verified v1.2.4 deployments are described below.

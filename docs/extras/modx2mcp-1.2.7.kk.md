@@ -10,7 +10,7 @@ MODX MCP ЖИ көмекшілерін Model Context Protocol арқылы MODX 
 
 ## Жүктеп алу
 
-**Мәртебе:** 1.2.7 transport ZIP пакеттері мен SHA-256 бақылау сомалары әлі жарияланбаған. [Соңғы жарияланған нұсқа: 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**1.2.7:** [GitHub Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS).
 
 ## Жылдам бастау
 

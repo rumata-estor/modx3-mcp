@@ -10,7 +10,7 @@ MODX MCP łączy asystentów AI z witrynami MODX za pomocą Model Context Protoc
 
 ## Pobierz
 
-**Status:** pakiety ZIP 1.2.7 i sumy SHA-256 nie zostały jeszcze opublikowane. [Ostatnia opublikowana wersja: 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**1.2.7:** [GitHub Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS).
 
 ## Szybki start
 

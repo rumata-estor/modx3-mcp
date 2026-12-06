@@ -4,19 +4,23 @@
 
 ## Unreleased
 
-## 1.2.8 (release candidate — not published)
+## 1.2.8 — security and stability
 
-- Refresh ClientConfig caches after mutations, including context-specific values.
-- Preserve resource flags (richtext, searchable, cacheable) on unrelated updates.
-- Refresh the affected context settings cache after context-setting mutations.
-- Validate ClientConfig context values before saving.
-- Mask credential-like system setting values in MCP responses.
-- Apply the same name-based masking to context settings and ClientConfig responses; preserve ordinary values and stored credentials.
-- Validate positive integer product-link identifiers before invoking miniShop2 processors.
-- Validate media file and folder paths and names; reject an unsupported folder creation path field instead of creating a folder at the source root.
-- Retain the previous API contract, package identities, settings and installer. Preserve MODX 2 PHP syntax compatibility.
+- Correct ClientConfig cache invalidation after mutations, including context-specific values.
+- Preserve resource flags `richtext`, `searchable` and `cacheable` on unrelated updates.
+- Improve cache invalidation for affected context settings.
+- Validate ClientConfig context values before persistence.
+- Improve protection of confidential system setting values.
+- Extend sensitive-value masking to context settings and ClientConfig responses.
+- Validate miniShop2 product-link identifiers.
+- Improve validation of media-source file and folder paths and names.
+- Validate Property Sets while preserving valid original definitions.
 
-Validation: combined regression passed on disposable MODX 2.8.9 and 3.2.4 (594 checks per platform, including unit tests). Native miniShop2 product-link lifecycle, custom media sources and manual acceptance remain unverified. No mathematical security guarantee is claimed; masking depends on recognized setting names and path validation is not a guarantee against filesystem races. Report unexpected behavior through GitHub Issues.
+The changes passed automated and integration tests on MODX 2 and MODX 3. miniShop2 product links were additionally tested on MODX 2.
+
+The public API contract and package identities are unchanged. No new functionality has been added.
+
+Thanks to [Evgeny Borisov](https://github.com/AgelxNash), [Nikolay](https://github.com/dampilov94) and [Alexander](https://github.com/scorpsatex) for their contributions.
 
 ## 1.2.7 (2026-11-20)
 

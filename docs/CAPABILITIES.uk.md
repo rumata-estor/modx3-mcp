@@ -1,8 +1,10 @@
 # MODX MCP — можливості та каталог інструментів
 
+> Версія 1.2.8 готується до випуску; остання опублікована стабільна версія — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+
 [English](CAPABILITIES.md) · [Русский](CAPABILITIES.ru.md) · [Español](CAPABILITIES.es.md) · [Deutsch](CAPABILITIES.de.md) · [Français](CAPABILITIES.fr.md) · [Українська](CAPABILITIES.uk.md) · [Қазақша](CAPABILITIES.kk.md) · [Nederlands](CAPABILITIES.nl.md) · [Polski](CAPABILITIES.pl.md) · [Встановлення](INSTALL.uk.md) · [Довідник API](API.uk.md)
 
-**MODX MCP 1.2.7 · 198 публічні інструменти · 19 функціональних груп · MODX Revolution 2.8.x / 3.x**
+**MODX MCP 1.2.8 · 198 публічні інструменти · 19 функціональних груп · MODX Revolution 2.8.x / 3.x**
 
 MODX MCP надає MCP-клієнту з підтримкою ШІ іменовані операції для роботи з даними та елементами MODX, усуваючи потребу виражати кожне завдання безпосередньо через SQL або команди файлової системи. Він підтримує дослідження сайту, редагування вмісту й коду, значення TV, пакети, адміністрування доступу та окремі сторонні доповнення. Фактичний список інструментів залежить від установленої збірки та ввімкнених можливостей.
 

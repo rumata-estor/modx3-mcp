@@ -2,7 +2,31 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
 
-**MODX MCP 1.2.7 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+**MODX MCP 1.2.8 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+
+> 1.2.8 нұсқасы шығарылымға дайындалуда; соңғы жарияланған тұрақты нұсқа — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Қауіпсіздік пен тұрақтылық, жаңа мүмкіндіктер қосылмаған. [1.2.8](docs/RELEASE-1.2.8.kk.md). [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml) · [Feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+
+## MODX MCP 1.2.8 — Қауіпсіздік және тұрақтылық
+
+Осы және алдағы бірнеше шығарылым қателерді түзетуге, қауіпсіздік пен тұрақтылықты арттыруға бағытталады. Функционал тек практикалық қажеттілікке қарай, MODX қауымдастығының сұраныстарын ескере отырып кеңейтіледі.
+
+Бұл шығарылым қауіпсіздік пен тұрақтылыққа арналған. Жаңа мүмкіндіктер қосылмаған.
+
+## Алғыс
+
+- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — қауіпсіздік аудиті, анықталған мәселелер және осы шығарылымға ішінара енгізілген шешімдер үшін.
+- **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — түпнұсқа modxMCP авторына, техникалық шешімдері, соның ішінде Property Sets тексеру тәсілі үшін.
+- **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — жоба архитектурасы мен дамуына қатысты мазмұнды ұсыныстары үшін.
+
+## Сынаққа шақыру
+
+Барлық пікірлер мен ұсыныстар үшін алғыс айтамыз. Олар даму жоспарында ескерілді. Жақсартулар біртіндеп енгізіледі. Қауымдастықты сынаққа шақырамыз; қателер туралы хабарлар мен сәтті қолдану тәжірибесі туралы пікірлерді күтеміз.
+
+Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Қате туралы хабарлау](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Алдыңғы тұрақты 1.2.7 нұсқасы қолжетімді.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+[Пікір қалдыру](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+
+Абсолютті қауіпсіздікке уәде бермейміз; мақсат — тәуекелдерді азайту және болжамды жұмыс.
 
 MODX MCP ЖИ көмекшілерін Model Context Protocol арқылы MODX сайтына қосады. PHP компоненті токенмен қорғалған HTTP API ұсынады, ал жергілікті Node.js клиенті оны stdio арқылы MCP сервері ретінде қолжетімді етеді. Қосымша оркестрация сервері қажет емес.
 
@@ -24,11 +48,10 @@ MODX әзірлеушілеріне, веб-студияларға және са
 
 MODX негізгі нұсқасына сәйкес көлік пакетін таңдаңыз. MCP клиентіне Node.js 18 немесе жаңарақ нұсқа қажет.
 
-- **MODX 2.8.x:** [MODX 2 пакеті](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx2mcp-1.2.4-pl.transport.zip)
-- **MODX 3.x:** [MODX 3 пакеті](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
+- **MODX 2.8.x:** [MODX 2 пакеті](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx2mcp-1.2.7-pl.transport.zip)
+- **MODX 3.x:** [MODX 3 пакеті](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3mcp-1.2.7-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> Жоғарыдағы жүктеу сілтемелері соңғы жарияланған 1.2.4 нұсқасына апарады. 1.2.7 transport ZIP пакеттері әлі құрастырылмаған.
 
 MODX басқару панеліне кіріп, сәйкес ZIP файлын пакеттер менеджері арқылы орнатыңыз.
 
@@ -39,7 +62,7 @@ MODX басқару панеліне кіріп, сәйкес ZIP файлын �
   "mcpServers": {
     "modx": {
       "command": "npx",
-      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.4"],
+      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.7"],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
         "MODX_MCP_TOKEN": "YOUR_SITE_PRIVATE_TOKEN"

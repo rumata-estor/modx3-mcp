@@ -2,7 +2,31 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
 
-**MODX MCP 1.2.7 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+**MODX MCP 1.2.8 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+
+> La version 1.2.8 est en préparation ; la dernière version stable publiée est [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Sécurité et stabilité, sans nouvelles fonctionnalités. [1.2.8](docs/RELEASE-1.2.8.fr.md). [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml) · [Feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+
+## MODX MCP 1.2.8 — Sécurité et stabilité
+
+Cette version et les prochaines seront consacrées aux corrections de bogues, à la sécurité et à la stabilité. Les fonctionnalités ne seront étendues qu’en cas de besoin pratique, en tenant compte des demandes de la communauté MODX.
+
+Cette version privilégie la sécurité et la stabilité, sans ajouter de fonctionnalités.
+
+## Remerciements
+
+- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — pour son audit de sécurité, ses constats et ses solutions dont une partie figure dans cette version.
+- **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — auteur de modxMCP original, pour ses solutions techniques, notamment la validation des Property Sets.
+- **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — pour ses propositions d’architecture et de développement du projet.
+
+## Invitation aux tests
+
+Merci pour tous les retours et suggestions, pris en compte dans nos projets. Les améliorations seront introduites progressivement. Nous invitons la communauté à tester le composant et à partager les problèmes rencontrés comme les expériences positives.
+
+Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Signaler un bogue](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [La version stable précédente 1.2.7 reste disponible.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+[Donner un avis](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+
+Nous ne promettons pas une sécurité absolue : notre objectif est de réduire les risques et de garantir un comportement prévisible.
 
 MODX MCP connecte les assistants IA aux sites MODX grâce au Model Context Protocol. Le composant PHP fournit une API HTTP authentifiée, tandis que le client Node.js local l’expose en tant que serveur MCP via stdio. Aucun serveur d’orchestration supplémentaire n’est nécessaire.
 
@@ -24,11 +48,10 @@ Aux développeurs, agences et administrateurs souhaitant gérer des sites MODX a
 
 Choisissez l’archive adaptée à la version principale de MODX. Le client MCP nécessite Node.js 18 ou une version supérieure.
 
-- **MODX 2.8.x:** [Paquet MODX 2](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx2mcp-1.2.4-pl.transport.zip)
-- **MODX 3.x:** [Paquet MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
+- **MODX 2.8.x:** [Paquet MODX 2](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx2mcp-1.2.7-pl.transport.zip)
+- **MODX 3.x:** [Paquet MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3mcp-1.2.7-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> Les liens de téléchargement ci-dessus concernent la dernière version publiée, 1.2.4. Les ZIP de transport 1.2.7 restent à produire.
 
 Connectez-vous au gestionnaire MODX et installez le ZIP approprié via la gestion des paquets.
 
@@ -39,7 +62,7 @@ Ouvrez « Composants → MODX MCP ». Vérifiez HTTPS, les autorisations et le j
   "mcpServers": {
     "modx": {
       "command": "npx",
-      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.4"],
+      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.7"],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
         "MODX_MCP_TOKEN": "YOUR_SITE_PRIVATE_TOKEN"

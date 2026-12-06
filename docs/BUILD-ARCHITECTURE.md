@@ -2,9 +2,9 @@
 
 # Build architecture
 
-## Release 1.2.5 source preparation
+## Release 1.2.8 preparation
 
-Shared category management is implemented once in the modular runtime and included in both platform staging trees. The upcoming packages have separate MODX2MCP / MODX3MCP identities and use the same 199-action server contract (198 public MCP tools). The transport ZIPs must still be built and installed on test sites before publication.
+The 1.2.8 security and stability candidate retains the MODX2MCP / MODX3MCP identities and the same 199-action contract (198 public tools). Nine fixes passed regression testing; final transport ZIPs and acceptance remain pending.
 
 > User documentation: [installation](INSTALL.md), [capabilities](CAPABILITIES.md), [API reference](API.md), [security](SECURITY.md).
 

@@ -1,8 +1,10 @@
 # MODX MCP — capacidades y catálogo de herramientas
 
+> La versión 1.2.8 está en preparación; la última versión estable publicada es [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+
 [English](CAPABILITIES.md) · [Русский](CAPABILITIES.ru.md) · [Español](CAPABILITIES.es.md) · [Deutsch](CAPABILITIES.de.md) · [Français](CAPABILITIES.fr.md) · [Українська](CAPABILITIES.uk.md) · [Қазақша](CAPABILITIES.kk.md) · [Nederlands](CAPABILITIES.nl.md) · [Polski](CAPABILITIES.pl.md) · [Instalación](INSTALL.es.md) · [Referencia de la API](API.es.md)
 
-**MODX MCP 1.2.7 · 198 public tools · 19 functional groups · MODX Revolution 2.8.x / 3.x**
+**MODX MCP 1.2.8 · 198 public tools · 19 functional groups · MODX Revolution 2.8.x / 3.x**
 
 MODX MCP proporciona a un cliente MCP con capacidades de IA operaciones con nombre para trabajar con datos y elementos MODX, en lugar de exigir que cada tarea se exprese como SQL sin procesar o comandos del sistema de archivos. Admite la inspección del sitio, la edición de contenido y código, valores de TV, paquetes, administración de acceso y determinados complementos de terceros. La lista real de herramientas depende de la compilación instalada y de las capacidades habilitadas.
 

@@ -158,6 +158,17 @@ jobs:
           echo "INSTALLED_CAS_V2_CONSISTENCY_OK\n";
           '
           echo "MODXMCP_128_INSTALL_PASS ${{ matrix.platform }} PHP ${{ matrix.php_version }} mode=$MODE"
+      - name: Verify installed Property Sets
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+          VARIANT: candidate
+          MODXMCP_DISPOSABLE_CI: '1'
+        run: |
+          set -euo pipefail
+          export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
+          export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          cmp "$RUNNER_TEMP/modxmcp-stage/core/components/modxmcp/src/Tools/PropertySetValidation.php" "$RUNNER_TEMP/modx-site/core/components/modxmcp/src/Tools/PropertySetValidation.php"
+          php _build/test.ci-propertyset-compatibility-128.php
       - uses: actions/upload-artifact@v4
         if: matrix.php_version == '8.2' && matrix.mode == 'upgrade'
         with:

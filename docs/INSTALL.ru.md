@@ -11,7 +11,7 @@ MODX MCP позволяет подключить ИИ-клиент к сайту
 - **MODX 2.8.x**: `modx2mcp-1.2.7-pl.transport.zip`.
 - **MODX 3.x**: `modx3mcp-1.2.7-pl.transport.zip`.
 
-> **Статус версии:** исходники 1.2.7 подготовлены, но транспортные ZIP пока не опубликованы. Для установки используйте [последнюю готовую версию 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4). Нельзя просто переименовывать архивы 1.2.4 в 1.2.7.
+> Версия 1.2.8 готовится к выпуску; последняя опубликованная стабильная версия — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). В связи с изменениями в механизмах безопасности и обработки данных возможны отдельные проблемы совместимости. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Транспортные пакеты соответствуют разным версиям платформы, но используют общий набор публичных команд и один Node.js MCP-клиент. Актуальные файлы ищите в [релизах GitHub](https://github.com/rumata-estor/modx3-mcp/releases); при необходимости используйте соответствующий источник пакетов MODX.
 
@@ -54,7 +54,7 @@ https://example.com/assets/components/modxmcp/api.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.4"
+        "github:rumata-estor/modx3-mcp#v1.2.7"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",

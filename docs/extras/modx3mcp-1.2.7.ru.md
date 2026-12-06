@@ -11,7 +11,7 @@
 - **Транспортный пакет:** `modx3mcp-1.2.7-pl.transport.zip`
 - **Лицензия:** MIT
 - **Документация:** [Установка](../INSTALL.ru.md) · [README](../../README.ru.md)
-**Статус:** транспортный ZIP 1.2.7 и контрольные суммы **ещё не опубликованы**. [Последние доступные ZIP (1.2.4)](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**1.2.7:** [GitHub Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS).
 
 ## О компоненте
 
@@ -21,7 +21,7 @@ MODX MCP подключает ИИ-агентов к MODX Revolution 3.x чер�
 
 1. Установите `modx3mcp-1.2.7-pl.transport.zip` через менеджер пакетов MODX 3 или обновите существующий пакет `modx3mcp`. При обычном обновлении существующие настройки `modxmcp.*` и API-токен сохраняются.
 2. При новой установке API **отключён по умолчанию**. Проверьте безопасность и включите компонент в его настройках, получите токен от авторизованного администратора.
-3. На компьютере или сервере MCP-клиента требуется Node.js **18+**. Настройте запуск `npx` с `github:rumata-estor/modx3-mcp#v1.2.4`.
+3. На компьютере или сервере MCP-клиента требуется Node.js **18+**. Настройте запуск `npx` с `github:rumata-estor/modx3-mcp#v1.2.7`.
 4. Укажите `MODX_MCP_SITE_URL=https://your-site.example/assets/components/modxmcp/api.php` и секретный `MODX_MCP_TOKEN`. Используйте HTTPS.
 5. Перезапустите MCP-клиент и сначала проверьте авторизованный запрос чтения; только затем включайте операции записи.
 

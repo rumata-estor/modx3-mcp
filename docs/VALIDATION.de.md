@@ -1,4 +1,9 @@
-# Validierung von 1.2.4 — MODX MCP
+# Validierung von 1.2.8 — MODX MCP
+
+## 1.2.8
+
+Version 1.2.8 wird vorbereitet; die zuletzt veröffentlichte stabile Version ist [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). [Property Sets CI 4/4](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952693) · [Regression CI 6/6](https://github.com/rumata-estor/modx3-mcp/actions/runs/47627952778). Sicherheit und Stabilität, keine neuen Funktionen.
+
 
 ## 1.2.5 — source validation
 

@@ -2,7 +2,31 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
 
-**MODX MCP 1.2.7 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+**MODX MCP 1.2.8 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+
+> Версія 1.2.8 готується до випуску; остання опублікована стабільна версія — [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Безпека та стабільність, без нових функцій. [1.2.8](docs/RELEASE-1.2.8.uk.md). [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml) · [Feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+
+## MODX MCP 1.2.8 — Безпека та стабільність
+
+Цей і найближчі випуски будуть присвячені виправленню помилок, безпеці та стабільності. Функціональність розширюватиметься лише за практичної потреби, з урахуванням запитів спільноти MODX.
+
+Випуск присвячений безпеці та стабільності, без нових функцій.
+
+## Подяки
+
+- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — за аудит безпеки, виявлені проблеми та запропоновані рішення, частина яких увійшла до випуску.
+- **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — автору оригінального modxMCP, за технічні рішення, зокрема валідацію Property Sets.
+- **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — за змістовні пропозиції щодо архітектури та розвитку проєкту.
+
+## Запрошення до тестування
+
+Дякуємо за всі відгуки та пропозиції, враховані в планах розробки. Покращення впроваджуватимемо поступово. Запрошуємо спільноту до тестування та будемо вдячні за повідомлення про помилки й успішне використання.
+
+Зміни механізмів безпеки й обробки даних можуть спричинити проблеми сумісності. [Повідомити про помилку](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [Попередня стабільна версія 1.2.7 залишається доступною.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+
+[Залишити відгук](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+
+Абсолютної безпеки не обіцяємо; мета — зменшення ризиків і передбачувана поведінка.
 
 MODX MCP підключає ШІ-асистентів до сайтів MODX через Model Context Protocol. PHP-компонент надає захищений HTTP API, а локальний клієнт Node.js передає його сумісним MCP-застосункам через stdio. Окремий сервер оркестрації не потрібен.
 
@@ -24,11 +48,10 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
 
 Оберіть транспортний пакет відповідно до версії MODX. Для MCP-клієнта потрібен Node.js 18 або новіший.
 
-- **MODX 2.8.x:** [Пакет для MODX 2](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx2mcp-1.2.4-pl.transport.zip)
-- **MODX 3.x:** [Пакет для MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.4/modx3mcp-1.2.4-pl.transport.zip)
+- **MODX 2.8.x:** [Пакет для MODX 2](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx2mcp-1.2.7-pl.transport.zip)
+- **MODX 3.x:** [Пакет для MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/modx3mcp-1.2.7-pl.transport.zip)
 - [GitHub v1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS)
 
-> Посилання на завантаження вище ведуть до останньої опублікованої версії 1.2.4. Транспортні ZIP 1.2.7 ще не зібрані.
 
 Увійдіть до менеджера MODX та встановіть відповідний ZIP через менеджер пакетів.
 
@@ -39,7 +62,7 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
   "mcpServers": {
     "modx": {
       "command": "npx",
-      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.4"],
+      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.7"],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
         "MODX_MCP_TOKEN": "YOUR_SITE_PRIVATE_TOKEN"

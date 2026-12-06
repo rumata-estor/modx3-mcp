@@ -10,7 +10,7 @@ MODX MCP verbindet KI-Assistenten über das Model Context Protocol mit einer MOD
 
 ## Herunterladen
 
-**Status:** Die 1.2.7-Transport-ZIPs und SHA-256-Prüfsummen sind noch nicht veröffentlicht. [Letzte veröffentlichte Version: 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**1.2.7:** [GitHub Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS).
 
 ## Schnellstart
 

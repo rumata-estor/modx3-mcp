@@ -1,8 +1,10 @@
 # MODX MCP — Funktionen und Werkzeugkatalog
 
+> Version 1.2.8 wird vorbereitet; die zuletzt veröffentlichte stabile Version ist [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+
 [English](CAPABILITIES.md) · [Русский](CAPABILITIES.ru.md) · [Español](CAPABILITIES.es.md) · [Deutsch](CAPABILITIES.de.md) · [Français](CAPABILITIES.fr.md) · [Українська](CAPABILITIES.uk.md) · [Қазақша](CAPABILITIES.kk.md) · [Nederlands](CAPABILITIES.nl.md) · [Polski](CAPABILITIES.pl.md) · [Installation](INSTALL.md) · [API reference](API.md)
 
-**MODX MCP 1.2.7 · 198 öffentliche MCP-Werkzeuge · 19 Funktionsgruppen · MODX Revolution 2.8.x / 3.x**
+**MODX MCP 1.2.8 · 198 öffentliche MCP-Werkzeuge · 19 Funktionsgruppen · MODX Revolution 2.8.x / 3.x**
 
 MODX MCP stellt einem KI-fähigen MCP-Client benannte Aktionen für MODX-Daten und Elemente zur Verfügung, ohne jede Aufgabe als SQL- oder Dateisystembefehl ausdrücken zu müssen. Es unterstützt die Seitenprüfung, Inhalts- und Codeänderungen, TV-Werte, Pakete, Rechteverwaltung und ausgewählte Erweiterungen. Die tatsächlich verfügbaren Werkzeuge hängen von der installierten Version und den aktivierten Funktionen ab.
 

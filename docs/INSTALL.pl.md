@@ -11,7 +11,7 @@ MODX MCP umożliwia standardowemu klientowi AI zgodnemu z MCP pracę z **MODX Re
 - **MODX 2.8.x:** `modx2mcp-1.2.7-pl.transport.zip`.
 - **MODX 3.x:** `modx3mcp-1.2.7-pl.transport.zip`.
 
-> **Status:** kod źródłowy 1.2.7 jest przygotowany, ale pakiety transportowe ZIP nie zostały jeszcze opublikowane. Do instalacji użyj [wersji 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4).
+> Wersja 1.2.8 jest przygotowywana; ostatnia opublikowana stabilna wersja to [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7). Zmiany zabezpieczeń i przetwarzania danych mogą powodować problemy ze zgodnością. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Oba warianty korzystają z tego samego publicznego kontraktu narzędzi i klienta Node.js. Pobierz odpowiedni pakiet z [GitHub Releases](https://github.com/rumata-estor/modx3-mcp/releases) lub od obsługiwanego dostawcy pakietów MODX.
 
@@ -54,7 +54,7 @@ Na komputerze uruchamiającym aplikację AI zainstaluj **Node.js 18+** z npm/`np
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.4"
+        "github:rumata-estor/modx3-mcp#v1.2.7"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",

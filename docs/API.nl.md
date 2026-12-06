@@ -1,5 +1,7 @@
 # API-referentie — MODX MCP
 
+> Versie 1.2.8 wordt voorbereid; de laatst gepubliceerde stabiele versie is [1.2.7](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7).
+
 [English](API.md) · [Русский](API.ru.md) · [Español](API.es.md) · [Deutsch](API.de.md) · [Français](API.fr.md) · [Українська](API.uk.md) · [Қазақша](API.kk.md) · [Nederlands](API.nl.md) · [Polski](API.pl.md)
 
 > Opmerking: dit is een vertaald overzicht. De volledige parametertabellen van alle 198 MCP-tools zijn beschikbaar in het Engels en Russisch.

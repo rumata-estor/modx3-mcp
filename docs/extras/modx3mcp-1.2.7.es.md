@@ -10,7 +10,7 @@ MODX MCP conecta asistentes de IA con sitios MODX mediante Model Context Protoco
 
 ## Descargar
 
-**Estado:** los ZIP de transporte 1.2.7 y las sumas SHA-256 todavía no se han publicado. [Última versión disponible: 1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4)
+**1.2.7:** [GitHub Release](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.7/SHA256SUMS).
 
 ## Inicio rápido
 
