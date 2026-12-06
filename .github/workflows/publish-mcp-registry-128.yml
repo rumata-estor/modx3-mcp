@@ -49,7 +49,19 @@ jobs:
           cmp stable/client/index.js extracted/client/index.js
           cmp stable/package.json extracted/package.json
           diff -r stable/client extracted/client
-          cmp stable/package-lock.json extracted/package-lock.json
+          # MCPB excludes lockfiles by design; verify the installed runtime dependency versions.
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const lock=require('./stable/package-lock.json');
+          let count=0;
+          for(const [name,info] of Object.entries(lock.packages)){
+            if(!name || !fs.existsSync('bundle/'+name+'/package.json')) continue;
+            const actual=JSON.parse(fs.readFileSync('extracted/'+name+'/package.json','utf8'));
+            if(actual.version!==info.version) throw Error('Dependency version mismatch: '+name);
+            count++;
+          }
+          console.log('Verified '+count+' packaged dependencies against the released lockfile.');
+          NODE
           test -f extracted/node_modules/@modelcontextprotocol/sdk/package.json
           test -f extracted/node_modules/axios/package.json
           test ! -e extracted/.env
