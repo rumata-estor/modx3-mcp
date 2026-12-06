@@ -168,8 +168,12 @@ jobs:
             $class="transport.modTransportPackage";
           }
           $m->initialize("mgr");
-          $res=$m->runProcessor("workspace/packages/scanlocal",array("workspace"=>1));
-          if (!$res || $res->isError()) throw new Exception("Native scanlocal failed");
+          $action=getenv("BUILD_PLATFORM")==="modx3" ? \MODX\Revolution\Processors\Workspace\Packages\ScanLocal::class : "workspace/packages/scanlocal";
+          $admin=$m->getObject(getenv("BUILD_PLATFORM")==="modx3" ? \MODX\Revolution\modUser::class : "modUser",array("username"=>"testadmin"));
+          if (!$admin || !$admin->get("sudo")) throw new Exception("Disposable CI administrator missing");
+          $m->user=$admin;
+          $res=$m->runProcessor($action,array("workspace"=>1));
+          if (!$res || $res->isError()) throw new Exception("Native scanlocal failed: ".($res?$res->getMessage():"no response"));
           $p=$m->getObject($class,array("signature"=>getenv("EXPECTED_SIGNATURE")));
           if (!$p || strtolower($p->get("package_name"))!==getenv("BUILD_PLATFORM")."mcp" || (int)$p->get("version_major")!==1 || (int)$p->get("version_minor")!==2 || (int)$p->get("version_patch")!==8) throw new Exception("Native package identity/version mismatch");
           echo "NATIVE_SCAN_NO_SUFFIX_OK ".$p->get("signature")."\n";
