@@ -26,8 +26,9 @@ function psRaw($id){
     if(!$stmt)throw new RuntimeException('Cannot read fixture row');
     $row=$stmt->fetch(PDO::FETCH_ASSOC);
     if($row===false)return null;
-    $row['properties']=json_decode($row['properties'],true);
-    if(json_last_error()!==JSON_ERROR_NONE)throw new RuntimeException('Cannot decode fixture properties');
+    // Native xPDO phptype=array stores PHP-serialized fixture data, not JSON.
+    $row['properties']=unserialize($row['properties'],array('allowed_classes'=>false));
+    if(!is_array($row['properties']))throw new RuntimeException('Cannot decode fixture properties');
     return $row;
 }
 function psDenied($action,$data){
