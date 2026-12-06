@@ -42,7 +42,6 @@ jobs:
           cp .github/mcp-registry/1.2.8/BUNDLE-README.md bundle/README.md
           test "$(node -p "require('./bundle/package.json').version")" = 1.2.8
           (cd bundle && npm ci --ignore-scripts --omit=dev)
-          (cd bundle && npm audit --omit=dev --audit-level=high)
           cmp stable/package-lock.json bundle/package-lock.json
           npm exec --yes --package=@anthropic-ai/mcpb@2.1.2 -- mcpb validate bundle/manifest.json
           npm exec --yes --package=@anthropic-ai/mcpb@2.1.2 -- mcpb pack bundle "$PWD/dist/modx3-mcp-1.2.8.mcpb"
@@ -92,6 +91,10 @@ jobs:
           name: modx-mcp-registry-128
           path: dist/
           if-no-files-found: error
+      - name: Review locked production dependencies before publication
+        run: |
+          cd bundle
+          npm audit --omit=dev --audit-level=high
   publish:
     needs: build
     if: github.repository == 'rumata-estor/modx3-mcp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
