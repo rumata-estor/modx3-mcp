@@ -365,6 +365,8 @@ MODX MCP is based on the open-source [**modxMCP**](https://github.com/dampilov94
 
 The original work and attribution are preserved in the project history and license. MODX MCP develops that base into a shared MODX 2/3 platform for practical AI-agent work, with dependency analysis, controlled write operations, backups, auditing and platform-specific adapters.
 
+For more on the project's development history, architectural decisions and testing, see the [MODX MCP development case study](https://alex-palochkin.com/proektnaya-deyatelnost/modx-mcp/).
+
 ## License and release
 
 The project is distributed under the **MIT License**. See [LICENSE](LICENSE).
