@@ -3,6 +3,26 @@ namespace ModxMcp\Tools;
 
 class MediaSourceSupport
 {
+    public static function fileReadSelector(array $data)
+    {
+        if (!empty($data['id']) || !empty($data['name'])) {
+            return $data;
+        }
+        if (!isset($data['source']) || $data['source'] === '') {
+            throw new \ModxMCPClientException('Specify media source using source, id or name.');
+        }
+        $source = $data['source'];
+        if (!is_int($source) && !is_string($source)) {
+            throw new \ModxMCPClientException('Media source must be an ID or name.');
+        }
+        if (is_numeric($source)) {
+            $data['id'] = (int)$source;
+        } else {
+            $data['name'] = $source;
+        }
+        return $data;
+    }
+
     public static function resolve($context, array $data)
     {
         $modx = $context->modx();

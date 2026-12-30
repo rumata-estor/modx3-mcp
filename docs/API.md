@@ -539,6 +539,7 @@ List files and folders inside a media source.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
+| `source` | number or string | no | Source ID or name, when id and name are omitted. |
 | `id` | number | no | — |
 | `name` | string | no | — |
 | `path` | string | no | — |
@@ -549,6 +550,7 @@ Read a file inside a media source.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
+| `source` | number or string | no | Source ID or name, when id and name are omitted. |
 | `id` | number | no | — |
 | `name` | string | no | — |
 | `path` | string | yes | — |

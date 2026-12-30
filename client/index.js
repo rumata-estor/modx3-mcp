@@ -1186,6 +1186,7 @@ const toolDefinitions = [
     inputSchema: {
       type: "object",
       properties: {
+        source: { type: ["number", "string"], description: "Media source ID or name; used when id and name are omitted." },
         id: { type: "number" },
         name: { type: "string" },
         path: { type: "string" },
@@ -1198,6 +1199,7 @@ const toolDefinitions = [
     inputSchema: {
       type: "object",
       properties: {
+        source: { type: ["number", "string"], description: "Media source ID or name; used when id and name are omitted." },
         id: { type: "number" },
         name: { type: "string" },
         path: { type: "string" },
