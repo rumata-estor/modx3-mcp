@@ -19,7 +19,7 @@ class MediaFileUpdateTool implements ToolInterface
                 'update_media_file: "content" is required.'
             );
         }
-        $result = $source->updateObject($path, (string)$data['content']);
+        $result = $source->updateObject($path, MediaSourceMutationSupport::decodeContent($data));
         if ($result === false) {
             throw new \ModxMCPClientException(
                 'update_media_file failed: '

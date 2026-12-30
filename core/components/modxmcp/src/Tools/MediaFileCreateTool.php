@@ -21,7 +21,7 @@ class MediaFileCreateTool implements ToolInterface
         $result = $source->createObject(
             $dir,
             $name,
-            isset($data['content']) ? (string)$data['content'] : ''
+            MediaSourceMutationSupport::decodeContent($data)
         );
         if ($result === false) {
             throw new \ModxMCPClientException(
