@@ -176,7 +176,7 @@ Change **only one existing default property** of a snippet, chunk, plugin or tem
 
 Update a MODX element by REPLACING its whole content (send the complete new `content`). Best for small elements or full rewrites. For a few changes inside a large chunk/snippet/template/plugin, do NOT use this — use modx_view_element + modx_edit_element_lines instead (sends only the changed lines, far fewer tokens, atomic with a safety anchor).
 
-Resource publication dates and schedules follow native MODX publishing rules and permissions. Omitted date fields are not replayed on partial updates.
+Resource publication dates and schedules follow native MODX publishing rules and permissions. Omitted date fields are not replayed on partial updates. On MODX 2, setting a nonzero publication or unpublication schedule on the configured `site_start` resource is rejected to preserve the intended core protection.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
@@ -228,7 +228,7 @@ Resource publication dates and schedules follow native MODX publishing rules and
 
 Create a new MODX element.
 
-Resource publication dates and schedules follow native MODX publishing rules and permissions. Omitted date fields are not replayed on partial updates.
+Resource publication dates and schedules follow native MODX publishing rules and permissions. Omitted date fields are not replayed on partial updates. On MODX 2, setting a nonzero publication or unpublication schedule on the configured `site_start` resource is rejected to preserve the intended core protection.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |

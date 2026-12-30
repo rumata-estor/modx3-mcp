@@ -279,6 +279,7 @@ class modxMCP {
                 }
                 $updateData = array_merge($currentData, $data);
                 if ($elementType === 'resource') {
+                    $this->assertResourceSchedule($currentData, $data);
                     foreach (array('publishedon', 'pub_date', 'unpub_date') as $field) {
                         if (!array_key_exists($field, $data)) { unset($updateData[$field]); }
                     }
@@ -3168,6 +3169,26 @@ class modxMCP {
             $data[$field] = $stamp === 0 ? 0 : $date;
         }
         return $data;
+    }
+
+    private function assertResourceSchedule(array $current, array $data) {
+        $modx = $this->modx;
+        // MODX 2.8's native Update processor checks isSiteStart but never sets it.
+        // Preserve the intended core restriction for the newly exposed schedule fields.
+        if (empty($data['pub_date']) && empty($data['unpub_date'])) { return; }
+        $id = (int)$current['id'];
+        $currentContext = isset($current['context_key']) ? (string)$current['context_key'] : 'web';
+        $targetContext = isset($data['context_key']) ? (string)$data['context_key'] : $currentContext;
+        $keys = array_unique(array($currentContext, $targetContext));
+        if ((int)$modx->getOption('site_start') === $id) {
+            throw new \ModxMCPClientException('The site_start resource cannot have publish or unpublish dates set.');
+        }
+        foreach ($keys as $key) {
+            $ctx = $modx->getContext($key);
+            if ($ctx && (int)$ctx->getOption('site_start') === $id) {
+                throw new \ModxMCPClientException('The site_start resource cannot have publish or unpublish dates set.');
+            }
+        }
     }
 
     private function filterProcessorData($elementType, array $data) {

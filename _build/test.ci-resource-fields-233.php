@@ -39,6 +39,8 @@ native233(getenv('BUILD_PLATFORM') === $platform && modxMCP::VARIANT === $platfo
 function rpc233($action, array $data) {
     global $api, $modx;
     $modx->setOption('modxmcp.disabled_groups', '');
+    // Independent HTTP calls have fresh native error state; mirror that in this CLI fixture.
+    if ($modx->error) { $modx->error->reset(); }
     return $api->processRequest($action, 'resource', array('type' => 'resource') + $data);
 }
 function row233($id) {
@@ -154,7 +156,8 @@ try {
             rpc233('update_element', array('id' => $home, 'unpub_date' => $until));
             throw new RuntimeException('Native site-start protection bypassed');
         } catch (ModxMCPClientException $e) {
-            native233(date233(row233($home), 'unpub_date') === 0, $mode . ' native site-start protection');
+            native233(stripos($e->getMessage(), 'site_start') !== false, $mode . ' site-start rejection reason');
+            native233(date233(row233($home), 'unpub_date') === 0, $mode . ' site-start protection');
         }
         echo 'RESOURCE_FIELDS_NATIVE_OK ' . $platform . ' ' . $mode . PHP_EOL;
     }
