@@ -77,7 +77,10 @@ class RunProcessorTool implements ToolInterface
             'system',
             array('processor' => $auditProcessor)
         );
-        $decoded = json_decode($response->getResponse(), true);
+        $raw = $response->getResponse();
+        // Keep the historical normalized array response (PHP 7) and the raw JSON envelope.
+        if (is_array($raw)) { return ProcessorSupport::unwrap($raw); }
+        $decoded = is_string($raw) ? json_decode($raw, true) : null;
         return is_array($decoded)
             ? $decoded
             : ProcessorSupport::normalize($response);
