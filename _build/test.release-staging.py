@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as td:
                 f'{platform}: staged PKG_VERSION={staged_version!r}, '
                 f'expected {expected_version!r}'
             )
-        if php_define('PKG_RELEASE', build_config) != '':
+        if php_define('PKG_RELEASE', build_config) != 'pl':
             errors.append(f'{platform}: unexpected release suffix')
         staged_name = php_define('PKG_NAME', build_config)
         if staged_name != expected_packages[platform]:
@@ -109,5 +109,5 @@ if errors:
 
 print(
     'RELEASE_STAGING_OK '
-    'modx2=MODX2MCP/1.2.9 modx3=MODX3MCP/1.2.9'
+    'modx2=MODX2MCP/1.2.9-pl modx3=MODX3MCP/1.2.9-pl'
 )

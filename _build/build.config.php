@@ -6,4 +6,4 @@
 define('PKG_NAME', 'MODX3MCP');
 define('PKG_NAMESPACE', 'modxmcp');
 define('PKG_VERSION', '1.2.9');
-define('PKG_RELEASE', '');
+define('PKG_RELEASE', 'pl');

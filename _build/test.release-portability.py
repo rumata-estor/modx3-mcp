@@ -92,10 +92,10 @@ for source, version in versions.items():
     if version != EXPECTED_VERSION:
         fail(f"{source}: version={version!r}, expected {EXPECTED_VERSION}")
 
-if php_define("PKG_RELEASE", build_config) != "":
-    fail("transport release suffix must be empty")
-if modx2_build_config is not None and php_define("PKG_RELEASE", modx2_build_config) != "":
-    fail("MODX 2 transport release suffix must be empty")
+if php_define("PKG_RELEASE", build_config) != "pl":
+    fail("transport release suffix must be pl")
+if modx2_build_config is not None and php_define("PKG_RELEASE", modx2_build_config) != "pl":
+    fail("MODX 2 transport release suffix must be pl")
 
 selected_pkg_name = php_define("PKG_NAME", build_config)
 if build_platform == "modx2":
