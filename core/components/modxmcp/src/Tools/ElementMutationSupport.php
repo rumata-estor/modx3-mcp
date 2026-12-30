@@ -35,6 +35,10 @@ class ElementMutationSupport
             }
         }
 
+        if ($type === 'tv' && $action === 'create_element') {
+            $data = MediaSourceMutationSupport::prepareTvCreate($context->modx(), $context->platform()->className('media_source'), $data);
+        }
+
         if ($type === 'resource' && in_array($action, array('create_element', 'update_element'), true)) {
             $data = self::normalizeResourceDates($data);
         }
@@ -316,7 +320,7 @@ class ElementMutationSupport
                 );
             }
             $source->set('source', (int)$data['media_source']);
-            $source->save();
+            if (!$source->save()) { throw new \ModxMCPClientException('Failed to save TV media source relation.'); }
         }
     }
 

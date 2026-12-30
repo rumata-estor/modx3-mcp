@@ -7,7 +7,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 errors = []
-expected_version = '1.2.8'
+expected_version = '1.2.9'
 expected_packages = {
     'modx2': 'MODX2MCP',
     'modx3': 'MODX3MCP',
@@ -109,5 +109,5 @@ if errors:
 
 print(
     'RELEASE_STAGING_OK '
-    'modx2=MODX2MCP/1.2.8 modx3=MODX3MCP/1.2.8'
+    'modx2=MODX2MCP/1.2.9 modx3=MODX3MCP/1.2.9'
 )

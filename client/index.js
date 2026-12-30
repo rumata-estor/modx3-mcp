@@ -1017,7 +1017,7 @@ const toolDefinitions = [
             "Internal Site Agent Runtime CAS preconditions. Not intended for manual model-authored calls.",
           additionalProperties: true,
         },
-        media_source: { type: "number" },
+        media_source: { type: "number", description: "TV image/file: defaults to default_media_source when omitted." },
         input_properties: { type: "object" },
         category: { type: "number" },
       },

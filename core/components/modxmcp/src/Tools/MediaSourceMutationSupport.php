@@ -69,6 +69,21 @@ class MediaSourceMutationSupport
         return $raw;
     }
 
+    /** Assign the configured default source when creating an image or file TV. */
+    public static function prepareTvCreate($modx, $sourceClass, array $data)
+    {
+        if (!isset($data['type']) || !in_array($data['type'], array('image', 'file'), true)) {
+            return $data;
+        }
+        $id = isset($data['media_source']) ? $data['media_source'] : $modx->getOption('default_media_source', null, 1);
+        if ((!is_int($id) && !(is_string($id) && ctype_digit($id)))
+            || (int)$id <= 0 || !$modx->getObject($sourceClass, (int)$id)) {
+            throw new \ModxMCPClientException('Invalid TV media_source: specify an existing media source or configure default_media_source.');
+        }
+        $data['media_source'] = (int)$id;
+        return $data;
+    }
+
     /** Decode only the explicitly requested wire encoding, before any file write. */
     public static function decodeContent(array $data)
     {

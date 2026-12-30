@@ -5,7 +5,7 @@ if (!class_exists("ModxMCPClientException")) {
 }
 class modxMCP {
     const VARIANT = 'modx2';
-    const VERSION = '1.2.8';
+    const VERSION = '1.2.9';
     public $modx;
     public $config =[];
     private $actionSpecsCache = null;
@@ -195,6 +195,11 @@ class modxMCP {
         }
 
         // Дефолтные значения для новых ресурсов
+        if ($elementType === 'tv' && $action === 'create_element') {
+            require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceMutationSupport.php';
+            $data = \ModxMcp\Tools\MediaSourceMutationSupport::prepareTvCreate($this->modx, 'sources.modMediaSource', $data);
+        }
+
         if ($elementType === 'resource' && in_array($action, array('create_element', 'update_element'), true)) {
             $data = $this->normalizeResourceDates($data);
         }
@@ -738,7 +743,7 @@ class modxMCP {
                 $sourceEl->fromArray(['object' => $tvId, 'object_class' => 'modTemplateVar', 'context_key' => 'web'], '', true, true);
             }
             $sourceEl->set('source', $sourceId);
-            $sourceEl->save();
+            if (!$sourceEl->save()) { throw new ModxMCPClientException('Failed to save TV media source relation.'); }
         }
     }
 

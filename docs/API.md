@@ -271,7 +271,7 @@ Resource publication dates and schedules follow native MODX publishing rules and
 | `field_type` | string | no | — |
 | `templates` | array of number | no | — |
 | `_runtime_preconditions` | object | no | Internal external infrastructure CAS preconditions. Not intended for manual model-authored calls. |
-| `media_source` | number | no | — |
+| `media_source` | number | no | TV image/file: uses default_media_source when omitted on creation. |
 | `input_properties` | object | no | — |
 | `category` | number | no | — |
 
