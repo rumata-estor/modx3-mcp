@@ -87,7 +87,7 @@ class ElementCreateTool implements ToolInterface
                     );
                 }
                 if ($id > 0 && ElementMutationSupport::shouldAutoStatic($context, $type)) {
-                    ElementMutationSupport::makeStatic($context, $type, $id);
+                    ElementMutationSupport::makeStatic($context, $type, $id, true);
                 }
 
                 ElementMutationSupport::refreshCache($context);

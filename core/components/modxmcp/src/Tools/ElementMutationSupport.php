@@ -284,7 +284,7 @@ class ElementMutationSupport
         );
     }
 
-    public static function makeStatic($context, $type, $id)
+    public static function makeStatic($context, $type, $id, $preserveExisting = false)
     {
         $map = self::staticMap($context);
         if (!isset($map[$type])) {
@@ -292,13 +292,20 @@ class ElementMutationSupport
         }
         $item = $map[$type];
         $modx = $context->modx();
-        $element = $modx->getObject($item['class'], (int)$id);
+        $element = $modx->getObject($item['class'], (int)$id, !$preserveExisting);
         if (!$element) {
             throw new \ModxMCPClientException("make_static: {$type} {$id} not found.");
         }
 
         $nameField = $type === 'template' ? 'templatename' : 'name';
         $name = (string)$element->get($nameField);
+        // Native create/update already handled an existing static file and its source.
+        // Automatic conversion must not move or rewrite it; explicit make_static is unchanged.
+        if ($preserveExisting && (bool)$element->get('static')
+            && trim((string)$element->get('static_file')) !== '') {
+            return array('type' => $type, 'id' => (int)$id, 'name' => $name,
+                'static_file' => (string)$element->get('static_file'));
+        }
         $slug = preg_replace('/[^A-Za-z0-9._-]+/', '-', $name);
         $slug = trim($slug, '-._');
         if (strlen(preg_replace('/[^A-Za-z0-9]/', '', $slug)) < 3) {
