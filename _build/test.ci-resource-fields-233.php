@@ -57,6 +57,10 @@ function checkFields233($id, array $expected, $phase) {
     foreach ($expected as $key => $value) {
         if (in_array($key, array('pub_date', 'unpub_date', 'publishedon'), true)) {
             native233(date233($row, $key) === $value, $phase . ' persisted date ' . $key);
+        } elseif (is_int($value)) {
+            // xPDO maps published to boolean; false and numeric zero are equivalent.
+            native233((int)$row->get($key) === $value, $phase . ' DB ' . $key . ' actual=' . json_encode($row->get($key)));
+            native233(array_key_exists($key, $read) && (int)$read[$key] === $value, $phase . ' API ' . $key);
         } else {
             native233((string)$row->get($key) === (string)$value, $phase . ' DB ' . $key);
             native233(array_key_exists($key, $read) && (string)$read[$key] === (string)$value, $phase . ' API ' . $key);
