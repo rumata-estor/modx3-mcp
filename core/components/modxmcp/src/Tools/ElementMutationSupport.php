@@ -35,6 +35,10 @@ class ElementMutationSupport
             }
         }
 
+        if ($type === 'resource' && in_array($action, array('create_element', 'update_element'), true)) {
+            $data = self::normalizeResourceDates($data);
+        }
+
         if ($type === 'resource' && $action === 'create_element') {
             if (!isset($data['context_key'])) { $data['context_key'] = 'web'; }
             if (!isset($data['parent'])) { $data['parent'] = 0; }
@@ -52,6 +56,56 @@ class ElementMutationSupport
         return $data;
     }
 
+    public static function normalizeResourceDates(array $data)
+    {
+        foreach (array('publishedon', 'pub_date', 'unpub_date') as $field) {
+            if (!array_key_exists($field, $data)) { continue; }
+            $value = $data[$field];
+            if ($value === 0 || $value === '0' || $value === '') {
+                $data[$field] = 0;
+                continue;
+            }
+            // Native MODX create/update processors parse dates with strtotime().
+            // Normalize Unix timestamps and date strings to an unambiguous UTC value.
+            if (is_int($value) || (is_string($value) && preg_match('/^[0-9]+$/D', $value))) {
+                $stamp = strtotime('@' . $value);
+            } elseif (is_string($value) && trim($value) !== '') {
+                $stamp = strtotime($value);
+            } else {
+                $stamp = false;
+            }
+            if ($stamp === false || $stamp < 0) {
+                throw new \ModxMCPClientException('Invalid resource date: ' . $field . '. Use a Unix timestamp or date string.');
+            }
+            $date = gmdate('Y-m-d\TH:i:s\Z', $stamp);
+            if (strtotime($date) !== $stamp) {
+                throw new \ModxMCPClientException('Invalid resource date: ' . $field . '.');
+            }
+            $data[$field] = $stamp === 0 ? 0 : $date;
+        }
+        return $data;
+    }
+
+    public static function assertResourceScheduleForModx2($modx, array $current, array $data)
+    {
+        // MODX 2.8's native Update processor checks isSiteStart but never sets it.
+        // Preserve the intended core restriction for the newly exposed schedule fields.
+        if (empty($data['pub_date']) && empty($data['unpub_date'])) { return; }
+        $id = (int)$current['id'];
+        $currentContext = isset($current['context_key']) ? (string)$current['context_key'] : 'web';
+        $targetContext = isset($data['context_key']) ? (string)$data['context_key'] : $currentContext;
+        $keys = array_unique(array($currentContext, $targetContext));
+        if ((int)$modx->getOption('site_start') === $id) {
+            throw new \ModxMCPClientException('The site_start resource cannot have publish or unpublish dates set.');
+        }
+        foreach ($keys as $key) {
+            $ctx = $modx->getContext($key);
+            if ($ctx && (int)$ctx->getOption('site_start') === $id) {
+                throw new \ModxMCPClientException('The site_start resource cannot have publish or unpublish dates set.');
+            }
+        }
+    }
+
     public static function filterData($type, array $data)
     {
         $allowed = array(
@@ -62,7 +116,7 @@ class ElementMutationSupport
             // RU: обновлении. Особенно важны richtext/searchable/cacheable.
             // EN: Preserve existing fields on partial updates, especially
             // EN: richtext/searchable/cacheable and editing/publishing flags.
-            'resource' => array('id', 'pagetitle', 'longtitle', 'description', 'alias', 'parent', 'template', 'content', 'published', 'context_key', 'class_key', 'isfolder', 'hidemenu', 'introtext', 'menutitle', 'menuindex', 'richtext', 'searchable', 'cacheable', 'article', 'price', 'old_price', 'weight', 'remains', 'vendor', 'made_in', 'new', 'popular', 'favorite', 'tags', 'color', 'size'),
+            'resource' => array('id', 'uri', 'uri_override', 'content_type', 'publishedon', 'pub_date', 'unpub_date', 'link_attributes', 'hide_children_in_tree', 'pagetitle', 'longtitle', 'description', 'alias', 'parent', 'template', 'content', 'published', 'context_key', 'class_key', 'isfolder', 'hidemenu', 'introtext', 'menutitle', 'menuindex', 'richtext', 'searchable', 'cacheable', 'article', 'price', 'old_price', 'weight', 'remains', 'vendor', 'made_in', 'new', 'popular', 'favorite', 'tags', 'color', 'size'),
             'tv' => array('id', 'name', 'caption', 'description', 'category', 'type', 'elements', 'display', 'default_text', 'rank'),
             'category' => array('id', 'category', 'parent', 'rank'),
             'plugin' => array('id', 'name', 'description', 'plugincode', 'category', 'disabled', 'static', 'static_file', 'source', 'property_preprocess'),

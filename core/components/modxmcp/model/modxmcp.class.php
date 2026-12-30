@@ -224,6 +224,10 @@ class modxMCP {
         }
 
         // Дефолтные значения для новых ресурсов
+        if ($elementType === 'resource' && in_array($action, array('create_element', 'update_element'), true)) {
+            $data = $this->normalizeResourceDates($data);
+        }
+
         if ($elementType === 'resource' && $action === 'create_element') {
             if (!isset($data['context_key'])) $data['context_key'] = 'web';
             if (!isset($data['parent'])) $data['parent'] = 0;
@@ -303,6 +307,11 @@ class modxMCP {
                     $data['static_file'] = $this->validateStaticFile($data['static_file']);
                 }
                 $updateData = array_merge($currentData, $data);
+                if ($elementType === 'resource') {
+                    foreach (array('publishedon', 'pub_date', 'unpub_date') as $field) {
+                        if (!array_key_exists($field, $data)) { unset($updateData[$field]); }
+                    }
+                }
                 
                 unset($updateData['events'], $updateData['templates'], $updateData['input_properties'], $updateData['media_source'], $updateData['field_type']);
                 $updateData = $this->filterProcessorData($elementType, $updateData);
@@ -3242,12 +3251,41 @@ class modxMCP {
         return $this->normalizeProcessorResponse($response);
     }
 
+    private function normalizeResourceDates(array $data) {
+        foreach (array('publishedon', 'pub_date', 'unpub_date') as $field) {
+            if (!array_key_exists($field, $data)) { continue; }
+            $value = $data[$field];
+            if ($value === 0 || $value === '0' || $value === '') {
+                $data[$field] = 0;
+                continue;
+            }
+            // Native MODX create/update processors parse dates with strtotime().
+            // Normalize Unix timestamps and date strings to an unambiguous UTC value.
+            if (is_int($value) || (is_string($value) && preg_match('/^[0-9]+$/D', $value))) {
+                $stamp = strtotime('@' . $value);
+            } elseif (is_string($value) && trim($value) !== '') {
+                $stamp = strtotime($value);
+            } else {
+                $stamp = false;
+            }
+            if ($stamp === false || $stamp < 0) {
+                throw new \ModxMCPClientException('Invalid resource date: ' . $field . '. Use a Unix timestamp or date string.');
+            }
+            $date = gmdate('Y-m-d\TH:i:s\Z', $stamp);
+            if (strtotime($date) !== $stamp) {
+                throw new \ModxMCPClientException('Invalid resource date: ' . $field . '.');
+            }
+            $data[$field] = $stamp === 0 ? 0 : $date;
+        }
+        return $data;
+    }
+
     private function filterProcessorData($elementType, array $data) {
         $allowed = [
             'chunk' => ['id', 'name', 'description', 'snippet', 'category', 'static', 'static_file', 'source', 'property_preprocess'],
             'snippet' => ['id', 'name', 'description', 'snippet', 'category', 'static', 'static_file', 'source', 'property_preprocess'],
             'template' => ['id', 'templatename', 'description', 'content', 'category', 'static', 'static_file', 'source'],
-            'resource' => ['id', 'pagetitle', 'longtitle', 'description', 'alias', 'parent', 'template', 'content', 'published', 'context_key', 'class_key', 'isfolder', 'hidemenu', 'introtext', 'menutitle', 'menuindex', 'article', 'price', 'old_price', 'weight', 'remains', 'vendor', 'made_in', 'new', 'popular', 'favorite', 'tags', 'color', 'size'],
+            'resource' => ['id', 'uri', 'uri_override', 'content_type', 'publishedon', 'pub_date', 'unpub_date', 'link_attributes', 'hide_children_in_tree', 'pagetitle', 'longtitle', 'description', 'alias', 'parent', 'template', 'content', 'published', 'context_key', 'class_key', 'isfolder', 'hidemenu', 'introtext', 'menutitle', 'menuindex', 'article', 'price', 'old_price', 'weight', 'remains', 'vendor', 'made_in', 'new', 'popular', 'favorite', 'tags', 'color', 'size'],
             'tv' => ['id', 'name', 'caption', 'description', 'category', 'type', 'elements', 'display', 'default_text', 'rank'],
             'category' => ['id', 'category', 'parent', 'rank'],
             'plugin' => ['id', 'name', 'description', 'plugincode', 'category', 'disabled', 'static', 'static_file', 'source', 'property_preprocess'],

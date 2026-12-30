@@ -54,6 +54,9 @@ jobs:
           php _build/test.auto-static-preserve.php modular
           php _build/test.auto-static-preserve.php modx2
           php _build/test.auto-static-preserve.php modx3
+          php _build/test.resource-fields-233.php modular
+          php _build/test.resource-fields-233.php modx2
+          php _build/test.resource-fields-233.php modx3
           php _build/test.category-management.php
           php _build/test.platform-mapping.php
           php _build/test.transport-documentation.php

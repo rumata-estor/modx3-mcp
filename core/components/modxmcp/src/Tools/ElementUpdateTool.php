@@ -50,7 +50,18 @@ class ElementUpdateTool implements ToolInterface
             throw new \ModxMCPClientException(ProcessorSupport::error($current));
         }
 
-        $updateData = array_merge($current->getObject(), $prepared);
+        $currentData = $current->getObject();
+        if ($type === 'resource' && $context->platform()->majorVersion() === 2) {
+            ElementMutationSupport::assertResourceScheduleForModx2($context->modx(), $currentData, $prepared);
+        }
+        $updateData = array_merge($currentData, $prepared);
+        // The native Get processor formats dates for the manager. Do not replay
+        // omitted schedule fields or round their stored timestamps on an update.
+        if ($type === 'resource') {
+            foreach (array('publishedon', 'pub_date', 'unpub_date') as $field) {
+                if (!array_key_exists($field, $prepared)) { unset($updateData[$field]); }
+            }
+        }
         unset(
             $updateData['events'],
             $updateData['templates'],
