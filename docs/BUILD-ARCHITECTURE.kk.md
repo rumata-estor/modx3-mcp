@@ -7,6 +7,8 @@
 - MODX 2.8.x: `modx2mcp-1.2.9-pl.transport.zip`
 - MODX 3.x: `modx3mcp-1.2.9-pl.transport.zip`
 
+1.2.9 нұсқасында MODX2MCP / MODX3MCP пакет сәйкестендіргіштері және 199 әрекет (198 ашық құрал) сақталды. [Қорытынды жинақтау матрицасы](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219): 7/7 тапсырма сәтті аяқталды.
+
 ```bash
 python3 _build/prepare-release.py --platform modx2 --output /tmp/modxmcp-modx2
 python3 _build/prepare-release.py --platform modx3 --output /tmp/modxmcp-modx3

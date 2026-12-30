@@ -101,7 +101,7 @@ MODX MCP підключає ШІ-асистентів до сайтів MODX ч�
 
 ### Авторство та історія проєкту
 
-**[Alexander Palochkin](https://github.com/rumata-estor)** — засновник, автор і супровідник MODX MCP.
+**[Alexander Palochkin](https://github.com/rumata-estor)** — автор і супровідник сучасного проєкту MODX MCP.
 
 В основі проєкту — початковий компонент modxMCP, автор [dampilov94](https://github.com/dampilov94).
 

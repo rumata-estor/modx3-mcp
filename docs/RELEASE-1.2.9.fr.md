@@ -18,7 +18,7 @@ Neuf corrections concernent les ressources, les TV, les éléments statiques, le
 
 ## Validation
 
-Tests du candidat : installation 7/7 ; conservation des paramètres 5/5 (les 16, dont le jeton API) ; TV/sources médias 198 vérifications ; régression 12/15, parité de suppression des catégories encore à vérifier. Résultats du candidat testé, non des archives finales. Mises à jour via fournisseurs, recette manuelle et retour arrière natif non confirmés séparément.
+La [matrice finale des paquets de transport](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) a réussi 7/7 tâches sur MODX 2.8.10 (PHP 7.4 et 8.2) et MODX 3.2.5 (PHP 8.2), notamment les installations neuves, les mises à jour, les Property Sets, le cycle de vie des catégories et la régression TV. Les environnements modulaire et de secours partagent désormais la suppression des catégories ; les tests finaux ont réussi. Les tests du candidat ont confirmé la conservation des 16 paramètres, dont le jeton API, dans cinq scénarios de mise à jour et 198 vérifications TV/sources médias. La recette manuelle, les mises à jour via les fournisseurs et le retour arrière natif n’ont pas été confirmés séparément. Les tests ne garantissent pas une sécurité absolue.
 
 [CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 

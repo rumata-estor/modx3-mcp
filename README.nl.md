@@ -100,7 +100,7 @@ Schakel `modxmcp.enabled` pas in nadat u de toegang hebt beveiligd. Bewaar het t
 
 ### Auteur en projectgeschiedenis
 
-**[Alexander Palochkin](https://github.com/rumata-estor)** — oprichter, auteur en maintainer van MODX MCP.
+**[Alexander Palochkin](https://github.com/rumata-estor)** — auteur en maintainer van het huidige MODX MCP-project.
 
 Oorspronkelijk gebaseerd op modxMCP van [dampilov94](https://github.com/dampilov94).
 

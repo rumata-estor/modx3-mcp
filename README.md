@@ -386,7 +386,7 @@ MODX MCP can be installed and configured independently using the documentation. 
 
 ### Author and project history
 
-**[Alexander Palochkin](https://github.com/rumata-estor)** — founder, author and maintainer of MODX MCP.
+**[Alexander Palochkin](https://github.com/rumata-estor)** — author and maintainer of the current MODX MCP project.
 
 Originally based on modxMCP by [dampilov94](https://github.com/dampilov94).
 

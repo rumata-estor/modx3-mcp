@@ -18,7 +18,7 @@ Nine corrections address community reports on resources, TVs, static elements, m
 
 ## Validation
 
-Candidate tests: installation 7/7; settings preservation 5/5 (all 16 including the API token); TV/media sources 198 assertions; combined regression 12/15, with category deletion parity still requiring final verification. Results apply to the tested candidate, not final archives. Provider upgrades, manual acceptance and native rollback were not independently confirmed.
+The [final transport build](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) passed 7/7 jobs on MODX 2.8.10 (PHP 7.4 and 8.2) and MODX 3.2.5 (PHP 8.2), including fresh installations, upgrades, Property Sets, category lifecycle and TV regression. The modular and fallback category deletion handlers now use a shared implementation; the final tests passed. Earlier candidate tests confirmed preservation of all 16 settings, including the API token, in five upgrade scenarios and 198 TV/media-source checks. Manual acceptance, provider upgrades and native rollback were not independently confirmed. Tests do not guarantee absolute security.
 
 [CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 

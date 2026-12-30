@@ -1,6 +1,6 @@
 # MODX MCP 1.2.9 — Validierung
 
-Kandidatentests: Installation 7/7; Einstellungserhalt 5/5 (alle 16 einschließlich API-Token); TV/Medienquellen 198 Prüfungen; Regression 12/15, Kategorie-Löschparität noch abschließend zu prüfen. Ergebnisse gelten für den geprüften Kandidaten, nicht die endgültigen Archive. Provider-Upgrades, manuelle Abnahme und natives Rollback wurden nicht separat bestätigt.
+Die [abschließende Transportpaket-Matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) bestand 7/7 Aufgaben auf MODX 2.8.10 (PHP 7.4 und 8.2) und MODX 3.2.5 (PHP 8.2), einschließlich Neuinstallation, Upgrade, Property Sets, Kategorie-Lebenszyklus und TV-Regression. Die modulare und die Fallback-Laufzeit verwenden beim Löschen von Kategorien eine gemeinsame Implementierung; die abschließenden Tests waren erfolgreich. Kandidatentests bestätigten den Erhalt aller 16 Einstellungen einschließlich API-Token in fünf Upgrade-Szenarien sowie 198 TV-/Medienquellenprüfungen. Manuelle Abnahme, Provider-Upgrades und natives Rollback wurden nicht separat bestätigt. Tests garantieren keine absolute Sicherheit.
 
 [CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 

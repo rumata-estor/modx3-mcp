@@ -101,7 +101,7 @@ MODX басқару панеліне кіріп, сәйкес ZIP файлын �
 
 ### Автор және жоба тарихы
 
-**[Alexander Palochkin](https://github.com/rumata-estor)** — MODX MCP жобасының негізін қалаушы, авторы және сүйемелдеушісі.
+**[Alexander Palochkin](https://github.com/rumata-estor)** — қазіргі MODX MCP жобасының авторы және сүйемелдеушісі.
 
 Жоба бастапқыда modxMCP компонентіне негізделген, оның авторы [dampilov94](https://github.com/dampilov94).
 

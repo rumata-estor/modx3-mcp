@@ -101,7 +101,7 @@ Active `modxmcp.enabled` únicamente cuando haya protegido el acceso. Guarde el 
 
 ### Autor e historia del proyecto
 
-**[Alexander Palochkin](https://github.com/rumata-estor)** — fundador, autor y responsable del mantenimiento de MODX MCP.
+**[Alexander Palochkin](https://github.com/rumata-estor)** — autor y responsable del mantenimiento del proyecto MODX MCP actual.
 
 Basado originalmente en modxMCP de [dampilov94](https://github.com/dampilov94).
 

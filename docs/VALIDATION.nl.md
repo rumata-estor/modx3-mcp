@@ -1,6 +1,6 @@
 # MODX MCP 1.2.9 — Validatie
 
-Kandidaattests: installatie 7/7; behoud van instellingen 5/5 (alle 16 inclusief API-token); TV/mediabronnen 198 controles; regressie 12/15, gelijkwaardig verwijderen van categorieën nog definitief te verifiëren. Resultaten gelden voor de geteste kandidaat, niet de definitieve archieven. Providerupdates, handmatige acceptatie en native rollback zijn niet afzonderlijk bevestigd.
+De [definitieve transportpakketmatrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) slaagde voor 7/7 taken op MODX 2.8.10 (PHP 7.4 en 8.2) en MODX 3.2.5 (PHP 8.2), inclusief nieuwe installaties, upgrades, Property Sets, de categorielevenscyclus en TV-regressie. De modulaire en fallback-runtime delen de implementatie voor het verwijderen van categorieën; de eindtests zijn geslaagd. Kandidaattests bevestigden het behoud van alle 16 instellingen, inclusief het API-token, in vijf upgradescenario’s en 198 TV-/mediabroncontroles. Handmatige acceptatie, providerupdates en native rollback zijn niet afzonderlijk bevestigd. Tests garanderen geen absolute veiligheid.
 
 [CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 

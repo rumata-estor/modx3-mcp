@@ -7,6 +7,8 @@ Un único código fuente genera dos paquetes de transporte, uno para MODX 2.8.x 
 - MODX 2.8.x: `modx2mcp-1.2.9-pl.transport.zip`
 - MODX 3.x: `modx3mcp-1.2.9-pl.transport.zip`
 
+La versión 1.2.9 conserva las identidades MODX2MCP / MODX3MCP y 199 acciones (198 herramientas públicas). La [matriz final de compilación](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) superó 7/7 tareas.
+
 ```bash
 python3 _build/prepare-release.py --platform modx2 --output /tmp/modxmcp-modx2
 python3 _build/prepare-release.py --platform modx3 --output /tmp/modxmcp-modx3

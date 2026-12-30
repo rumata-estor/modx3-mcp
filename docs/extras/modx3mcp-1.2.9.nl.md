@@ -46,6 +46,6 @@ Normale upgrades van `modx2mcp` en `modx3mcp` behouden de instellingen en het AP
 - [#241](https://github.com/rumata-estor/modx3-mcp/issues/241) — Lijsten van systeeminstellingen ondersteunen query en paginering limit/start, met behoud van antwoordformaat en maskering.
 - [#242](https://github.com/rumata-estor/modx3-mcp/issues/242) — Classificatie van twee ClientConfig-leesoperaties in documentatie in negen talen gecorrigeerd.
 
-Kandidaattests: installatie 7/7; behoud van instellingen 5/5 (alle 16 inclusief API-token); TV/mediabronnen 198 controles; regressie 12/15, gelijkwaardig verwijderen van categorieën nog definitief te verifiëren. Resultaten gelden voor de geteste kandidaat, niet de definitieve archieven. Providerupdates, handmatige acceptatie en native rollback zijn niet afzonderlijk bevestigd.
+De [definitieve transportpakketmatrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) slaagde voor 7/7 taken op MODX 2.8.10 (PHP 7.4 en 8.2) en MODX 3.2.5 (PHP 8.2), inclusief nieuwe installaties, upgrades, Property Sets, de categorielevenscyclus en TV-regressie. De modulaire en fallback-runtime delen de implementatie voor het verwijderen van categorieën; de eindtests zijn geslaagd. Kandidaattests bevestigden het behoud van alle 16 instellingen, inclusief het API-token, in vijf upgradescenario’s en 198 TV-/mediabroncontroles. Handmatige acceptatie, providerupdates en native rollback zijn niet afzonderlijk bevestigd. Tests garanderen geen absolute veiligheid.
 
 [Bugfixes en stabiliteit](../RELEASE-1.2.9.nl.md)

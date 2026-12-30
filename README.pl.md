@@ -100,7 +100,7 @@ Włącz `modxmcp.enabled` dopiero po zabezpieczeniu dostępu. Zapisz token w pry
 
 ### Autor i historia projektu
 
-**[Alexander Palochkin](https://github.com/rumata-estor)** — założyciel, autor i opiekun MODX MCP.
+**[Alexander Palochkin](https://github.com/rumata-estor)** — autor i opiekun obecnego projektu MODX MCP.
 
 Projekt pierwotnie oparty na modxMCP autorstwa [dampilov94](https://github.com/dampilov94).
 

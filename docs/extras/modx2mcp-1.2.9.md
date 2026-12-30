@@ -42,6 +42,6 @@ See [complete installation instructions](../INSTALL.md), [security guidance](../
 - [#241](https://github.com/rumata-estor/modx3-mcp/issues/241) — System setting lists support query and limit/start pagination, retaining the response format and sensitive-value masking.
 - [#242](https://github.com/rumata-estor/modx3-mcp/issues/242) — Correct the classification of two ClientConfig read operations in documentation in nine languages.
 
-Candidate tests: installation 7/7; settings preservation 5/5 (all 16 including the API token); TV/media sources 198 assertions; combined regression 12/15, with category deletion parity still requiring final verification. Results apply to the tested candidate, not final archives. Provider upgrades, manual acceptance and native rollback were not independently confirmed.
+The [final transport build](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) passed 7/7 jobs on MODX 2.8.10 (PHP 7.4 and 8.2) and MODX 3.2.5 (PHP 8.2), including fresh installations, upgrades, Property Sets, category lifecycle and TV regression. The modular and fallback category deletion handlers now use a shared implementation; the final tests passed. Earlier candidate tests confirmed preservation of all 16 settings, including the API token, in five upgrade scenarios and 198 TV/media-source checks. Manual acceptance, provider upgrades and native rollback were not independently confirmed. Tests do not guarantee absolute security.
 
 [Bug fixes and stability](../RELEASE-1.2.9.md)

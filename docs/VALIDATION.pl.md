@@ -1,6 +1,6 @@
 # MODX MCP 1.2.9 — Walidacja
 
-Testy kandydata: instalacja 7/7; zachowanie ustawień 5/5 (wszystkich 16 z tokenem API); TV/źródła mediów 198 kontroli; regresja 12/15, zgodność usuwania kategorii wymaga ostatecznego potwierdzenia. Wyniki dotyczą badanego kandydata, nie końcowych archiwów. Aktualizacje przez dostawców, odbiór ręczny i natywne wycofanie nie zostały osobno potwierdzone.
+[Końcowa macierz pakietów transportowych](https://github.com/rumata-estor/modx3-mcp/actions/runs/52793964219) zakończyła się wynikiem 7/7 na MODX 2.8.10 (PHP 7.4 i 8.2) oraz MODX 3.2.5 (PHP 8.2), obejmując czyste instalacje, aktualizacje, Property Sets, cykl życia kategorii i regresję TV. Środowiska modułowe i zapasowe korzystają ze wspólnej implementacji usuwania kategorii; testy końcowe zakończyły się sukcesem. Testy kandydata potwierdziły zachowanie wszystkich 16 ustawień, w tym tokena API, w pięciu scenariuszach aktualizacji oraz 198 kontroli TV i źródeł mediów. Odbioru ręcznego, aktualizacji przez dostawców i natywnego wycofania nie potwierdzono osobno. Testy nie gwarantują absolutnego bezpieczeństwa.
 
 [CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 
