@@ -69,6 +69,27 @@ class MediaSourceMutationSupport
         return $raw;
     }
 
+    /** Decode only the explicitly requested wire encoding, before any file write. */
+    public static function decodeContent(array $data)
+    {
+        $encoding = array_key_exists('encoding', $data) ? $data['encoding'] : 'utf-8';
+        if ($encoding === 'utf-8') {
+            // Preserve the established text-write contract.
+            return isset($data['content']) ? (string)$data['content'] : '';
+        }
+        if ($encoding !== 'base64') {
+            throw new \ModxMCPClientException('Unsupported media content encoding. Use utf-8 or base64.');
+        }
+        if (!isset($data['content']) || !is_string($data['content'])) {
+            throw new \ModxMCPClientException('Base64 media content must be a string.');
+        }
+        $decoded = base64_decode($data['content'], true);
+        if ($decoded === false) {
+            throw new \ModxMCPClientException('Invalid base64 media content.');
+        }
+        return $decoded;
+    }
+
     public static function error($source, $fallback)
     {
         $errors = method_exists($source, 'getErrors')

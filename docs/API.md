@@ -563,6 +563,7 @@ Create a file inside a media source (writes content). `source` = source id or na
 | `path` | string | no | Directory within the source (default root). |
 | `name` | string | yes | — |
 | `content` | string | no | — |
+| `encoding` | string | no | utf-8 (default) or base64 for binary bytes. Invalid base64 and unsupported encodings are rejected. |
 
 ### `modx_update_media_file`
 
@@ -573,6 +574,7 @@ Overwrite a file's content inside a media source. `source` = id/name, `path` = f
 | `source` | string | yes | — |
 | `path` | string | yes | — |
 | `content` | string | yes | — |
+| `encoding` | string | no | utf-8 (default) or base64 for binary bytes. Invalid base64 and unsupported encodings are rejected. |
 
 ### `modx_delete_media_file`
 

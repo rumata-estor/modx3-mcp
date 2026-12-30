@@ -1796,12 +1796,12 @@ const toolDefinitions = [
   {
     name: "modx_create_media_file",
     description: "Create a file inside a media source (writes content). `source` = source id or name, `path` = target directory (relative to the source base), `name` = filename, `content` = file body.",
-    inputSchema: { type: "object", properties: { source: { type: "string", description: "Media source id or name." }, path: { type: "string", description: "Directory within the source (default root)." }, name: { type: "string" }, content: { type: "string" } }, required: ["source", "name"] },
+    inputSchema: { type: "object", properties: { source: { type: "string", description: "Media source id or name." }, path: { type: "string", description: "Directory within the source (default root)." }, name: { type: "string" }, content: { type: "string" }, encoding: { type: "string", enum: ["utf-8", "base64"], description: "Wire encoding of content; default utf-8. Use base64 for binary bytes." } }, required: ["source", "name"] },
   },
   {
     name: "modx_update_media_file",
     description: "Overwrite a file's content inside a media source. `source` = id/name, `path` = file path within the source, `content` = new body.",
-    inputSchema: { type: "object", properties: { source: { type: "string" }, path: { type: "string" }, content: { type: "string" } }, required: ["source", "path", "content"] },
+    inputSchema: { type: "object", properties: { source: { type: "string" }, path: { type: "string" }, content: { type: "string" }, encoding: { type: "string", enum: ["utf-8", "base64"], description: "Wire encoding of content; default utf-8. Use base64 for binary bytes." } }, required: ["source", "path", "content"] },
   },
   {
     name: "modx_delete_media_file",

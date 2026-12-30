@@ -1867,7 +1867,7 @@ class modxMCP {
         $dir = ($dir === '') ? '/' : $dir . '/';
         $name = \ModxMcp\Tools\MediaSourceMutationSupport::leafName(isset($data['name']) ? $data['name'] : '');
         if ($name === '') { throw new ModxMCPClientException('create_media_file: "name" is required.'); }
-        $res = $source->createObject($dir, $name, isset($data['content']) ? (string) $data['content'] : '');
+        $res = $source->createObject($dir, $name, \ModxMcp\Tools\MediaSourceMutationSupport::decodeContent($data));
         if ($res === false) { throw new ModxMCPClientException('create_media_file failed: ' . $this->mediaSourceError($source, 'unknown error')); }
         if ($this->modx->getCacheManager()) { $this->modx->getCacheManager()->refresh(); }
         $this->logAudit('create_media_file', 'source', array('source' => (int) $source->get('id'), 'path' => $dir, 'name' => $name));
@@ -1881,7 +1881,7 @@ class modxMCP {
         $path = \ModxMcp\Tools\MediaSourceMutationSupport::relativePath(isset($data['path']) ? $data['path'] : '');
         if ($path === '') { throw new ModxMCPClientException('update_media_file: "path" (file) is required.'); }
         if (!array_key_exists('content', $data)) { throw new ModxMCPClientException('update_media_file: "content" is required.'); }
-        $res = $source->updateObject($path, (string) $data['content']);
+        $res = $source->updateObject($path, \ModxMcp\Tools\MediaSourceMutationSupport::decodeContent($data));
         if ($res === false) { throw new ModxMCPClientException('update_media_file failed: ' . $this->mediaSourceError($source, 'unknown error')); }
         if ($this->modx->getCacheManager()) { $this->modx->getCacheManager()->refresh(); }
         $this->logAudit('update_media_file', 'source', array('source' => (int) $source->get('id'), 'path' => $path));
