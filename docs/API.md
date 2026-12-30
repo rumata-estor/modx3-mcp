@@ -445,6 +445,9 @@ List MODX system settings.
 | --- | --- | :---: | --- |
 | `namespace` | string | no | — |
 | `area` | string | no | — |
+| `query` | string | no | Search setting keys (SQL LIKE substring). |
+| `limit` | integer | no | Page size 1–500; omitted without start returns all matches. |
+| `start` | integer | no | Offset, default 0; page size 100 when supplied without limit. |
 
 ### `modx_get_system_setting`
 
