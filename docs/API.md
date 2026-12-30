@@ -176,6 +176,8 @@ Change **only one existing default property** of a snippet, chunk, plugin or tem
 
 Update a MODX element by REPLACING its whole content (send the complete new `content`). Best for small elements or full rewrites. For a few changes inside a large chunk/snippet/template/plugin, do NOT use this — use modx_view_element + modx_edit_element_lines instead (sends only the changed lines, far fewer tokens, atomic with a safety anchor).
 
+Resource publication dates and schedules follow native MODX publishing rules and permissions. Omitted date fields are not replayed on partial updates.
+
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
 | `type` | string | yes | Allowed: chunk, snippet, template, resource, tv, category, plugin |
@@ -186,6 +188,14 @@ Update a MODX element by REPLACING its whole content (send the complete new `con
 | `template` | number | no | — |
 | `published` | number | no | — |
 | `alias` | string | no | — |
+| `uri` | string | no | Resource only; custom URI. Set `uri_override` to 1 to freeze it. |
+| `uri_override` | number | no | Resource only; 0 or 1. |
+| `content_type` | number | no | Resource only; MODX content type ID. |
+| `publishedon` | number / string | no | Resource only; Unix seconds or ISO 8601 publication date. |
+| `pub_date` | number / string | no | Resource only; scheduled publication; Unix seconds or ISO 8601; 0 clears. |
+| `unpub_date` | number / string | no | Resource only; scheduled unpublication; Unix seconds or ISO 8601; 0 clears. |
+| `link_attributes` | string | no | Resource only; link attributes. |
+| `hide_children_in_tree` | number | no | Resource only; 0 or 1. |
 | `class_key` | string | no | — |
 | `context_key` | string | no | — |
 | `isfolder` | number | no | — |
@@ -218,6 +228,8 @@ Update a MODX element by REPLACING its whole content (send the complete new `con
 
 Create a new MODX element.
 
+Resource publication dates and schedules follow native MODX publishing rules and permissions. Omitted date fields are not replayed on partial updates.
+
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
 | `type` | string | yes | Allowed: chunk, snippet, template, resource, tv, category, plugin |
@@ -227,6 +239,14 @@ Create a new MODX element.
 | `template` | number | no | — |
 | `published` | number | no | — |
 | `alias` | string | no | — |
+| `uri` | string | no | Resource only; custom URI. Set `uri_override` to 1 to freeze it. |
+| `uri_override` | number | no | Resource only; 0 or 1. |
+| `content_type` | number | no | Resource only; MODX content type ID. |
+| `publishedon` | number / string | no | Resource only; Unix seconds or ISO 8601 publication date. |
+| `pub_date` | number / string | no | Resource only; scheduled publication; Unix seconds or ISO 8601; 0 clears. |
+| `unpub_date` | number / string | no | Resource only; scheduled unpublication; Unix seconds or ISO 8601; 0 clears. |
+| `link_attributes` | string | no | Resource only; link attributes. |
+| `hide_children_in_tree` | number | no | Resource only; 0 or 1. |
 | `class_key` | string | no | — |
 | `context_key` | string | no | — |
 | `isfolder` | number | no | — |
