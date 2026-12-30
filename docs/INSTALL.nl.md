@@ -10,10 +10,10 @@ Met MODX MCP kan een standaard MCP-compatibele AI-client werken met **MODX Revol
 
 ## 1. Kies het MODX-pakket
 
-- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Stabiele versie: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Wijzigingen in beveiliging en gegevensverwerking kunnen compatibiliteitsproblemen veroorzaken. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Stabiele versie: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Wijzigingen in beveiliging en gegevensverwerking kunnen compatibiliteitsproblemen veroorzaken. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Gebruik bij een vermoeden van een kwetsbaarheid het [vertrouwelijke GitHub-meldformulier](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), niet een openbare bugmelding.
 
@@ -58,7 +58,7 @@ Installeer **Node.js 18+** met npm/`npx` op de computer waarop uw AI-toepassing 
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -121,6 +121,6 @@ Plaats API-tokens niet in querystrings of probleemmeldingen. Aangepaste HTTP-cli
 - [Project-README](../README.nl.md) — projectoverzicht.
 - [Validatie](VALIDATION.nl.md) — opmerkingen over compatibiliteitstests.
 
-MCPB 1.2.8 is beschikbaar in het officiële register. Gebruik bij een HTTP(S)-proxy exacte hostnamen of IP-adressen in `NO_PROXY`; de gebundelde Axios-versie verwerkt CIDR-uitzonderingen niet betrouwbaar. De bevindingen van de afhankelijkheidsaudit zijn voor deze release beoordeeld; er blijven meldingen bestaan.
+Gebruik de MCPB-client 1.2.9 uit de release. Geef bij HTTP(S)-proxy’s exacte hosts of IP-adressen op in `NO_PROXY`; Axios verwerkt CIDR-uitzonderingen niet betrouwbaar. De afhankelijkheidsaudit bevat meldingen; registratie is geen veiligheidscertificering.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

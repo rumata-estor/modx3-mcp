@@ -1,4 +1,8 @@
-# Weryfikacja wersji 1.2.8 — MODX MCP
+# MODX MCP 1.2.9 — Walidacja
+
+Testy kandydata: instalacja 7/7; zachowanie ustawień 5/5 (wszystkich 16 z tokenem API); TV/źródła mediów 198 kontroli; regresja 12/15, zgodność usuwania kategorii wymaga ostatecznego potwierdzenia. Wyniki dotyczą badanego kandydata, nie końcowych archiwów. Aktualizacje przez dostawców, odbiór ręczny i natywne wycofanie nie zostały osobno potwierdzone.
+
+[CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 
 ## 1.2.8
 

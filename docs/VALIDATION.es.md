@@ -1,4 +1,8 @@
-# Validación de 1.2.8 — MODX MCP
+# MODX MCP 1.2.9 — Validación
+
+Pruebas del candidato: instalación 7/7; conservación de ajustes 5/5 (los 16, incluido el token API); TV/fuentes multimedia 198 comprobaciones; regresión 12/15, pendiente la verificación final de la paridad al eliminar categorías. Resultados del candidato probado, no de los archivos finales. Actualizaciones por proveedores, aceptación manual y reversión nativa no confirmadas por separado.
+
+[CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 
 ## 1.2.8
 

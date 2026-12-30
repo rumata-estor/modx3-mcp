@@ -10,7 +10,7 @@ Include the affected component and client versions, MODX and PHP versions, a con
 
 Reports will be assessed as maintainer availability permits. Coordinate disclosure through the private report; no fixed response or fix deadline, bounty, or blanket security guarantee is promised. A public advisory and CVE may be considered where appropriate.
 
-The current stable release is [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Reports about older releases or unreleased versions are welcome, but fixes may target a later release. The API token is an administrative credential. See the [security and trust model](docs/SECURITY.md) for limitations. Passing tests and registry publication do not prove absolute security.
+The current stable release is [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Reports about older releases or unreleased versions are welcome, but fixes may target a later release. The API token is an administrative credential. See the [security and trust model](docs/SECURITY.md) for limitations. Passing tests and registry publication do not prove absolute security.
 
 ## Конфиденциальное сообщение об уязвимости
 
@@ -22,4 +22,4 @@ The current stable release is [1.2.8](https://github.com/rumata-estor/modx3-mcp/
 
 Отчёты рассматриваются по мере возможностей сопровождающих. Согласуйте раскрытие в закрытом отчёте. Фиксированные сроки, вознаграждение и абсолютная безопасность не гарантируются. При необходимости возможно оформление публичного advisory и CVE.
 
-Текущая стабильная версия — [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Отчёты о других версиях также принимаются; исправления могут выпускаться в последующих версиях. Токен API является административным секретом. Подробнее: [модель безопасности и ограничения](docs/SECURITY.ru.md).
+Текущая стабильная версия — [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Отчёты о других версиях также принимаются; исправления могут выпускаться в последующих версиях. Токен API является административным секретом. Подробнее: [модель безопасности и ограничения](docs/SECURITY.ru.md).

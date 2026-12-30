@@ -8,10 +8,10 @@ MODX MCP umożliwia standardowemu klientowi AI zgodnemu z MCP pracę z **MODX Re
 
 ## 1. Wybierz pakiet MODX
 
-- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Wersja stabilna: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Zmiany zabezpieczeń i przetwarzania danych mogą powodować problemy ze zgodnością. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Wersja stabilna: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Zmiany zabezpieczeń i przetwarzania danych mogą powodować problemy ze zgodnością. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 W razie podejrzenia luki skorzystaj z [poufnego formularza GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), a nie z publicznego zgłoszenia błędu.
 
@@ -56,7 +56,7 @@ Na komputerze uruchamiającym aplikację AI zainstaluj **Node.js 18+** z npm/`np
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -119,6 +119,6 @@ Nie umieszczaj tokenów API w parametrach adresu URL ani w zgłoszeniach problem
 - [README projektu](../README.pl.md) — przegląd projektu.
 - [Walidacja](VALIDATION.pl.md) — uwagi dotyczące testów zgodności.
 
-MCPB 1.2.8 jest dostępny w oficjalnym rejestrze. Jeśli używasz proxy HTTP(S), wpisz w `NO_PROXY` dokładne nazwy hostów lub adresy IP; dołączona wersja Axios nie obsługuje niezawodnie wykluczeń CIDR. Wyniki audytu zależności przeanalizowano dla tego wydania; audyt nadal zawiera ostrzeżenia.
+Użyj klienta MCPB 1.2.9 z wydania. W przypadku proxy HTTP(S) podaj dokładne hosty lub adresy IP w `NO_PROXY`; Axios nie obsługuje niezawodnie wykluczeń CIDR. Audyt zależności zawiera ostrzeżenia; rejestracja nie stanowi certyfikacji bezpieczeństwa.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

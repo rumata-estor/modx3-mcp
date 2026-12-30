@@ -2,9 +2,9 @@
 
 [![rumata-estor/modx3-mcp MCP server](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp)
 
-[Официальный реестр MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Клиент MCPB](https://github.com/rumata-estor/modx3-mcp/releases/latest)
+[Официальный реестр MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Клиент MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb)
 
-Для подключения через MCPB используйте опубликованную сборку клиента. При использовании HTTP(S)-прокси указывайте в `NO_PROXY` точные имена хостов или IP-адреса: текущая зависимость Axios не обеспечивает надёжную обработку исключений CIDR. Результаты проверки зависимостей не следует считать гарантией отсутствия уязвимостей.
+Используйте клиент MCPB 1.2.9 из релиза. При использовании HTTP(S)-прокси указывайте в `NO_PROXY` точные имена хостов или IP-адреса: версия Axios в сборке не обеспечивает надёжную обработку исключений CIDR. Аудит зависимостей содержит замечания; регистрация не является сертификацией безопасности.
 
 **[Сообщить об ошибке](docs/COMMUNITY.md#bug-reports) · [Сообщить об уязвимости](SECURITY.md) · [Бета-тестирование](docs/BETA-TESTING.md)**
 

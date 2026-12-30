@@ -8,10 +8,10 @@ MODX MCP дає змогу стандартному ШІ-клієнту, сум�
 
 ## 1. Виберіть пакет MODX
 
-- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Стабільний випуск: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Зміни механізмів безпеки й обробки даних можуть спричинити проблеми сумісності. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Стабільний випуск: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Зміни механізмів безпеки й обробки даних можуть спричинити проблеми сумісності. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Якщо підозрюєте вразливість, скористайтеся [конфіденційною формою GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), а не публічним звітом про помилку.
 
@@ -56,7 +56,7 @@ https://example.com/assets/components/modxmcp/api.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -119,6 +119,6 @@ Show the MODX version and an overview of the site structure. Make no changes.
 - [README проєкту](../README.uk.md) — огляд проєкту.
 - [Валідація](VALIDATION.uk.md) — примітки щодо тестування сумісності.
 
-MCPB 1.2.8 доступний в офіційному реєстрі. Якщо використовуєте HTTP(S)-проксі, указуйте в `NO_PROXY` точні імена хостів або IP-адреси: версія Axios у збірці ненадійно обробляє винятки CIDR. Зауваження аудиту залежностей розглянуто для цього випуску; аудит не є чистим.
+Використовуйте клієнт MCPB 1.2.9 із випуску. Для HTTP(S)-проксі вказуйте в `NO_PROXY` точні імена хостів або IP-адреси; Axios ненадійно обробляє винятки CIDR. Аудит залежностей містить зауваження; реєстрація не є сертифікацією безпеки.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

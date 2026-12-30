@@ -1,0 +1,51 @@
+# Paquete para MODX 3 — MODX MCP 1.2.9
+
+[English](modx3mcp-1.2.9.md) · [Русский](modx3mcp-1.2.9.ru.md) · [Español](modx3mcp-1.2.9.es.md) · [Deutsch](modx3mcp-1.2.9.de.md) · [Français](modx3mcp-1.2.9.fr.md) · [Українська](modx3mcp-1.2.9.uk.md) · [Қазақша](modx3mcp-1.2.9.kk.md) · [Nederlands](modx3mcp-1.2.9.nl.md) · [Polski](modx3mcp-1.2.9.pl.md)
+
+[Instalación](../INSTALL.es.md) · [Seguridad](../SECURITY.es.md) · [Ajustes](../SETTINGS.es.md) · [GitHub source](https://github.com/rumata-estor/modx3-mcp/tree/main)
+
+**MODX Revolution 3.x · 1.2.9**
+
+MODX MCP conecta asistentes de IA con sitios MODX mediante Model Context Protocol. El componente PHP expone una API HTTP autenticada y el cliente local Node.js la ofrece a las aplicaciones compatibles a través de stdio. No se necesita un servidor de orquestación adicional.
+
+## Descargar
+
+> Versión estable: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9).
+
+[`modx3mcp-1.2.9-pl.transport.zip`](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3mcp-1.2.9-pl.transport.zip) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/SHA256SUMS).
+
+## Inicio rápido
+
+1. Acceda al administrador MODX e instale el ZIP adecuado desde el gestor de paquetes.
+2. Abra «Componentes → MODX MCP». Revise HTTPS, permisos y el token de API; las instalaciones nuevas comienzan desactivadas.
+3. Active `modxmcp.enabled` únicamente cuando haya protegido el acceso. Guarde el token en la configuración privada del cliente MCP.
+
+Instale Node.js 18+ en el host MCP, fije el cliente a `github:rumata-estor/modx3-mcp#v1.2.9`, indique la URL HTTPS completa de la API en `MODX_MCP_SITE_URL` y el token privado del sitio en `MODX_MCP_TOKEN`. Reinicie el cliente y compruebe una lectura autenticada antes de habilitar la escritura.
+
+
+## Actualización de instalaciones existentes
+
+Las actualizaciones habituales de `modx2mcp` y `modx3mcp` conservan los ajustes y el token de API. Si su instalación MODX 2 todavía utiliza la identidad antigua `modxmcp`, haga primero una copia de seguridad de la configuración y del token antes de eliminar ese paquete.
+
+## Seguridad y modelo de confianza
+
+**El token de API es una credencial administrativa.** Las solicitudes autenticadas se ejecutan con un usuario de servicio MODX dotado de sudo. Un token válido puede permitir cambios amplios, incluido código PHP ejecutable.
+
+**Referencias técnicas completas:** [parámetros API (English)](https://github.com/rumata-estor/modx3-mcp/blob/main/docs/API.md) · [seguridad (English)](https://github.com/rumata-estor/modx3-mcp/blob/main/docs/SECURITY.md) · [desarrollo (English)](https://github.com/rumata-estor/modx3-mcp/blob/main/DEVELOPMENT.md). Las tablas técnicas detalladas se mantienen en inglés.
+
+
+## Cambios
+
+- [#232](https://github.com/rumata-estor/modx3-mcp/issues/232) — Se corrige el tratamiento de respuestas de procesadores nativos MODX, incluidos arrays, conservando el formato de éxito.
+- [#233](https://github.com/rumata-estor/modx3-mcp/issues/233) — Se amplían los campos de recursos: URI, URI fija, tipo de contenido, fechas de publicación y retirada, atributos de enlace y ocultación de hijos en el árbol. Se normalizan las fechas y se conservan las omitidas en actualizaciones parciales. MODX 2 comprueba además la programación del recurso inicial.
+- [#234](https://github.com/rumata-estor/modx3-mcp/issues/234) — La conversión automática a estático conserva la ruta de archivo existente o especificada.
+- [#236](https://github.com/rumata-estor/modx3-mcp/issues/236) — La creación y actualización de archivos multimedia admiten codificación Base64 explícita con validación; el texto plano no cambia.
+- [#238](https://github.com/rumata-estor/modx3-mcp/issues/238) — Los TV image y file usan la fuente multimedia predeterminada si no se indica otra. La fuente explícita tiene prioridad; se rechazan fuentes inválidas antes de crear el TV.
+- [#239](https://github.com/rumata-estor/modx3-mcp/issues/239) — La lectura y el listado de archivos admiten source además de id y name.
+- [#240](https://github.com/rumata-estor/modx3-mcp/issues/240) — La lectura de ajustes requiere una clave de texto no vacía; se distinguen claves ausentes y ajustes inexistentes.
+- [#241](https://github.com/rumata-estor/modx3-mcp/issues/241) — El listado de ajustes admite query y paginación limit/start, conservando formato y ocultación de datos sensibles.
+- [#242](https://github.com/rumata-estor/modx3-mcp/issues/242) — Se corrige la clasificación de dos operaciones de lectura ClientConfig en la documentación de nueve idiomas.
+
+Pruebas del candidato: instalación 7/7; conservación de ajustes 5/5 (los 16, incluido el token API); TV/fuentes multimedia 198 comprobaciones; regresión 12/15, pendiente la verificación final de la paridad al eliminar categorías. Resultados del candidato probado, no de los archivos finales. Actualizaciones por proveedores, aceptación manual y reversión nativa no confirmadas por separado.
+
+[Correcciones y estabilidad](../RELEASE-1.2.9.es.md)

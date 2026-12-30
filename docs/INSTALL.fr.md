@@ -8,10 +8,10 @@ MODX MCP permet à un client IA standard compatible MCP de travailler avec **MOD
 
 ## 1. Choisir le paquet MODX
 
-- **MODX 2.8.x :** `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x :** `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x :** `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x :** `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Version stable : [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Version stable : [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 En cas de suspicion de vulnérabilité, utilisez le [formulaire confidentiel GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), et non un signalement public.
 
@@ -56,7 +56,7 @@ Sur la machine exécutant votre application IA, installez **Node.js 18+** avec n
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -119,6 +119,6 @@ Ne placez pas les jetons API dans les chaînes de requête des URL ni dans les s
 - [README du projet](../README.fr.md) — présentation du projet.
 - [Validation](VALIDATION.fr.md) — notes sur les tests de compatibilité.
 
-MCPB 1.2.8 est disponible dans le registre officiel. Si vous utilisez un proxy HTTP(S), indiquez les noms d’hôtes ou les adresses IP exacts dans `NO_PROXY` ; la version d’Axios incluse ne gère pas de façon fiable les exclusions CIDR. Les résultats de l’audit des dépendances ont été examinés pour cette version ; des alertes subsistent.
+Utilisez le client MCPB 1.2.9 de la version publiée. Avec un proxy HTTP(S), indiquez les hôtes ou IP exacts dans `NO_PROXY` ; Axios ne gère pas les exclusions CIDR de manière fiable. L’audit des dépendances contient des alertes ; l’inscription au registre n’est pas une certification de sécurité.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

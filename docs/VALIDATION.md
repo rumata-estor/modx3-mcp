@@ -1,4 +1,8 @@
-[English](VALIDATION.md) · [Русский](VALIDATION.ru.md) · [Español](VALIDATION.es.md) · [Deutsch](VALIDATION.de.md) · [Français](VALIDATION.fr.md) · [Українська](VALIDATION.uk.md) · [Қазақша](VALIDATION.kk.md) · [Nederlands](VALIDATION.nl.md) · [Polski](VALIDATION.pl.md)
+# MODX MCP 1.2.9 — Validation
+
+Candidate tests: installation 7/7; settings preservation 5/5 (all 16 including the API token); TV/media sources 198 assertions; combined regression 12/15, with category deletion parity still requiring final verification. Results apply to the tested candidate, not final archives. Provider upgrades, manual acceptance and native rollback were not independently confirmed.
+
+[CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 
 # Connector validation status
 

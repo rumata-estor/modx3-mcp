@@ -31,5 +31,9 @@
     "modx-revolution",
     "ai"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "Alexander Palochkin",
+    "url": "https://github.com/rumata-estor"
+  }
 }

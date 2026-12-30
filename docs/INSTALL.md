@@ -8,10 +8,10 @@ MODX MCP lets a standard MCP-compatible AI client work with **MODX Revolution 2.
 
 ## 1. Choose the MODX package
 
-- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Stable release: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Security and data-handling changes may cause compatibility issues. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Stable release: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Security and data-handling changes may cause compatibility issues. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 For suspected vulnerabilities, use [private vulnerability reporting](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), not a public Bug Report.
 
@@ -56,7 +56,7 @@ On the machine running your AI application, install **Node.js 18+** with npm/`np
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -119,6 +119,6 @@ Do not put API tokens into query strings or issue reports. Custom HTTP clients m
 - [Project README](../README.md) — project overview.
 - [Validation](VALIDATION.md) — compatibility test notes.
 
-MCPB 1.2.8 is available in the official registry. If you use an HTTP(S) proxy, specify exact hosts or IP addresses in `NO_PROXY`; CIDR exclusions are not supported reliably by the bundled Axios version. Dependency audit findings were reviewed for this release; the audit is not clean.
+Use the MCPB 1.2.9 client from the release. For HTTP(S) proxies specify exact hosts or IP addresses in `NO_PROXY`; CIDR exclusions are not reliably supported by the bundled Axios. The dependency audit has findings; registry publication is not a security certification.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

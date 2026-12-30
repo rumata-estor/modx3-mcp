@@ -8,10 +8,10 @@ MODX MCP стандартты MCP-үйлесімді ЖИ клиентіне **M
 
 ## 1. MODX пакетін таңдау
 
-- **MODX 2.8.x:** `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x:** `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x:** `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x:** `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Тұрақты шығарылым: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Тұрақты шығарылым: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). Қауіпсіздік пен деректерді өңдеу өзгерістері үйлесімділік мәселелерін тудыруы мүмкін. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 Осалдыққа күдік болса, жария қате есебін емес, [GitHub құпия хабарлау нысанын](https://github.com/rumata-estor/modx3-mcp/security/advisories/new) пайдаланыңыз.
 
@@ -56,7 +56,7 @@ https://example.com/assets/components/modxmcp/api.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -119,6 +119,6 @@ API токендерін сұрау жолдарына немесе қате т�
 - [Жобаның README файлы](../README.kk.md) — жобаға шолу.
 - [Тексеру](VALIDATION.kk.md) — үйлесімділік сынақтары туралы ескертпелер.
 
-MCPB 1.2.8 ресми тізілімде қолжетімді. HTTP(S) проксиін пайдалансаңыз, `NO_PROXY` ішінде нақты хост атауларын немесе IP мекенжайларын көрсетіңіз: жинақтағы Axios нұсқасы CIDR ерекшеліктерін сенімді өңдемейді. Осы шығарылым үшін тәуелділіктер аудитінің ескертулері қаралды; аудитте ескертулер бар.
+Шығарылымдағы MCPB 1.2.9 клиентін пайдаланыңыз. HTTP(S) проксиі үшін `NO_PROXY` ішінде нақты хост атауларын немесе IP мекенжайларын көрсетіңіз; Axios CIDR ерекшеліктерін сенімді өңдемейді. Тәуелділіктер аудитінде ескертулер бар; тізілімге тіркелу қауіпсіздік сертификаты емес.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

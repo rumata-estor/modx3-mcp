@@ -2,6 +2,22 @@
 
 # MODX MCP — Changelog
 
+## 1.2.9 — Bug fixes and stability
+
+- [#232](https://github.com/rumata-estor/modx3-mcp/issues/232) — Normalize native MODX processor responses, including arrays, while preserving the success response format.
+- [#233](https://github.com/rumata-estor/modx3-mcp/issues/233) — Extend supported resource fields: URI, URI override, content type, publication and unpublication dates, link attributes and hiding children in the tree. Normalize dates and preserve omitted dates on partial updates. MODX 2 additionally validates scheduling for the site start resource.
+- [#234](https://github.com/rumata-estor/modx3-mcp/issues/234) — Automatic static conversion preserves an existing or explicitly supplied static file path.
+- [#236](https://github.com/rumata-estor/modx3-mcp/issues/236) — Media file creation and updates support explicit Base64 encoding with input validation; plain text behaviour is unchanged.
+- [#238](https://github.com/rumata-estor/modx3-mcp/issues/238) — Image and file TVs use the configured default media source when none is specified. Explicit sources take precedence; invalid sources are rejected before creation.
+- [#239](https://github.com/rumata-estor/modx3-mcp/issues/239) — Media file reads and listings accept source in addition to id and name.
+- [#240](https://github.com/rumata-estor/modx3-mcp/issues/240) — Reading a system setting requires a non-empty string key; missing keys and missing settings have distinct diagnostics.
+- [#241](https://github.com/rumata-estor/modx3-mcp/issues/241) — System setting lists support query and limit/start pagination, retaining the response format and sensitive-value masking.
+- [#242](https://github.com/rumata-estor/modx3-mcp/issues/242) — Correct the classification of two ClientConfig read operations in documentation in nine languages.
+
+Candidate tests: installation 7/7; settings preservation 5/5 (all 16 including the API token); TV/media sources 198 assertions; combined regression 12/15, with category deletion parity still requiring final verification. Results apply to the tested candidate, not final archives. Provider upgrades, manual acceptance and native rollback were not independently confirmed.
+
+[Release notes](docs/RELEASE-1.2.9.md). Thanks to [Alexander (@scorpsatex)](https://github.com/scorpsatex) for detailed reports.
+
 ## 1.2.8 — security and stability
 
 - Correct ClientConfig cache invalidation after mutations, including context-specific values.

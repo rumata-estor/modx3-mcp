@@ -1,4 +1,8 @@
-# Validatie van 1.2.8 — MODX MCP
+# MODX MCP 1.2.9 — Validatie
+
+Kandidaattests: installatie 7/7; behoud van instellingen 5/5 (alle 16 inclusief API-token); TV/mediabronnen 198 controles; regressie 12/15, gelijkwaardig verwijderen van categorieën nog definitief te verifiëren. Resultaten gelden voor de geteste kandidaat, niet de definitieve archieven. Providerupdates, handmatige acceptatie en native rollback zijn niet afzonderlijk bevestigd.
+
+[CI 52780864518](https://github.com/rumata-estor/modx3-mcp/actions/runs/52780864518) · [CI 52785489540](https://github.com/rumata-estor/modx3-mcp/actions/runs/52785489540) · [CI 52784181114](https://github.com/rumata-estor/modx3-mcp/actions/runs/52784181114) · [CI 52782163109](https://github.com/rumata-estor/modx3-mcp/actions/runs/52782163109)
 
 ## 1.2.8
 

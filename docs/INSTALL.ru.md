@@ -8,10 +8,10 @@ MODX MCP позволяет подключить ИИ-клиент к сайту
 
 ## 1. Выберите пакет для своей версии MODX
 
-- **MODX 2.8.x**: `modx2mcp-1.2.8.transport.zip`.
-- **MODX 3.x**: `modx3mcp-1.2.8.transport.zip`.
+- **MODX 2.8.x**: `modx2mcp-1.2.9-pl.transport.zip`.
+- **MODX 3.x**: `modx3mcp-1.2.9-pl.transport.zip`.
 
-> Стабильный релиз: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). В связи с изменениями в механизмах безопасности и обработки данных возможны отдельные проблемы совместимости. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
+> Стабильный релиз: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). В связи с изменениями в механизмах безопасности и обработки данных возможны отдельные проблемы совместимости. [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml).
 
 При подозрении на уязвимость используйте [конфиденциальную форму GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), а не публичный Bug Report.
 
@@ -56,7 +56,7 @@ https://example.com/assets/components/modxmcp/api.php
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -121,6 +121,6 @@ https://example.com/assets/components/modxmcp/api.php
 - [README репозитория](../README.ru.md) — обзор проекта.
 - [Статус проверки совместимости](VALIDATION.ru.md) — сведения о тестировании сборок.
 
-MCPB 1.2.8 доступен в официальном реестре. При использовании HTTP(S)-прокси указывайте в `NO_PROXY` точные имена хостов или IP-адреса: версия Axios в сборке не обеспечивает надёжную обработку исключений CIDR. Замечания аудита зависимостей рассмотрены для этого выпуска; аудит не является чистым.
+Используйте клиент MCPB 1.2.9 из релиза. При использовании HTTP(S)-прокси указывайте в `NO_PROXY` точные имена хостов или IP-адреса: версия Axios в сборке не обеспечивает надёжную обработку исключений CIDR. Аудит зависимостей содержит замечания; регистрация не является сертификацией безопасности.
 
-[MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/MCPB-SHA256SUMS).
+[MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb) · [MCPB-SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/MCPB-SHA256SUMS).

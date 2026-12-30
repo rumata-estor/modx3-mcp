@@ -1,36 +1,39 @@
-# MODX MCP — gérer MODX avec un assistant IA
+# MODX MCP 1.2.9 — gérer MODX avec un assistant IA
 
 [![rumata-estor/modx3-mcp MCP server](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rumata-estor/modx3-mcp)
 
-[Registre MCP officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Client MCPB 1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3-mcp-1.2.8.mcpb)
+[Registre MCP officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rumata-estor%2Fmodx3-mcp/versions/latest) · [Client MCPB 1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3-mcp-1.2.9.mcpb)
 
-MCPB 1.2.8 est disponible dans le registre officiel. Si vous utilisez un proxy HTTP(S), indiquez les noms d’hôtes ou les adresses IP exacts dans `NO_PROXY` ; la version d’Axios incluse ne gère pas de façon fiable les exclusions CIDR. Les résultats de l’audit des dépendances ont été examinés pour cette version ; des alertes subsistent.
+Utilisez le client MCPB 1.2.9 de la version publiée. Avec un proxy HTTP(S), indiquez les hôtes ou IP exacts dans `NO_PROXY` ; Axios ne gère pas les exclusions CIDR de manière fiable. L’audit des dépendances contient des alertes ; l’inscription au registre n’est pas une certification de sécurité.
 
 **[Signaler un bogue](docs/COMMUNITY.md#bug-reports) · [Signaler une vulnérabilité](SECURITY.md) · [Tests bêta](docs/BETA-TESTING.md)**
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Українська](README.uk.md) · [Қазақша](README.kk.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md)
 
-**MODX MCP 1.2.8 · MODX Revolution 2.8.x / 3.x · 199 / 198**
+**MODX MCP 1.2.9 · MODX Revolution 2.8.x / 3.x · 199 / 198**
 
-> Version stable : [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8). Sécurité et stabilité, sans nouvelles fonctionnalités. [1.2.8](docs/RELEASE-1.2.8.fr.md). [Bug Report](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml) · [Feedback](https://github.com/rumata-estor/modx3-mcp/issues/new?template=feedback.yml).
+> Version stable : [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9). [Notes de version](docs/RELEASE-1.2.9.fr.md).
 
-## MODX MCP 1.2.8 — Sécurité et stabilité
+## MODX MCP 1.2.9 — Corrections et stabilité
 
 Cette version et les prochaines seront consacrées aux corrections de bogues, à la sécurité et à la stabilité. Les fonctionnalités ne seront étendues qu’en cas de besoin pratique, en tenant compte des demandes de la communauté MODX.
 
-Cette version privilégie la sécurité et la stabilité, sans ajouter de fonctionnalités.
+Neuf corrections concernent les ressources, les TV, les éléments statiques, les fichiers médias, les paramètres système et la documentation ClientConfig. Aucun nouvel outil ; des paramètres supplémentaires étendent les opérations existantes.
+
+Les cinq scénarios de mise à jour depuis 1.2.8 ont préservé les 16 paramètres, dont le jeton API. [Notes de version](docs/RELEASE-1.2.9.fr.md).
+
 
 ## Remerciements
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — pour son audit de sécurité, ses constats et ses solutions dont une partie figure dans cette version.
+- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — pour les audits de sécurité et les solutions intégrées aux versions précédentes.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — auteur de modxMCP original, pour ses solutions techniques, notamment la validation des Property Sets.
-- **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — pour ses propositions d’architecture et de développement du projet.
+- **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — pour ses rapports de bogues détaillés et ses propositions prises en compte dans la version 1.2.9.
 
 ## Invitation aux tests
 
 Merci pour tous les retours et suggestions, pris en compte dans nos projets. Les améliorations seront introduites progressivement. Nous invitons la communauté à tester le composant et à partager les problèmes rencontrés comme les expériences positives.
 
-Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Signaler un bogue](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [La version stable précédente 1.2.7 reste disponible.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.7)
+Les changements de sécurité et de traitement des données peuvent entraîner des problèmes de compatibilité. [Signaler un bogue](https://github.com/rumata-estor/modx3-mcp/issues/new?template=bug_report.yml). [La version stable précédente 1.2.8 reste disponible.](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8)
 
 En cas de suspicion de vulnérabilité, utilisez le [formulaire confidentiel GitHub](https://github.com/rumata-estor/modx3-mcp/security/advisories/new), et non un signalement public.
 
@@ -58,9 +61,9 @@ Aux développeurs, agences et administrateurs souhaitant gérer des sites MODX a
 
 Choisissez l’archive adaptée à la version principale de MODX. Le client MCP nécessite Node.js 18 ou une version supérieure.
 
-- **MODX 2.8.x:** [Paquet MODX 2](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx2mcp-1.2.8.transport.zip)
-- **MODX 3.x:** [Paquet MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/modx3mcp-1.2.8.transport.zip)
-- [GitHub v1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/SHA256SUMS)
+- **MODX 2.8.x:** [Paquet MODX 2](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx2mcp-1.2.9-pl.transport.zip)
+- **MODX 3.x:** [Paquet MODX 3](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/modx3mcp-1.2.9-pl.transport.zip)
+- [GitHub v1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9) · [SHA256SUMS](https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.9/SHA256SUMS)
 
 
 Connectez-vous au gestionnaire MODX et installez le ZIP approprié via la gestion des paquets.
@@ -72,7 +75,7 @@ Ouvrez « Composants → MODX MCP ». Vérifiez HTTPS, les autorisations et le j
   "mcpServers": {
     "modx": {
       "command": "npx",
-      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.8"],
+      "args": ["-y", "github:rumata-estor/modx3-mcp#v1.2.9"],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
         "MODX_MCP_TOKEN": "YOUR_SITE_PRIVATE_TOKEN"
@@ -95,3 +98,11 @@ Activez `modxmcp.enabled` uniquement lorsque l’accès est sécurisé. Placez l
 [Installation](docs/INSTALL.fr.md) · [Sécurité](docs/SECURITY.fr.md) · [Paramètres](docs/SETTINGS.fr.md) · [Fonctions](docs/CAPABILITIES.fr.md) · [API](docs/API.fr.md)
 
 **Références techniques complètes :** [paramètres API (English)](https://github.com/rumata-estor/modx3-mcp/blob/main/docs/API.md) · [sécurité (English)](https://github.com/rumata-estor/modx3-mcp/blob/main/docs/SECURITY.md) · [développement (English)](https://github.com/rumata-estor/modx3-mcp/blob/main/DEVELOPMENT.md). Les tables techniques détaillées restent en anglais.
+
+### Auteur et historique du projet
+
+**[Alexander Palochkin](https://github.com/rumata-estor)** — fondateur, auteur et mainteneur de MODX MCP.
+
+Basé à l’origine sur modxMCP de [dampilov94](https://github.com/dampilov94).
+
+Licence : [MIT](LICENSE).

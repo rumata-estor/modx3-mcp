@@ -11,7 +11,7 @@ It is written so that an experienced developer can quickly understand the projec
 For a normal installation, the published release and MCP client configuration are usually enough. Development, server-side changes, security settings, production upgrades, and unusual failures require more technical experience. If, after reading the relevant section, you still cannot clearly explain what will change and how you will verify it, do not experiment on a live site. Use a test environment or involve someone with the right experience.
 
 
-MODX MCP 1.2.8 is designed for **MODX Revolution 2.8.x and 3.x** from one shared source tree. The two MODX generations differ in PHP class names, namespaces, core bootstrap, manager internals and processor routing, so platform-specific behavior must go through the platform adapters and release overlays rather than be copied between versions mechanically.
+MODX MCP 1.2.9 is designed for **MODX Revolution 2.8.x and 3.x** from one shared source tree. The two MODX generations differ in PHP class names, namespaces, core bootstrap, manager internals and processor routing, so platform-specific behavior must go through the platform adapters and release overlays rather than be copied between versions mechanically.
 
 > **The main rule of the project: do not give AI the widest possible access. Give it the correct, limited, and verifiable access to MODX objects.**
 
@@ -57,7 +57,7 @@ The basic setup is:
 5. Start with read-only operations.
 6. Enable write or dangerous operations only when they are actually needed.
 
-For production use, pin the latest published stable release. The current stable tag is `v1.2.8`; pin `v1.2.8` rather than `main`.
+For production use, pin the latest published stable release. The current stable tag is `v1.2.9`; pin `v1.2.9` rather than `main`.
 
 Example MCP client configuration:
 
@@ -68,7 +68,7 @@ Example MCP client configuration:
       "command": "npx",
       "args": [
         "-y",
-        "github:rumata-estor/modx3-mcp#v1.2.8"
+        "github:rumata-estor/modx3-mcp#v1.2.9"
       ],
       "env": {
         "MODX_MCP_SITE_URL": "https://example.com/assets/components/modxmcp/api.php",
@@ -193,7 +193,7 @@ For example, the tool `modx_example_action` normally maps to the server action `
 
 An automated test checks that the Node.js tools and PHP server actions do not drift apart.
 
-Version 1.2.8 exposes **198 public MCP client tools and 199 server actions** (including the internal `get_capabilities` action). These are registered in the shared modular Runtime and platform adapters.
+Version 1.2.9 exposes **198 public MCP client tools and 199 server actions** (including the internal `get_capabilities` action). These are registered in the shared modular Runtime and platform adapters.
 
 ### Project version
 
@@ -219,7 +219,7 @@ If you add a setting, add it to both installation methods.
 
 ## 5. Platform architecture: MODX 2 and MODX 3
 
-Version 1.2.8 continues to use one shared modular Runtime for MODX Revolution 2.8.x and 3.x.
+Version 1.2.9 continues to use one shared modular Runtime for MODX Revolution 2.8.x and 3.x.
 
 The shared Tool classes must not depend directly on one MODX major version. Platform differences are isolated behind `PlatformInterface` and the release/bootstrap boundary:
 
@@ -507,11 +507,11 @@ One source version produces two transport packages.
 
 Prepare a staging tree for the target platform, then run its builder on a MODX installation of the same major version.
 
-Expected 1.2.8 artifacts:
+Expected 1.2.9 artifacts:
 
 ```text
-MODX 2.8.x: modx2mcp-1.2.8.transport.zip
-MODX 3.x:   modx3mcp-1.2.8.transport.zip
+MODX 2.8.x: modx2mcp-1.2.9-pl.transport.zip
+MODX 3.x:   modx3mcp-1.2.9-pl.transport.zip
 ```
 
 Example for MODX 3:
@@ -524,7 +524,7 @@ MODX_CONFIG_CORE=/full/path/to/config.core.php php _build/build.transport.php
 
 Use `--platform modx2` and a MODX 2.8.x build installation for the MODX 2 artifact.
 
-For an existing MODX 2 installation that still uses the legacy `modxmcp` package identity, use a clean replacement rather than a side-by-side install: fully uninstall `modxmcp`, then install `modx2mcp-1.2.8.transport.zip`. Recheck settings and the API token afterwards because the legacy uninstall removes `modxmcp.*` configuration records.
+For an existing MODX 2 installation that still uses the legacy `modxmcp` package identity, use a clean replacement rather than a side-by-side install: fully uninstall `modxmcp`, then install `modx2mcp-1.2.9-pl.transport.zip`. Recheck settings and the API token afterwards because the legacy uninstall removes `modxmcp.*` configuration records.
 
 Do not build one platform's package on the other MODX major version. The transport requirements intentionally reject that mismatch.
 
@@ -623,7 +623,7 @@ MODX_CONFIG_CORE=/full/path/to/config.core.php bash _build/release.smoke.sh
 
 MODX 2 uses the same process with `--platform modx2` and the MODX 2 release overlay/smoke runner.
 
-For 1.2.7 the [isolated GitHub build matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674) validated transport ZIPs on MODX 2.8.9 (PHP 7.4 and 8.2) and MODX 3.2.4 (PHP 8.2), including upgrade from 1.2.3, token preservation and CAS v2 consistency. This does **not** assert that every historical full smoke suite was rerun for 1.2.7.
+For 1.2.8 the [isolated GitHub build matrix](https://github.com/rumata-estor/modx3-mcp/actions/runs/44759645674) validated transport ZIPs on MODX 2.8.9 (PHP 7.4 and 8.2) and MODX 3.2.4 (PHP 8.2), including upgrade from 1.2.3, token preservation and CAS v2 consistency. This does **not** assert that every historical full smoke suite was rerun for 1.2.8.
 
 A release is ready only when the required static checks pass and each platform artifact has completed its dedicated live smoke. For 1.2.0, MODX 2.8.9-pl and MODX 3.2.4-pl completed transport release-smoke and the current 81-action read parity; MODX 3 additionally completed the full 14-suite live regression. The MODX 2 positive MIGX lifecycle is skipped when MIGX is absent, while the same 3/3 lifecycle is verified on MODX 3.
 
@@ -654,7 +654,7 @@ The Node.js side compares its own version with the site API version and warns if
 On production, use a fixed release:
 
 ```text
-github:rumata-estor/modx3-mcp#v1.2.8
+github:rumata-estor/modx3-mcp#v1.2.9
 ```
 
 instead of a development branch.
@@ -779,4 +779,4 @@ and makes an all-or-nothing transactional update. siteState now advertises
 precondition_version=2. Existing v1 clients remain compatible, but Runtime
 must refuse TV CAS until a server advertising v2 is installed.
 
-Transactional resource-TV CAS v2 was included in earlier stable packages; version 1.2.7 also fixes consistent CAS v2 capability reporting across the modular and adapter endpoints. The proposed raw-value comparison and TV read optimization remain **unmerged** in [closed, unmerged PR #46](https://github.com/rumata-estor/modx3-mcp/pull/46), originating from [PR #40](https://github.com/rumata-estor/modx3-mcp/pull/40). These changes require separate MODX 2/3 integration verification before any future release.
+Transactional resource-TV CAS v2 was included in earlier stable packages; version 1.2.8 also fixes consistent CAS v2 capability reporting across the modular and adapter endpoints. The proposed raw-value comparison and TV read optimization remain **unmerged** in [closed, unmerged PR #46](https://github.com/rumata-estor/modx3-mcp/pull/46), originating from [PR #40](https://github.com/rumata-estor/modx3-mcp/pull/40). These changes require separate MODX 2/3 integration verification before any future release.

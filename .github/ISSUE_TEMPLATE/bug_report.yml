@@ -12,14 +12,14 @@ body:
     id: component
     attributes:
       label: MODX MCP component version / Версия компонента
-      placeholder: "1.2.7-pl"
+      placeholder: "1.2.9-pl"
     validations:
       required: true
   - type: input
     id: client
     attributes:
       label: MCP client version and host / Версия клиента и MCP-хост
-      placeholder: "1.2.7, Node.js, MCP host"
+      placeholder: "1.2.9, Node.js, MCP host"
     validations:
       required: true
   - type: input

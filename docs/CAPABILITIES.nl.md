@@ -1,12 +1,12 @@
 # MODX MCP — mogelijkheden en toolcatalogus
 
-> Stabiele versie: [1.2.8](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.8).
+> Stabiele versie: [1.2.9](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.9).
 
 [English](CAPABILITIES.md) · [Русский](CAPABILITIES.ru.md) · [Español](CAPABILITIES.es.md) · [Deutsch](CAPABILITIES.de.md) · [Français](CAPABILITIES.fr.md) · [Українська](CAPABILITIES.uk.md) · [Қазақша](CAPABILITIES.kk.md) · [Nederlands](CAPABILITIES.nl.md) · [Polski](CAPABILITIES.pl.md)
 
 [Installatie](INSTALL.nl.md) · [API-referentie](API.nl.md)
 
-**MODX MCP 1.2.8 · 198 openbare MCP-tools · 19 functionele groepen · MODX Revolution 2.8.x / 3.x**
+**MODX MCP 1.2.9 · 198 openbare MCP-tools · 19 functionele groepen · MODX Revolution 2.8.x / 3.x**
 
 MODX MCP biedt een MCP-compatibele AI-client benoemde handelingen voor MODX-objecten zonder dat elke taak als ruwe SQL of een bestandssysteemcommando moet worden beschreven. Het ondersteunt het bekijken van sites, het wijzigen van inhoud en code, TV-velden, pakketten, toegangsbeheer en geselecteerde uitbreidingen.
 

@@ -2,7 +2,7 @@
 
 # Build architecture
 
-## Release 1.2.8
+## Release 1.2.8 (historical)
 
 The 1.2.8 security and stability release retains the MODX2MCP / MODX3MCP identities and the same 199-action contract (198 public tools). Nine fixes passed regression testing. Transport installation and upgrade were verified on disposable MODX installations.
 
