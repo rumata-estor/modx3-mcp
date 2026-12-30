@@ -3979,7 +3979,10 @@ class modxMCP {
     }
 
     private function getSystemSetting(array $data) {
-        $setting = $this->resolveSystemSetting($data);
+        if (!isset($data['key']) || !is_string($data['key']) || trim($data['key']) === '') {
+            throw new ModxMCPClientException('get_system_setting: key is required.');
+        }
+        $setting = $this->modx->getObject(\MODX\Revolution\modSystemSetting::class, array('key' => $data['key']));
         if (!$setting) {
             throw new ModxMCPClientException('System setting not found.');
         }
