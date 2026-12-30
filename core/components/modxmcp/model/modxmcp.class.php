@@ -48,6 +48,21 @@ class modxMCP {
         }
     }
 
+    private function deleteCategorySafely(array $data) {
+        if (!class_exists('\ModxMcp\Tools\CategorySupport')
+            || !class_exists('\ModxMcp\Core\Context')
+            || !class_exists('\ModxMcp\Platform\PlatformFactory')
+            || !class_exists('\ModxMcp\Tools\StateSupport')) {
+            throw new ModxMCPClientException('Category operations require the shared runtime. Repair the component installation.');
+        }
+        $context = new \ModxMcp\Core\Context(
+            $this->modx, \ModxMcp\Platform\PlatformFactory::detect($this->modx), $this
+        );
+        return \ModxMcp\Tools\StateSupport::withMutationLock($context, function () use ($context, $data) {
+            return \ModxMcp\Tools\CategorySupport::delete($context, $data);
+        });
+    }
+
     /**
      * Resolve the MODX account used for processor execution.
      *
@@ -181,6 +196,10 @@ class modxMCP {
         // backs listSupportedActions(), the acl/context/workspace processor maps and the
         // capability enforcement. Element actions (and any unknown action) fall through to
         // the element-type path below.
+        if ($action === 'delete_category') {
+            return $this->deleteCategorySafely($data);
+        }
+
         $spec = $this->resolveActionSpec($action);
         if ($spec !== null && empty($spec['element'])) {
             return $this->invokeActionSpec($action, $data, $spec);
@@ -359,6 +378,10 @@ class modxMCP {
                 
             case 'delete_element':
                 if (empty($data['id'])) throw new ModxMCPClientException("{$elementType} not found by name or ID is missing.");
+
+                if ($elementType === 'category') {
+                    return $this->deleteCategorySafely($data);
+                }
 
                 // Safety preview: dry_run reports what would be deleted + where it's still used,
                 // WITHOUT deleting. Run this before a real delete.

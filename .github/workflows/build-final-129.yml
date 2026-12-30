@@ -1,0 +1,229 @@
+name: Build final MODX MCP 1.2.9 transports
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/1.2.9-finalize']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Transport ${{ matrix.platform }} / PHP ${{ matrix.php_version }} / ${{ matrix.mode }} / prior suffix [${{ matrix.prior_release }}]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: modx2, modx_version: '2.8.10', php_version: '7.4', mode: upgrade, prior_release: '', signature: 'modx2mcp-1.2.9-pl'}
+          - {platform: modx2, modx_version: '2.8.10', php_version: '8.2', mode: fresh, prior_release: '', signature: 'modx2mcp-1.2.9-pl'}
+          - {platform: modx2, modx_version: '2.8.10', php_version: '8.2', mode: upgrade, prior_release: '', signature: 'modx2mcp-1.2.9-pl'}
+          - {platform: modx2, modx_version: '2.8.10', php_version: '8.2', mode: upgrade, prior_release: 'pl', signature: 'modx2mcp-1.2.9-pl'}
+          - {platform: modx3, modx_version: '3.2.5', php_version: '8.2', mode: fresh, prior_release: '', signature: 'modx3mcp-1.2.9-pl'}
+          - {platform: modx3, modx_version: '3.2.5', php_version: '8.2', mode: upgrade, prior_release: '', signature: 'modx3mcp-1.2.9-pl'}
+          - {platform: modx3, modx_version: '3.2.5', php_version: '8.2', mode: upgrade, prior_release: 'pl', signature: 'modx3mcp-1.2.9-pl'}
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-throwaway-only-root
+          MARIADB_DATABASE: modx_build
+          MARIADB_USER: modx_ci
+          MARIADB_PASSWORD: ci-throwaway-only-user
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php_version }}
+          extensions: mysqli, pdo_mysql, zip, gd, intl, mbstring, xml
+          coverage: none
+      - name: Validate and stage release source
+        run: |
+          set -euo pipefail
+          python3 _build/test.release-staging.py
+          python3 _build/test.capabilities-cas-metadata.py
+          python3 _build/prepare-release.py --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/modxmcp-stage"
+          grep -Fq "define('PKG_VERSION', '1.2.9');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
+          grep -Fq "define('PKG_RELEASE', 'pl');" "$RUNNER_TEMP/modxmcp-stage/_build/build.config.php"
+      - name: Install official MODX on disposable CI database
+        env:
+          MODX_VERSION: ${{ matrix.modx_version }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://modx.s3.amazonaws.com/releases/${MODX_VERSION}/modx-${MODX_VERSION}-pl.zip" \
+            -o "$RUNNER_TEMP/modx.zip"
+          mkdir -p "$RUNNER_TEMP/modx-extract" "$RUNNER_TEMP/modx-site"
+          unzip -q "$RUNNER_TEMP/modx.zip" -d "$RUNNER_TEMP/modx-extract"
+          found="$(find "$RUNNER_TEMP/modx-extract" -type f -path '*/setup/index.php' -print -quit)"
+          if [ -z "$found" ]; then echo 'MODX setup missing'; exit 1; fi
+          root="$(dirname "$(dirname "$found")")"
+          cp -a "$root"/. "$RUNNER_TEMP/modx-site/"
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import xml.etree.ElementTree as E
+          site=pathlib.Path(os.environ['RUNNER_TEMP'])/'modx-site'
+          values={
+             'database_type':'mysql','database_server':'127.0.0.1:3306',
+             'database':'modx_build','database_user':'modx_ci',
+             'database_password':'ci-throwaway-only-user',
+             'database_connection_charset':'utf8mb4',
+             'database_charset':'utf8mb4','database_collation':'utf8mb4_unicode_ci',
+             'table_prefix':'modx_', 'inplace':'1', 'unpacked':'0',
+             'language':'en','cmsadmin':'testadmin',
+             'cmspassword':'ci-throwaway-admin-only',
+             'cmsadminemail':'ci@example.invalid',
+             'remove_setup_directory':'0','http_host':'localhost',
+             'context_web_path':str(site)+'/', 'context_web_url':'/',
+             'core_path':str(site/'core')+'/',
+             'context_mgr_path':str(site/'manager')+'/',
+             'context_mgr_url':'/manager/',
+             'context_connectors_path':str(site/'connectors')+'/',
+             'context_connectors_url':'/connectors/',
+             'assets_path':str(site/'assets')+'/', 'assets_url':'/assets/',
+          }
+          parent=E.Element('modx')
+          for key,value in values.items():E.SubElement(parent,key).text=value
+          E.ElementTree(parent).write(site/'setup/config.xml',encoding='utf-8',xml_declaration=True)
+          PY
+          (cd "$RUNNER_TEMP/modx-site/setup" && php ./index.php --installmode=new)
+          test -f "$RUNNER_TEMP/modx-site/config.core.php"
+          test -f "$RUNNER_TEMP/modx-site/core/config/config.inc.php"
+      - name: Install historical 1.2.8 on disposable MODX
+        if: matrix.mode == 'upgrade'
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+          PRIOR_RELEASE: ${{ matrix.prior_release }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/modxmcp-v128"
+          git archive v1.2.8 | tar -x -C "$RUNNER_TEMP/modxmcp-v128"
+          python3 "$RUNNER_TEMP/modxmcp-v128/_build/prepare-release.py" \
+            --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/modxmcp-v128-stage"
+          prior_stage="$RUNNER_TEMP/modxmcp-v128-stage"
+          python3 - "$prior_stage" "$PRIOR_RELEASE" <<'PYFIX'
+          import sys
+          from pathlib import Path
+          p=Path(sys.argv[1])/'_build/build.config.php'
+          s=p.read_text()
+          s=s.replace("define('PKG_RELEASE', '');", "define('PKG_RELEASE', '"+sys.argv[2]+"');")
+          p.write_text(s)
+          PYFIX
+          prior_signature="${BUILD_PLATFORM}mcp-1.2.8${PRIOR_RELEASE:+-$PRIOR_RELEASE}"
+          export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
+          export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/rumata-estor/modx3-mcp/releases/download/v1.2.8/$prior_signature.transport.zip" \
+            -o "$RUNNER_TEMP/modx-site/core/packages/$prior_signature.transport.zip"
+          unzip -t "$RUNNER_TEMP/modx-site/core/packages/$prior_signature.transport.zip" | tail -2
+          php "$prior_stage/_build/install.transport.php" --signature="$prior_signature"
+          php -r '$db=new PDO("mysql:host=127.0.0.1;dbname=modx_build;charset=utf8mb4","modx_ci","ci-throwaway-only-user");$s=$db->prepare("SELECT value FROM modx_system_settings WHERE `key`=?");$s->execute(["modxmcp.api_token"]);$v=$s->fetchColumn();if(!is_string($v)||strlen($v)!==64)exit(3);file_put_contents(getenv("RUNNER_TEMP")."/original-token-sha256",hash("sha256",$v));'
+          echo "HISTORIC_MODXMCP_128_INSTALLED $prior_signature"
+      - name: Build real 1.2.9 transport ZIP on disposable MODX
+        env:
+          EXPECTED_SIGNATURE: ${{ matrix.signature }}
+        run: |
+          set -euo pipefail
+          export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
+          export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          php "$RUNNER_TEMP/modxmcp-stage/_build/build.transport.php"
+          zip="$RUNNER_TEMP/modx-site/core/packages/$EXPECTED_SIGNATURE.transport.zip"
+          test -s "$zip"
+          unzip -t "$zip" | tail -3
+          mkdir -p "$RUNNER_TEMP/artifacts"
+          cp "$zip" "$RUNNER_TEMP/artifacts/"
+          (cd "$RUNNER_TEMP/artifacts" && sha256sum *.zip > SHA256SUMS && cat SHA256SUMS)
+      - name: Install candidate and verify CAS and preserved token
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+          MODE: ${{ matrix.mode }}
+          EXPECTED_SIGNATURE: ${{ matrix.signature }}
+        run: |
+          set -euo pipefail
+          export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
+          export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          php -r '
+          require getenv("MODX_CONFIG_CORE");
+          if (getenv("BUILD_PLATFORM")==="modx3") {
+            require MODX_CORE_PATH."vendor/autoload.php";
+            $m=\MODX\Revolution\modX::getInstance();
+            $class=\MODX\Revolution\Transport\modTransportPackage::class;
+          } else {
+            require MODX_CORE_PATH."model/modx/modx.class.php";
+            $m=new modX();
+            $class="transport.modTransportPackage";
+          }
+          $m->initialize("mgr");
+          $action=getenv("BUILD_PLATFORM")==="modx3" ? \MODX\Revolution\Processors\Workspace\Packages\ScanLocal::class : "workspace/packages/scanlocal";
+          $admin=$m->getObject(getenv("BUILD_PLATFORM")==="modx3" ? \MODX\Revolution\modUser::class : "modUser",array("username"=>"testadmin"));
+          if (!$admin || !$admin->get("sudo")) throw new Exception("Disposable CI administrator missing");
+          $m->user=$admin;
+          $res=$m->runProcessor($action,array("workspace"=>1));
+          if (!$res || $res->isError()) throw new Exception("Native scanlocal failed: ".($res?$res->getMessage():"no response"));
+          $p=$m->getObject($class,array("signature"=>getenv("EXPECTED_SIGNATURE")));
+          if (!$p || strtolower($p->get("package_name"))!==getenv("BUILD_PLATFORM")."mcp" || (int)$p->get("version_major")!==1 || (int)$p->get("version_minor")!==2 || (int)$p->get("version_patch")!==9 || $p->get("release")!=="pl") throw new Exception("Native package identity/version mismatch");
+          echo "NATIVE_SCAN_PL_OK ".$p->get("signature")."\n";
+          '
+          php "$RUNNER_TEMP/modxmcp-stage/_build/install.transport.php" --signature="$EXPECTED_SIGNATURE"
+          if [ "$MODE" = upgrade ]; then
+            php -r '$db=new PDO("mysql:host=127.0.0.1;dbname=modx_build;charset=utf8mb4","modx_ci","ci-throwaway-only-user");$s=$db->prepare("SELECT value FROM modx_system_settings WHERE `key`=?");$s->execute(["modxmcp.api_token"]);$v=$s->fetchColumn();if(!is_string($v)||!hash_equals(trim(file_get_contents(getenv("RUNNER_TEMP")."/original-token-sha256")),hash("sha256",$v)))exit(4);echo "TOKEN_PRESERVED\n";'
+          fi
+          BUILD_PLATFORM='${{ matrix.platform }}' php -r '
+          require getenv("MODX_CONFIG_CORE");
+          if (getenv("BUILD_PLATFORM")==="modx3") {
+            require MODX_CORE_PATH."vendor/autoload.php";
+            $m=\MODX\Revolution\modX::getInstance();
+          } else {
+            require MODX_CORE_PATH."model/modx/modx.class.php";
+            $m=new modX();
+          }
+          $m->initialize("mgr");
+          require_once MODX_CORE_PATH."components/modxmcp/model/modxmcp.class.php";
+          if (modxMCP::VERSION!=="1.2.9")throw new Exception("Wrong installed connector version");
+          $api=new modxMCP($m);$state=$api->getSiteState();$cap=$api->getCapabilities();
+          if (!$state["atomic_preconditions"] || $state["precondition_version"]!==2 || $cap["features"]["precondition_version"]!==2)
+            throw new Exception("CAS v2 mismatch in installed transport");
+          echo "INSTALLED_CAS_V2_CONSISTENCY_OK\n";
+          '
+          echo "MODXMCP_129_INSTALL_PASS ${{ matrix.platform }} PHP ${{ matrix.php_version }} mode=$MODE"
+      - name: Verify installed Property Sets
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+          VARIANT: candidate
+          MODXMCP_DISPOSABLE_CI: '1'
+        run: |
+          set -euo pipefail
+          export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
+          export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          cmp "$RUNNER_TEMP/modxmcp-stage/core/components/modxmcp/src/Tools/PropertySetValidation.php" "$RUNNER_TEMP/modx-site/core/components/modxmcp/src/Tools/PropertySetValidation.php"
+          php _build/test.ci-propertyset-compatibility-128.php
+      - name: Verify installed category lifecycle and TV regression
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+          MODXMCP_DISPOSABLE_CI: '1'
+          ELEMENT_TYPE: category
+        run: |
+          set -euo pipefail
+          export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
+          export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
+          test "$MODX_CONFIG_CORE" = "$RUNNER_TEMP/modx-site/config.core.php"
+          php _build/test.live-element-mutations.php
+          php _build/test.ci-tv-source-238.php
+      - uses: actions/upload-artifact@v4
+        if: matrix.php_version == '8.2' && matrix.mode == 'upgrade' && matrix.prior_release == ''
+        with:
+          name: ${{ matrix.platform }}mcp-1.2.9-pl-FINAL
+          path: |
+            ${{ runner.temp }}/artifacts/${{ matrix.signature }}.transport.zip
+            ${{ runner.temp }}/artifacts/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30

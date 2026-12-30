@@ -297,7 +297,7 @@ function element_lifecycle($modx, $mcp, $type, $name)
         $mcp,
         'delete_element',
         $type,
-        array('type' => $type, 'id' => $id)
+        array('type' => $type, 'id' => $id, 'dry_run' => false)
     );
     if (!$delete['ok']) {
         throw new Exception("delete {$type} failed: " . $delete['error']);
