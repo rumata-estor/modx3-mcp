@@ -10,7 +10,7 @@ class MediaSourceFilesTool implements ToolInterface
 
     public function execute($context, array $data)
     {
-        $source = MediaSourceSupport::resolve($context, $data);
+        $source = MediaSourceSupport::resolve($context, MediaSourceSupport::fileReadSelector($data));
         if (!$source) {
             throw new \ModxMCPClientException('Media source not found.');
         }

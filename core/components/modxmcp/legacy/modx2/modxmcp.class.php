@@ -3984,7 +3984,8 @@ class modxMCP {
     }
 
     private function listMediaSourceFiles(array $data) {
-        $source = $this->resolveMediaSource($data);
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceSupport.php';
+        $source = $this->resolveMediaSource(\ModxMcp\Tools\MediaSourceSupport::fileReadSelector($data));
         if (!$source) {
             throw new ModxMCPClientException('Media source not found.');
         }
@@ -4029,7 +4030,8 @@ class modxMCP {
     }
 
     private function readMediaSourceFile(array $data) {
-        $source = $this->resolveMediaSource($data);
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/MediaSourceSupport.php';
+        $source = $this->resolveMediaSource(\ModxMcp\Tools\MediaSourceSupport::fileReadSelector($data));
         if (!$source) {
             throw new ModxMCPClientException('Media source not found.');
         }
