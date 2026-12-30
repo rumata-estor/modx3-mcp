@@ -247,8 +247,8 @@ Envíe solicitudes `POST` con JSON y `X-MCP-Token` mediante HTTPS. `api.php` no 
 
 | Herramienta | Descripción traducida | Tipo de operación |
 | --- | --- | --- |
-| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Enumera los ajustes de ClientConfig, incluidos los valores específicos de cada contexto. | Modifica el sitio |
-| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Obtiene un ajuste de ClientConfig por id o clave. | Modifica el sitio |
+| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Enumera los ajustes de ClientConfig, incluidos los valores específicos de cada contexto. | Lectura |
+| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Obtiene un ajuste de ClientConfig por id o clave. | Lectura |
 | [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Crea un ajuste de ClientConfig. | Modifica el sitio |
 | [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Actualiza un ajuste de ClientConfig por id o clave. | Modifica el sitio |
 | [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Elimina un ajuste de ClientConfig por id o clave. | Modifica el sitio |

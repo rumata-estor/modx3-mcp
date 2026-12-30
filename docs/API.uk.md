@@ -247,8 +247,8 @@ X-MCP-Token: <private token>
 
 | Інструмент | Перекладений опис | Вплив |
 | --- | --- | --- |
-| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Перелічує налаштування ClientConfig, включно зі значеннями для окремих контекстів. | Змінює сайт |
-| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Отримує налаштування ClientConfig за id або key. | Змінює сайт |
+| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Перелічує налаштування ClientConfig, включно зі значеннями для окремих контекстів. | Читання |
+| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Отримує налаштування ClientConfig за id або key. | Читання |
 | [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Створює налаштування ClientConfig. | Змінює сайт |
 | [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Оновлює налаштування ClientConfig за id або key. | Змінює сайт |
 | [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Видаляє налаштування ClientConfig за id або key. | Змінює сайт |

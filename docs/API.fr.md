@@ -247,8 +247,8 @@ Envoyez un `POST` JSON avec `X-MCP-Token` via HTTPS. `api.php` n’est pas un po
 
 | Outil | Description traduite | Impact |
 | --- | --- | --- |
-| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Liste les paramètres ClientConfig, y compris les valeurs propres aux contextes. | Modifie le site |
-| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Récupère un paramètre ClientConfig par id ou clé. | Modifie le site |
+| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Liste les paramètres ClientConfig, y compris les valeurs propres aux contextes. | Lecture |
+| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Récupère un paramètre ClientConfig par id ou clé. | Lecture |
 | [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Crée un paramètre ClientConfig. | Modifie le site |
 | [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Met à jour un paramètre ClientConfig par id ou clé. | Modifie le site |
 | [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Supprime un paramètre ClientConfig par id ou clé. | Modifie le site |

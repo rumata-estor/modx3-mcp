@@ -247,8 +247,8 @@ Wysyłaj JSON metodą `POST` z `X-MCP-Token` przez HTTPS. `api.php` nie jest pun
 
 | Narzędzie | Przetłumaczony opis | Wpływ |
 | --- | --- | --- |
-| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Wyświetla ustawienia ClientConfig, w tym wartości właściwe dla poszczególnych kontekstów. | Zmienia witrynę |
-| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Pobiera ustawienie ClientConfig według id lub klucza. | Zmienia witrynę |
+| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Wyświetla ustawienia ClientConfig, w tym wartości właściwe dla poszczególnych kontekstów. | Odczyt |
+| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Pobiera ustawienie ClientConfig według id lub klucza. | Odczyt |
 | [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Tworzy ustawienie ClientConfig. | Zmienia witrynę |
 | [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Aktualizuje ustawienie ClientConfig według id lub klucza. | Zmienia witrynę |
 | [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Usuwa ustawienie ClientConfig według id lub klucza. | Zmienia witrynę |
