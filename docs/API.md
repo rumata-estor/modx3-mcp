@@ -1701,6 +1701,8 @@ Remove a resource-group access ACL entry by id.
 
 List ClientConfig settings including context-specific values.
 
+**Operation type:** Read.
+
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
 | `query` | string | no | — |
@@ -1708,6 +1710,8 @@ List ClientConfig settings including context-specific values.
 ### `modx_clientconfig_get_setting`
 
 Get a ClientConfig setting by id or key.
+
+**Operation type:** Read.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |

@@ -247,8 +247,8 @@ JSON POST сұрауларын HTTPS арқылы `X-MCP-Token` тақырыбы
 
 | Құрал | Аударылған сипаттама | Әсері |
 | --- | --- | --- |
-| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | ClientConfig баптауларын, соның ішінде контекстке тән мәндерді тізімдеу. | Сайтты өзгертеді |
-| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | ClientConfig баптауын id немесе кілті бойынша алу. | Сайтты өзгертеді |
+| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | ClientConfig баптауларын, соның ішінде контекстке тән мәндерді тізімдеу. | Оқу |
+| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | ClientConfig баптауын id немесе кілті бойынша алу. | Оқу |
 | [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | ClientConfig баптауын жасау. | Сайтты өзгертеді |
 | [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | ClientConfig баптауын id немесе кілті бойынша жаңарту. | Сайтты өзгертеді |
 | [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | ClientConfig баптауын id немесе кілті бойынша жою. | Сайтты өзгертеді |

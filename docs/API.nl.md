@@ -247,8 +247,8 @@ Stuur JSON via `POST` met de header `X-MCP-Token` over HTTPS. `api.php` is geen 
 
 | Tool | Vertaald doel | Impact |
 | --- | --- | --- |
-| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Geef ClientConfig-instellingen weer, inclusief contextspecifieke waarden. | Wijzigt de site |
-| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Haal een ClientConfig-instelling op via id of key. | Wijzigt de site |
+| [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Geef ClientConfig-instellingen weer, inclusief contextspecifieke waarden. | Lezen |
+| [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Haal een ClientConfig-instelling op via id of key. | Lezen |
 | [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Maak een ClientConfig-instelling. | Wijzigt de site |
 | [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Werk een ClientConfig-instelling bij via id of key. | Wijzigt de site |
 | [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Verwijder een ClientConfig-instelling via id of key. | Wijzigt de site |
