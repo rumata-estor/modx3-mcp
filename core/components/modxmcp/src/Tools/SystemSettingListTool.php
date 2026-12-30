@@ -41,7 +41,7 @@ class SystemSettingListTool implements ToolInterface
                 $query->where(array('key:LIKE' => '%' . trim($data['query']) . '%'));
             }
         }
-        $query->sortby('key', 'ASC');
+        $query->sortby('`key`', 'ASC');
         if (isset($data['limit']) || isset($data['start'])) {
             $limit = isset($data['limit']) ? max(1, min((int)$data['limit'], 500)) : 100;
             $start = isset($data['start']) ? max(0, (int)$data['start']) : 0;

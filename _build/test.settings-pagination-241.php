@@ -19,7 +19,7 @@ $m=new Modx241();
 check241(Tool::collection($m,'setting',array('area'=>'core'))===array('area'=>'core'));
 $q=Tool::collection($m,'setting',array('namespace'=>'core','query'=>'site','limit'=>2,'start'=>4));
 check241($q->where===array(array('namespace'=>'core'),array('key:LIKE'=>'%site%')));
-check241($q->sort===array('key','ASC')&&$q->page===array(2,4));
+check241($q->sort===array('`key`','ASC')&&$q->page===array(2,4));
 check241(Tool::collection($m,'setting',array('start'=>3))->page===array(100,3));
 check241(Tool::collection($m,'setting',array('limit'=>900,'start'=>-2))->page===array(500,0));
 check241(Tool::collection($m,'setting',array('query'=>'site'))->page===null);
