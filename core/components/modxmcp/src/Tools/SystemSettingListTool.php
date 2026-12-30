@@ -16,15 +16,38 @@ class SystemSettingListTool implements ToolInterface
     {
         $modx = $context->modx();
         $class = $context->platform()->className('system_setting');
-        $criteria = array();
-        if (!empty($data['namespace'])) { $criteria['namespace'] = $data['namespace']; }
-        if (!empty($data['area'])) { $criteria['area'] = $data['area']; }
-
         $result = array();
-        foreach ($modx->getCollection($class, $criteria) as $setting) {
+        foreach (self::collection($modx, $class, $data) as $setting) {
             $result[] = self::normalize($setting);
         }
         return $result;
+    }
+
+    public static function collection($modx, $class, array $data)
+    {
+        $criteria = array();
+        if (!empty($data['namespace'])) { $criteria['namespace'] = $data['namespace']; }
+        if (!empty($data['area'])) { $criteria['area'] = $data['area']; }
+        if (!isset($data['query']) && !isset($data['limit']) && !isset($data['start'])) {
+            return $modx->getCollection($class, $criteria);
+        }
+        $query = $modx->newQuery($class);
+        if ($criteria) { $query->where($criteria); }
+        if (isset($data['query'])) {
+            if (!is_string($data['query'])) {
+                throw new \ModxMCPClientException('list_system_settings: query must be a string.');
+            }
+            if (trim($data['query']) !== '') {
+                $query->where(array('key:LIKE' => '%' . trim($data['query']) . '%'));
+            }
+        }
+        $query->sortby('`key`', 'ASC');
+        if (isset($data['limit']) || isset($data['start'])) {
+            $limit = isset($data['limit']) ? max(1, min((int)$data['limit'], 500)) : 100;
+            $start = isset($data['start']) ? max(0, (int)$data['start']) : 0;
+            $query->limit($limit, $start);
+        }
+        return $modx->getCollection($class, $query);
     }
 
     public static function normalize($setting)

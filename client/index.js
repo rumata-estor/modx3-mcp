@@ -1091,6 +1091,9 @@ const toolDefinitions = [
       properties: {
         namespace: { type: "string" },
         area: { type: "string" },
+        query: { type: "string", description: "Search setting keys using SQL LIKE substring matching." },
+        limit: { type: "integer", minimum: 1, maximum: 500, description: "Page size; omitted without start returns all matching settings." },
+        start: { type: "integer", minimum: 0, description: "Offset; defaults to 0. If supplied without limit, page size is 100." },
       },
     },
   },

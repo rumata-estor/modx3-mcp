@@ -3869,15 +3869,9 @@ class modxMCP {
     }
 
     private function listSystemSettings(array $data =[]) {
-        $criteria = [];
-        if (!empty($data['namespace'])) {
-            $criteria['namespace'] = $data['namespace'];
-        }
-        if (!empty($data['area'])) {
-            $criteria['area'] = $data['area'];
-        }
-
-        $settings = $this->modx->getCollection('modSystemSetting', $criteria);
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/ToolInterface.php';
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/SystemSettingListTool.php';
+        $settings = \ModxMcp\Tools\SystemSettingListTool::collection($this->modx, 'modSystemSetting', $data);
         $result = [];
         foreach ($settings as $setting) {
             $result[] = $this->normalizeSystemSetting($setting);
