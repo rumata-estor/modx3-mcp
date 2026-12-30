@@ -33,4 +33,4 @@ Complete manager dashboard and dependency graph localization in **nine languages
 
 The MCP API remains unchanged at **193 server actions / 192 public tools**. No automatic API token rotation occurs; normal upgrades preserve existing settings and token.
 
-**Support and source:** [GitHub issues](https://github.com/rumata-estor/modx3-mcp/issues) · [Release v1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4). Derived from the original [modxMCP](https://github.com/dampilov94/mcp-component) project.
+**Support and source:** [GitHub issues](https://github.com/rumata-estor/modx3-mcp/issues) · [Release v1.2.4](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4). Derived from the original modxMCP (`dampilov94/mcp-component`) project.

@@ -21,7 +21,7 @@ Las nueve correcciones superaron pruebas automatizadas y de integración en MODX
 
 ## Agradecimientos
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — por la revisión de seguridad, los hallazgos y las soluciones incorporadas en parte a esta versión.
+- **Evgeny Borisov (@AgelxNash)** — por la revisión de seguridad, los hallazgos y las soluciones incorporadas en parte a esta versión.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — autor de modxMCP original, por sus soluciones técnicas, incluida la validación de Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — por sus propuestas de arquitectura y desarrollo del proyecto.
 

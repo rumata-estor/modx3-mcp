@@ -31,7 +31,7 @@ Dziewięć poprawek dotyczy zasobów, TV, elementów statycznych, plików multim
 
 ## Podziękowania
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — za audyty bezpieczeństwa i rozwiązania techniczne wcześniejszych wydań.
+- **Evgeny Borisov (@AgelxNash)** — za audyty bezpieczeństwa i rozwiązania techniczne wcześniejszych wydań.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — autorowi oryginalnego modxMCP, za rozwiązania techniczne, w tym podejście do walidacji Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — za szczegółowe zgłoszenia błędów i propozycje uwzględnione w 1.2.9.
 

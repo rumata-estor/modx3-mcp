@@ -31,7 +31,7 @@ Die [abschließende Transportpaket-Matrix](https://github.com/rumata-estor/modx3
 
 ## Danksagung
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — für Sicherheitsprüfungen und technische Lösungen früherer Versionen.
+- **Evgeny Borisov (@AgelxNash)** — für Sicherheitsprüfungen und technische Lösungen früherer Versionen.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — Autor des ursprünglichen modxMCP, für technische Lösungen einschließlich der Property-Set-Validierung.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — für detaillierte Fehlermeldungen und Vorschläge, die in 1.2.9 berücksichtigt wurden.
 

@@ -21,7 +21,7 @@ All nine fixes passed automated and integration tests on MODX 2 and MODX 3. The 
 
 ## Acknowledgements
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — for security review, findings and proposed solutions, some of which are included in this release.
+- **Evgeny Borisov (@AgelxNash)** — for security review, findings and proposed solutions, some of which are included in this release.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — original modxMCP author, for technical solutions including the approach to Property Set validation.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — for substantive architecture and project-development proposals.
 

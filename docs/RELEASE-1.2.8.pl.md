@@ -21,7 +21,7 @@ Wszystkie dziewięć poprawek przeszło testy automatyczne i integracyjne na MOD
 
 ## Podziękowania
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — za audyt bezpieczeństwa, wykryte problemy i rozwiązania częściowo uwzględnione w wydaniu.
+- **Evgeny Borisov (@AgelxNash)** — za audyt bezpieczeństwa, wykryte problemy i rozwiązania częściowo uwzględnione w wydaniu.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — autorowi oryginalnego modxMCP, za rozwiązania techniczne, w tym podejście do walidacji Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — za merytoryczne propozycje dotyczące architektury i rozwoju projektu.
 

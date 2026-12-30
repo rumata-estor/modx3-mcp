@@ -25,7 +25,7 @@ Bij vijf upgradescenario’s vanaf 1.2.8 bleven alle 16 instellingen, inclusief 
 
 ## Dankwoord
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — voor beveiligingsreviews en technische oplossingen in eerdere releases.
+- **Evgeny Borisov (@AgelxNash)** — voor beveiligingsreviews en technische oplossingen in eerdere releases.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — auteur van de oorspronkelijke modxMCP, voor technische oplossingen waaronder Property Set-validatie.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — voor gedetailleerde bugmeldingen en voorstellen die in 1.2.9 zijn verwerkt.
 

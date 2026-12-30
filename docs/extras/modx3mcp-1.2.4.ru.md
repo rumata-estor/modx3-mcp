@@ -33,4 +33,4 @@ MODX MCP подключает ИИ-агентов к MODX Revolution 3.x чер�
 
 Состав MCP API прежний: **193 серверных действия / 192 публичных инструмента**. Автоматического перевыпуска токена нет. Обычное обновление существующего пакета сохраняет настройки и токен.
 
-**Код и поддержка:** [GitHub](https://github.com/rumata-estor/modx3-mcp) · [Релиз](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4) · [Сообщить об ошибке](https://github.com/rumata-estor/modx3-mcp/issues). Проект основан на исходном [modxMCP](https://github.com/dampilov94/mcp-component).
+**Код и поддержка:** [GitHub](https://github.com/rumata-estor/modx3-mcp) · [Релиз](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.4) · [Сообщить об ошибке](https://github.com/rumata-estor/modx3-mcp/issues). Проект основан на исходном modxMCP (`dampilov94/mcp-component`).

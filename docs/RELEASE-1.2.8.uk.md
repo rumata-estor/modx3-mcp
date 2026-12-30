@@ -21,7 +21,7 @@
 
 ## Подяки
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — за аудит безпеки, виявлені проблеми та запропоновані рішення, частина яких увійшла до випуску.
+- **Evgeny Borisov (@AgelxNash)** — за аудит безпеки, виявлені проблеми та запропоновані рішення, частина яких увійшла до випуску.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — автору оригінального modxMCP, за технічні рішення, зокрема валідацію Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — за змістовні пропозиції щодо архітектури та розвитку проєкту.
 

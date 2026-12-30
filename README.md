@@ -33,7 +33,7 @@ During candidate testing, all 16 settings, including the API token, were preserv
 
 ## Acknowledgements
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — for security reviews and technical solutions included in earlier releases.
+- **Evgeny Borisov (@AgelxNash)** — for security reviews and technical solutions included in earlier releases.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — original modxMCP author, for technical solutions including the approach to Property Set validation.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — for detailed bug reports and proposals addressed in 1.2.9.
 

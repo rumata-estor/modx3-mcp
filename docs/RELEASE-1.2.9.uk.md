@@ -31,7 +31,7 @@
 
 ## Подяки
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — за аудит безпеки й технічні рішення попередніх випусків.
+- **Evgeny Borisov (@AgelxNash)** — за аудит безпеки й технічні рішення попередніх випусків.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — автору оригінального modxMCP, за технічні рішення, зокрема валідацію Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — за докладні повідомлення про помилки та пропозиції, враховані у версії 1.2.9.
 

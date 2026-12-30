@@ -21,7 +21,7 @@ Les neuf corrections ont réussi les tests automatisés et d’intégration sur 
 
 ## Remerciements
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — pour son audit de sécurité, ses constats et ses solutions dont une partie figure dans cette version.
+- **Evgeny Borisov (@AgelxNash)** — pour son audit de sécurité, ses constats et ses solutions dont une partie figure dans cette version.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — auteur de modxMCP original, pour ses solutions techniques, notamment la validation des Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — pour ses propositions d’architecture et de développement du projet.
 

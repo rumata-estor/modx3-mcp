@@ -25,7 +25,7 @@ En cinco escenarios de actualización desde 1.2.8 se conservaron los 16 ajustes,
 
 ## Agradecimientos
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — por las revisiones de seguridad y soluciones de versiones anteriores.
+- **Evgeny Borisov (@AgelxNash)** — por las revisiones de seguridad y soluciones de versiones anteriores.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — autor de modxMCP original, por sus soluciones técnicas, incluida la validación de Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — por los informes detallados y propuestas atendidos en 1.2.9.
 

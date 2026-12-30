@@ -25,7 +25,7 @@ Les cinq scénarios de mise à jour depuis 1.2.8 ont préservé les 16 paramètr
 
 ## Remerciements
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — pour les audits de sécurité et les solutions intégrées aux versions précédentes.
+- **Evgeny Borisov (@AgelxNash)** — pour les audits de sécurité et les solutions intégrées aux versions précédentes.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — auteur de modxMCP original, pour ses solutions techniques, notamment la validation des Property Sets.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — pour ses rapports de bogues détaillés et ses propositions prises en compte dans la version 1.2.9.
 

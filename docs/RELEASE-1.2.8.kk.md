@@ -21,7 +21,7 @@
 
 ## Алғыс
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — қауіпсіздік аудиті, анықталған мәселелер және осы шығарылымға ішінара енгізілген шешімдер үшін.
+- **Evgeny Borisov (@AgelxNash)** — қауіпсіздік аудиті, анықталған мәселелер және осы шығарылымға ішінара енгізілген шешімдер үшін.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — түпнұсқа modxMCP авторына, техникалық шешімдері, соның ішінде Property Sets тексеру тәсілі үшін.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — жоба архитектурасы мен дамуына қатысты мазмұнды ұсыныстары үшін.
 

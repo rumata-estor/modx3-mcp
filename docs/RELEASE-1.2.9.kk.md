@@ -31,7 +31,7 @@
 
 ## Алғыс
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — алдыңғы шығарылымдардағы қауіпсіздік аудиті мен техникалық шешімдер үшін.
+- **Evgeny Borisov (@AgelxNash)** — алдыңғы шығарылымдардағы қауіпсіздік аудиті мен техникалық шешімдер үшін.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — түпнұсқа modxMCP авторына, техникалық шешімдері, соның ішінде Property Sets тексеру тәсілі үшін.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — 1.2.9 нұсқасында ескерілген қателер туралы егжей-тегжейлі хабарлары мен ұсыныстары үшін.
 

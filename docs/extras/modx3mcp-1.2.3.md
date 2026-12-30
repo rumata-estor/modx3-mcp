@@ -31,4 +31,4 @@ This **maintenance release** fixes broken relative links and images in the READM
 
 The transport was upgraded on an authorized **MODX 3.2.4-pl test site** from 1.2.2; all 16 existing MCP settings (including the API token) were preserved and an authenticated read-only API request succeeded. The MODX 2 variant was separately validated on MODX 2.8.9-pl.
 
-**Support and source:** [GitHub issues](https://github.com/rumata-estor/modx3-mcp/issues) · [Release v1.2.3](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.3). Derived from the original [modxMCP](https://github.com/dampilov94/mcp-component) project.
+**Support and source:** [GitHub issues](https://github.com/rumata-estor/modx3-mcp/issues) · [Release v1.2.3](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.3). Derived from the original modxMCP (`dampilov94/mcp-component`) project.

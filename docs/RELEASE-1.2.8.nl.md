@@ -21,7 +21,7 @@ Alle negen correcties hebben geautomatiseerde tests en integratietests op MODX 2
 
 ## Dankwoord
 
-- **[Evgeny Borisov (@AgelxNash)](https://github.com/AgelxNash)** — voor de beveiligingsreview, bevindingen en voorgestelde oplossingen, waarvan een deel is opgenomen.
+- **Evgeny Borisov (@AgelxNash)** — voor de beveiligingsreview, bevindingen en voorgestelde oplossingen, waarvan een deel is opgenomen.
 - **[Nikolay (@dampilov94)](https://github.com/dampilov94)** — auteur van de oorspronkelijke modxMCP, voor technische oplossingen waaronder Property Set-validatie.
 - **[Alexander (@scorpsatex)](https://github.com/scorpsatex)** — voor inhoudelijke voorstellen voor architectuur en verdere ontwikkeling.
 

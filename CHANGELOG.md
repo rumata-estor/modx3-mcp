@@ -34,7 +34,7 @@ The changes passed automated and integration tests on MODX 2 and MODX 3. miniSho
 
 The public API contract and package identities are unchanged. No new functionality has been added.
 
-Thanks to [Evgeny Borisov](https://github.com/AgelxNash), [Nikolay](https://github.com/dampilov94) and [Alexander](https://github.com/scorpsatex) for their contributions.
+Thanks to Evgeny Borisov, [Nikolay](https://github.com/dampilov94) and [Alexander](https://github.com/scorpsatex) for their contributions.
 
 ## 1.2.7 (2026-11-20)
 
@@ -169,7 +169,7 @@ Patch release fixing empty-template assignment in bulk resource operations.
 
 ## 1.0.0 (2026-09-27)
 
-The first stable release of the **MODX3 MCP** line for MODX Revolution 3.x, based on the original [**modxMCP**](https://github.com/dampilov94/mcp-component) project by [**dampilov94**](https://github.com/dampilov94).
+The first stable release of the **MODX3 MCP** line for MODX Revolution 3.x, based on the original **modxMCP** (`dampilov94/mcp-component`) project by [**dampilov94**](https://github.com/dampilov94).
 
 Version 1.0.0 is not a simple port of the original component to MODX 3. The project was substantially reworked: MODX bootstrap and routing, installation and upgrade flow, the security model, service-user handling, write operations, auditing, backups, and automated release checks were all changed. MODX 3-specific updates — namespaces, MODX/xPDO classes, processor routes, and installation paths — are listed below.
 
@@ -228,7 +228,7 @@ The migration was not done by mechanically replacing class names and paths. The 
 
 ## Original modxMCP feature history
 
-The original feature history below is kept in English from the [**modxMCP**](https://github.com/dampilov94/mcp-component) project by [**dampilov94**](https://github.com/dampilov94).
+The original feature history below is kept in English from the **modxMCP** (`dampilov94/mcp-component`) project by [**dampilov94**](https://github.com/dampilov94).
 
 This section belongs to the original project line on which MODX3 MCP is based. The original wording is preserved so that technical details and release-history phrasing are not changed by translation.
 

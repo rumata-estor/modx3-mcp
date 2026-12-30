@@ -31,4 +31,4 @@ MODX MCP подключает ИИ-агентов к MODX Revolution 3.x чер�
 
 Пакет успешно обновлён с 1.2.2 на тестовом **MODX 3.2.4-pl**; все 16 настроек, включая API-токен, сохранены, авторизованное чтение проверено. Вариант для MODX 2 проверен отдельно на MODX 2.8.9-pl.
 
-**Код и поддержка:** [GitHub](https://github.com/rumata-estor/modx3-mcp) · [Релиз](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.3) · [Сообщить об ошибке](https://github.com/rumata-estor/modx3-mcp/issues). Проект основан на исходном [modxMCP](https://github.com/dampilov94/mcp-component).
+**Код и поддержка:** [GitHub](https://github.com/rumata-estor/modx3-mcp) · [Релиз](https://github.com/rumata-estor/modx3-mcp/releases/tag/v1.2.3) · [Сообщить об ошибке](https://github.com/rumata-estor/modx3-mcp/issues). Проект основан на исходном modxMCP (`dampilov94/mcp-component`).
