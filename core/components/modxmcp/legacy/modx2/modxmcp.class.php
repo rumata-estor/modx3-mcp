@@ -284,7 +284,7 @@ class modxMCP {
 
                     if ($elementType === 'tv') $this->handleTvRelations($data['id'], $data);
                     if ($elementType === 'plugin') $this->handlePluginEvents($data['id'], $data);
-                    if ($this->shouldAutoStatic($elementType)) { $this->makeElementStatic($elementType, (int) $data['id']); }
+                    if ($this->shouldAutoStatic($elementType)) { $this->makeElementStatic($elementType, (int) $data['id'], true); }
 
                     $this->modx->cacheManager->refresh();
                     $this->logAudit('update_element', $elementType, ['id' => $data['id']]);
@@ -307,7 +307,7 @@ class modxMCP {
 
                     if ($elementType === 'tv' && !empty($newObj['id'])) $this->handleTvRelations($newObj['id'], $data);
                     if ($elementType === 'plugin' && !empty($newObj['id'])) $this->handlePluginEvents($newObj['id'], $data);
-                    if (!empty($newObj['id']) && $this->shouldAutoStatic($elementType)) { $this->makeElementStatic($elementType, (int) $newObj['id']); }
+                    if (!empty($newObj['id']) && $this->shouldAutoStatic($elementType)) { $this->makeElementStatic($elementType, (int) $newObj['id'], true); }
 
                     $this->modx->cacheManager->refresh();
                     $this->logAudit('create_element', $elementType, ['id' => isset($newObj['id']) ? $newObj['id'] : null]);
@@ -2116,14 +2116,19 @@ class modxMCP {
      * Convert one element to a static file: write its current DB content to
      * core/elements/<dir>/<slug>.<ext> and set static=1, static_file, source=1 (Filesystem).
      */
-    private function makeElementStatic($type, $id) {
+    private function makeElementStatic($type, $id, $preserveExisting = false) {
         $map = $this->staticElementMap();
         if (!isset($map[$type])) { throw new ModxMCPClientException("make_static: unsupported type '{$type}'."); }
         $m = $map[$type];
-        $el = $this->modx->getObject($m['class'], (int) $id);
+        $el = $this->modx->getObject($m['class'], (int) $id, !$preserveExisting);
         if (!$el) { throw new ModxMCPClientException("make_static: {$type} {$id} not found."); }
         $nameField = ($type === 'template') ? 'templatename' : 'name';
         $name = (string) $el->get($nameField);
+        // Native create/update owns an existing static file; auto conversion must not move it.
+        if ($preserveExisting && (bool)$el->get('static') && trim((string)$el->get('static_file')) !== '') {
+            return array('type' => $type, 'id' => (int)$id, 'name' => $name,
+                'static_file' => (string)$el->get('static_file'));
+        }
         $slug = preg_replace('/[^A-Za-z0-9._-]+/', '-', $name);
         $slug = trim($slug, '-._');
         if (strlen(preg_replace('/[^A-Za-z0-9]/', '', $slug)) < 3) { $slug = $type . '-' . $id; }

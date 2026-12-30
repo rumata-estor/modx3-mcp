@@ -105,7 +105,7 @@ class ElementUpdateTool implements ToolInterface
                     );
                 }
                 if (ElementMutationSupport::shouldAutoStatic($context, $type)) {
-                    ElementMutationSupport::makeStatic($context, $type, $id);
+                    ElementMutationSupport::makeStatic($context, $type, $id, true);
                 }
 
                 ElementMutationSupport::refreshCache($context);
