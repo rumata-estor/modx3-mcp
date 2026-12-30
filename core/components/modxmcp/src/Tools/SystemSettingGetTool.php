@@ -17,12 +17,10 @@ class SystemSettingGetTool implements ToolInterface
         $modx = $context->modx();
         $class = $context->platform()->className('system_setting');
 
-        $setting = null;
-        if (!empty($data['key'])) {
-            $setting = $modx->getObject($class, array('key' => $data['key']));
-        } elseif (!empty($data['id'])) {
-            $setting = $modx->getObject($class, array('id' => (int) $data['id']));
+        if (!isset($data['key']) || !is_string($data['key']) || trim($data['key']) === '') {
+            throw new \ModxMCPClientException('get_system_setting: key is required.');
         }
+        $setting = $modx->getObject($class, array('key' => $data['key']));
 
         if (!$setting) {
             throw new \ModxMCPClientException('System setting not found.');

@@ -59,6 +59,7 @@ jobs:
           php _build/test.resource-fields-233.php modx3
           php _build/test.media-base64-236.php
           php _build/test.media-read-source-239.php
+          php _build/test.setting-key-240.php
           php _build/test.category-management.php
           php _build/test.platform-mapping.php
           php _build/test.transport-documentation.php
