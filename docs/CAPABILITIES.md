@@ -223,7 +223,7 @@ Administer users, groups, roles, policies, and resource/context permissions.
 | `modx_list_users` | List manager/web users (modUser). | Read |
 | `modx_get_user` | Get a user by id. | Read |
 | `modx_create_user` | Create a user. Pass 'password' to set it explicitly; omit to auto-generate. Profile fields (email, fullname, phone…) are accepted alongside. | Changes site |
-| `modx_update_user` | Update a user (profile fields, active state). | Changes site |
+| `modx_update_user` | Edit an existing MODX user's email, full name or active status. Read the user first with modx_get_user, submit intended changes and verify the result. active=0 restricts login; this is not account deletion. Group membership is managed separately. | Changes site |
 | `modx_delete_user` | Delete a user by id. | Changes site |
 | `modx_list_user_groups` | List MODX user groups (id, name, parent, rank). | Read |
 | `modx_get_user_group` | Get a single user group by id. | Read |
@@ -236,18 +236,18 @@ Administer users, groups, roles, policies, and resource/context permissions.
 | `modx_remove_user_from_group` | Remove a user from a user group. | Changes site |
 | `modx_list_roles` | List access roles (id, name, authority). | Read |
 | `modx_get_role` | Get a role by id. | Read |
-| `modx_create_role` | Create a role. | Changes site |
-| `modx_update_role` | Update a role. | Changes site |
-| `modx_delete_role` | Delete a role by id. | Changes site |
+| `modx_create_role` | Create a named user-group role with a numeric authority level (lower means more authority). Inspect existing roles first; native MODX validates role names and may reject duplicate authority levels. Creating a role does not assign it to users. | Changes site |
+| `modx_update_role` | Rename a role or change its numeric authority level. Read the current role with modx_get_role; supply both name and authority, using current values for unchanged fields, because native MODX validates them. Lower authority numbers mean greater authority. Changes can affect existing group memberships and access; verify the result. | Changes site |
+| `modx_delete_role` | Remove a role through the native MODX processor. Check its current assignments before attempting deletion; native restrictions on core or assigned roles may reject the request. This does not remove a user account. | Changes site |
 | `modx_list_access_policies` | List access policies (id, name, description, template). | Read |
 | `modx_get_access_policy` | Get an access policy by id. | Read |
-| `modx_create_access_policy` | Create an access policy. | Changes site |
-| `modx_update_access_policy` | Update an access policy (e.g. its permissions map). | High impact |
+| `modx_create_access_policy` | Create an access policy from an existing policy template. Native MODX initializes its permission data from all template permissions, enabled by default; the legacy data parameter does not override this initialization. Inspect the template before creating the policy and verify permissions afterwards. Creating the policy does not grant access to a group. | Changes site |
+| `modx_update_access_policy` | Edit an access policy's name, description or permission data. Read the policy first and include its current name if unchanged (required by native MODX 3 validation). Omit permissions to retain the existing map; when supplied, a JSON array of records with name and enabled replaces the entire map, not a partial merge. An empty array clears it. Changes affect grants using the policy; verify permissions afterwards. | High impact |
 | `modx_delete_access_policy` | Delete an access policy by id. | Changes site |
 | `modx_list_access_policy_templates` | List access policy templates. | Read |
 | `modx_get_access_policy_template` | Get an access policy template by id. | Read |
 | `modx_create_access_policy_template` | Create an access policy template. | Changes site |
-| `modx_update_access_policy_template` | Update an access policy template. | Changes site |
+| `modx_update_access_policy_template` | Edit the name or description of an existing policy template. Read it with modx_get_access_policy_template first. The advertised fields do not edit the permission catalogue; use modx_list_access_permissions to inspect it. Omit permissions when editing metadata. Changes apply to a template shared by policies; verify the result. | Changes site |
 | `modx_delete_access_policy_template` | Delete an access policy template by id. | Changes site |
 | `modx_list_access_permissions` | List permissions defined by a policy template (read-only catalogue). | Read |
 | `modx_list_resource_groups` | List resource groups (id, name). | Read |
@@ -275,9 +275,9 @@ Manage settings supplied by the ClientConfig extra.
 | --- | --- | --- |
 | `modx_clientconfig_list_settings` | List ClientConfig settings including context-specific values. | Changes site |
 | `modx_clientconfig_get_setting` | Get a ClientConfig setting by id or key. | Changes site |
-| `modx_clientconfig_create_setting` | Create a ClientConfig setting. | Changes site |
-| `modx_clientconfig_update_setting` | Update a ClientConfig setting by id or key. | Changes site |
-| `modx_clientconfig_delete_setting` | Delete a ClientConfig setting by id or key. | Changes site |
+| `modx_clientconfig_create_setting` | Create a setting in the installed ClientConfig extra using a unique key, optional UI metadata, global value and context-specific overrides. Duplicate keys are rejected. context_values maps context keys to scalar values or null; null removes an override. The setting is saved and ClientConfig cache is refreshed; verify the returned setting. | Changes site |
+| `modx_clientconfig_update_setting` | Update an existing ClientConfig setting by ID or key (ID takes precedence). Only supplied setting fields change; when an ID is supplied, key can rename the setting. context_values changes only the listed contexts; null removes one override, omitted contexts remain unchanged. Refreshes ClientConfig cache after save; verify with modx_clientconfig_get_setting. | Changes site |
+| `modx_clientconfig_delete_setting` | Delete an existing ClientConfig setting by ID or key (ID takes precedence). This removes the setting, not just one context override; use modx_clientconfig_update_setting with a null context value for the latter. ClientConfig cache is refreshed. Read the setting before deletion. | Changes site |
 
 ## Property sets
 
@@ -287,8 +287,8 @@ Create and assign reusable MODX property sets.
 | --- | --- | --- |
 | `modx_list_property_sets` | List property sets (modPropertySet): id, name, description, category. | Read |
 | `modx_get_property_set` | Get a property set by id (incl. its properties). | Read |
-| `modx_create_property_set` | Create a property set. 'properties' is a JSON object of property definitions. | Changes site |
-| `modx_update_property_set` | Update a property set. | Changes site |
+| `modx_create_property_set` | Create a reusable MODX property set, optionally with a category and property definitions. properties is an object keyed by property name, each definition requiring a scalar value; null is invalid. Definitions may include type and native metadata. Creation does not attach it to an element; use modx_assign_property_set. Cache is refreshed. | Changes site |
+| `modx_update_property_set` | Update an existing reusable MODX property set by ID. Omitted fields are retained; supplying properties replaces the entire name-keyed definition map, not individual entries. An empty object clears all definitions. Each definition requires a scalar value (not null). Read the current map with modx_get_property_set before editing and verify after save. Refreshes cache and can affect elements using this set. | Changes site |
 | `modx_delete_property_set` | Delete a property set by id. | Changes site |
 | `modx_assign_property_set` | Attach a property set to an element. Identify the element with its id + either element_class (e.g. 'modSnippet') or element_type ('snippet'/'chunk'/'template'/'plugin'/'tv'). | Changes site |
 | `modx_unassign_property_set` | Detach a property set from an element (same identification as assign). | Changes site |

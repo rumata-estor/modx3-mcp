@@ -199,7 +199,7 @@ Envoyez un `POST` JSON avec `X-MCP-Token` via HTTPS. `api.php` n’est pas un po
 | [modx_list_users](API.md#modx_list_users) | Liste les utilisateurs du gestionnaire/web (modUser). | Lecture |
 | [modx_get_user](API.md#modx_get_user) | Récupère un utilisateur par id. | Lecture |
 | [modx_create_user](API.md#modx_create_user) | Crée un utilisateur. Transmettez 'password' pour définir explicitement le mot de passe ; omettez-le pour le générer automatiquement. Les champs de profil (email, fullname, phone…) sont également acceptés. | Modifie le site |
-| [modx_update_user](API.md#modx_update_user) | Met à jour un utilisateur (champs de profil, état d’activation). | Modifie le site |
+| [modx_update_user](API.md#modx_update_user) | Modifie l’e-mail, le nom complet ou l’état actif d’un utilisateur. Lire d’abord avec modx_get_user, transmettre les changements voulus et vérifier le résultat. active=0 restreint la connexion sans supprimer le compte. Les appartenances aux groupes sont gérées séparément. | Modifie le site |
 | [modx_delete_user](API.md#modx_delete_user) | Supprime un utilisateur par id. | Modifie le site |
 | [modx_list_user_groups](API.md#modx_list_user_groups) | Liste les groupes d’utilisateurs MODX (id, name, parent, rank). | Lecture |
 | [modx_get_user_group](API.md#modx_get_user_group) | Récupère un groupe d’utilisateurs par id. | Lecture |
@@ -212,18 +212,18 @@ Envoyez un `POST` JSON avec `X-MCP-Token` via HTTPS. `api.php` n’est pas un po
 | [modx_remove_user_from_group](API.md#modx_remove_user_from_group) | Retire un utilisateur d’un groupe d’utilisateurs. | Modifie le site |
 | [modx_list_roles](API.md#modx_list_roles) | Liste les rôles d’accès (id, name, authority). | Lecture |
 | [modx_get_role](API.md#modx_get_role) | Récupère un rôle par id. | Lecture |
-| [modx_create_role](API.md#modx_create_role) | Crée un rôle. | Modifie le site |
-| [modx_update_role](API.md#modx_update_role) | Met à jour un rôle. | Modifie le site |
-| [modx_delete_role](API.md#modx_delete_role) | Supprime un rôle par id. | Modifie le site |
+| [modx_create_role](API.md#modx_create_role) | Crée un rôle de groupe nommé avec un niveau numérique d’autorité (plus le nombre est faible, plus l’autorité est élevée). Examiner les rôles existants ; MODX valide les noms et peut refuser les niveaux en double. N’attribue le rôle à aucun utilisateur. | Modifie le site |
+| [modx_update_role](API.md#modx_update_role) | Modifie le nom ou le niveau d’autorité d’un rôle. Lire avec modx_get_role puis fournir name et authority, même pour les valeurs inchangées, car MODX les valide. Un nombre plus faible signifie une autorité supérieure. Les appartenances et accès existants peuvent être affectés ; vérifier le résultat. | Modifie le site |
+| [modx_delete_role](API.md#modx_delete_role) | Supprime un rôle via le processeur natif MODX. Vérifier ses affectations ; les restrictions sur les rôles système ou attribués peuvent empêcher la suppression. Ne supprime pas les comptes utilisateurs. | Modifie le site |
 | [modx_list_access_policies](API.md#modx_list_access_policies) | Liste les politiques d’accès (id, name, description, template). | Lecture |
 | [modx_get_access_policy](API.md#modx_get_access_policy) | Récupère une politique d’accès par id. | Lecture |
-| [modx_create_access_policy](API.md#modx_create_access_policy) | Crée une politique d’accès. | Modifie le site |
-| [modx_update_access_policy](API.md#modx_update_access_policy) | Met à jour une politique d’accès (par exemple sa table de permissions). | Impact élevé |
+| [modx_create_access_policy](API.md#modx_create_access_policy) | Crée une politique d’accès à partir d’un modèle existant. MODX active initialement toutes les permissions du modèle ; l’ancien paramètre data ne remplace pas cette initialisation. Vérifier le modèle avant et les permissions après. La création n’accorde aucun accès à un groupe. | Modifie le site |
+| [modx_update_access_policy](API.md#modx_update_access_policy) | Modifie le nom, la description ou les permissions d’une politique. Lire d’abord la politique et fournir son name actuel s’il ne change pas (MODX 3). permissions est une chaîne JSON contenant le tableau complet d’entrées name/enabled, non une fusion partielle ; son omission conserve les permissions et [] les efface. Les accès existants peuvent être affectés ; vérifier le résultat. | Impact élevé |
 | [modx_delete_access_policy](API.md#modx_delete_access_policy) | Supprime une politique d’accès par id. | Modifie le site |
 | [modx_list_access_policy_templates](API.md#modx_list_access_policy_templates) | Liste les modèles de politiques d’accès. | Lecture |
 | [modx_get_access_policy_template](API.md#modx_get_access_policy_template) | Récupère un modèle de politique d’accès par id. | Lecture |
 | [modx_create_access_policy_template](API.md#modx_create_access_policy_template) | Crée un modèle de politique d’accès. | Modifie le site |
-| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Met à jour un modèle de politique d’accès. | Modifie le site |
+| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Modifie le nom ou la description d’un modèle de politique. Lire avec modx_get_access_policy_template. Les champs annoncés ne modifient pas le catalogue de permissions ; utiliser modx_list_access_permissions pour le lire et omettre permissions lors de la modification des métadonnées. Le modèle peut être partagé par plusieurs politiques ; vérifier le résultat. | Modifie le site |
 | [modx_delete_access_policy_template](API.md#modx_delete_access_policy_template) | Supprime un modèle de politique d’accès par id. | Modifie le site |
 | [modx_list_access_permissions](API.md#modx_list_access_permissions) | Liste les permissions définies par un modèle de politique (catalogue en lecture seule). | Lecture |
 | [modx_list_resource_groups](API.md#modx_list_resource_groups) | Liste les groupes de ressources (id, name). | Lecture |
@@ -249,9 +249,9 @@ Envoyez un `POST` JSON avec `X-MCP-Token` via HTTPS. `api.php` n’est pas un po
 | --- | --- | --- |
 | [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Liste les paramètres ClientConfig, y compris les valeurs propres aux contextes. | Lecture |
 | [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Récupère un paramètre ClientConfig par id ou clé. | Lecture |
-| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Crée un paramètre ClientConfig. | Modifie le site |
-| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Met à jour un paramètre ClientConfig par id ou clé. | Modifie le site |
-| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Supprime un paramètre ClientConfig par id ou clé. | Modifie le site |
+| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Crée un paramètre dans ClientConfig installé avec une clé unique, des métadonnées, une valeur globale et des valeurs par contexte. Les clés en double sont refusées. context_values associe les clés de contexte à des scalaires ou null ; null retire une surcharge. Actualise le cache après enregistrement ; vérifier le résultat. | Modifie le site |
+| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Modifie un paramètre ClientConfig par ID ou clé (ID prioritaire). Seuls les champs fournis changent ; avec un ID, key peut renommer le paramètre. context_values ne modifie que les contextes indiqués ; null retire une surcharge, les autres contextes restent inchangés. Actualise le cache ; vérifier avec modx_clientconfig_get_setting. | Modifie le site |
+| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Supprime un paramètre ClientConfig par ID ou clé (ID prioritaire), pas seulement une surcharge de contexte. Pour retirer une surcharge, utiliser modx_clientconfig_update_setting avec null. Actualise le cache ; lire le paramètre avant suppression. | Modifie le site |
 
 ### Jeux de propriétés
 
@@ -259,8 +259,8 @@ Envoyez un `POST` JSON avec `X-MCP-Token` via HTTPS. `api.php` n’est pas un po
 | --- | --- | --- |
 | [modx_list_property_sets](API.md#modx_list_property_sets) | Liste les jeux de propriétés (modPropertySet) : id, name, description, category. | Lecture |
 | [modx_get_property_set](API.md#modx_get_property_set) | Récupère un jeu de propriétés par id (y compris ses propriétés). | Lecture |
-| [modx_create_property_set](API.md#modx_create_property_set) | Crée un jeu de propriétés. 'properties' est un objet JSON de définitions de propriétés. | Modifie le site |
-| [modx_update_property_set](API.md#modx_update_property_set) | Met à jour un jeu de propriétés. | Modifie le site |
+| [modx_create_property_set](API.md#modx_create_property_set) | Crée un jeu de propriétés réutilisable avec catégorie et définitions facultatives. properties est un objet indexé par nom ; chaque définition nécessite un value scalaire (non null), type et métadonnées natives sont possibles. L’association à un élément se fait via modx_assign_property_set. Actualise le cache. | Modifie le site |
+| [modx_update_property_set](API.md#modx_update_property_set) | Modifie un jeu de propriétés par ID. Les champs omis sont conservés ; properties remplace toute la table de définitions indexée par nom, {} la vide. Chaque définition nécessite un value scalaire (non null). Lire avec modx_get_property_set puis vérifier après enregistrement. Actualise le cache et peut affecter les éléments utilisant ce jeu. | Modifie le site |
 | [modx_delete_property_set](API.md#modx_delete_property_set) | Supprime un jeu de propriétés par id. | Modifie le site |
 | [modx_assign_property_set](API.md#modx_assign_property_set) | Rattache un jeu de propriétés à un élément. Identifiez l’élément par son id + soit element_class (par exemple 'modSnippet'), soit element_type ('snippet'/'chunk'/'template'/'plugin'/'tv'). | Modifie le site |
 | [modx_unassign_property_set](API.md#modx_unassign_property_set) | Détache un jeu de propriétés d’un élément (même identification que pour l’affectation). | Modifie le site |

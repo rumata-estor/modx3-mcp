@@ -199,7 +199,7 @@ Senden Sie `POST` mit JSON und `X-MCP-Token` über HTTPS. `api.php` ist kein MCP
 | [modx_list_users](API.md#modx_list_users) | Manager-/Webbenutzer (modUser) auflisten. | Lesen |
 | [modx_get_user](API.md#modx_get_user) | Einen Benutzer anhand von id abrufen. | Lesen |
 | [modx_create_user](API.md#modx_create_user) | Einen Benutzer erstellen. 'password' übergeben, um das Passwort ausdrücklich festzulegen; zur automatischen Generierung weglassen. Profilfelder (email, fullname, phone…) werden ebenfalls akzeptiert. | Ändert die Website |
-| [modx_update_user](API.md#modx_update_user) | Einen Benutzer aktualisieren (Profilfelder, Aktivierungsstatus). | Ändert die Website |
+| [modx_update_user](API.md#modx_update_user) | Ändert E-Mail, vollständigen Namen oder Aktivierungsstatus eines Benutzers. Vorher mit modx_get_user lesen, gezielte Änderungen senden und danach prüfen. active=0 sperrt die Anmeldung, löscht aber das Konto nicht. Gruppenmitgliedschaften werden separat verwaltet. | Ändert die Website |
 | [modx_delete_user](API.md#modx_delete_user) | Einen Benutzer anhand von id löschen. | Ändert die Website |
 | [modx_list_user_groups](API.md#modx_list_user_groups) | MODX-Benutzergruppen auflisten (id, name, parent, rank). | Lesen |
 | [modx_get_user_group](API.md#modx_get_user_group) | Eine einzelne Benutzergruppe anhand von id abrufen. | Lesen |
@@ -212,18 +212,18 @@ Senden Sie `POST` mit JSON und `X-MCP-Token` über HTTPS. `api.php` ist kein MCP
 | [modx_remove_user_from_group](API.md#modx_remove_user_from_group) | Einen Benutzer aus einer Benutzergruppe entfernen. | Ändert die Website |
 | [modx_list_roles](API.md#modx_list_roles) | Zugriffsrollen auflisten (id, name, authority). | Lesen |
 | [modx_get_role](API.md#modx_get_role) | Eine Rolle anhand von id abrufen. | Lesen |
-| [modx_create_role](API.md#modx_create_role) | Eine Rolle erstellen. | Ändert die Website |
-| [modx_update_role](API.md#modx_update_role) | Eine Rolle aktualisieren. | Ändert die Website |
-| [modx_delete_role](API.md#modx_delete_role) | Eine Rolle anhand von id löschen. | Ändert die Website |
+| [modx_create_role](API.md#modx_create_role) | Erstellt eine benannte Benutzergruppenrolle mit numerischer Autoritätsstufe (kleinere Zahl = höhere Autorität). Vorher vorhandene Rollen prüfen; MODX validiert Namen und kann doppelte Stufen ablehnen. Die Rolle wird keinem Benutzer zugewiesen. | Ändert die Website |
+| [modx_update_role](API.md#modx_update_role) | Ändert Rollenname oder Autoritätsstufe. Vorher mit modx_get_role lesen; name und authority einschließlich unveränderter Werte übergeben, da MODX sie prüft. Kleinere Zahlen bedeuten höhere Autorität. Bestehende Mitgliedschaften und Zugriffe können betroffen sein; Ergebnis prüfen. | Ändert die Website |
+| [modx_delete_role](API.md#modx_delete_role) | Entfernt eine Rolle über den nativen MODX-Prozessor. Vorher Zuweisungen prüfen; bei Systemrollen oder zugewiesenen Rollen kann MODX die Löschung ablehnen. Benutzerkonten werden dadurch nicht gelöscht. | Ändert die Website |
 | [modx_list_access_policies](API.md#modx_list_access_policies) | Zugriffsrichtlinien auflisten (id, name, description, template). | Lesen |
 | [modx_get_access_policy](API.md#modx_get_access_policy) | Eine Zugriffsrichtlinie anhand von id abrufen. | Lesen |
-| [modx_create_access_policy](API.md#modx_create_access_policy) | Eine Zugriffsrichtlinie erstellen. | Ändert die Website |
-| [modx_update_access_policy](API.md#modx_update_access_policy) | Eine Zugriffsrichtlinie aktualisieren (z. B. ihre Berechtigungszuordnung). | Weitreichende Auswirkungen |
+| [modx_create_access_policy](API.md#modx_create_access_policy) | Erstellt eine Zugriffsrichtlinie aus einer vorhandenen Vorlage. MODX aktiviert anfänglich alle Vorlagenberechtigungen; der alte Parameter data überschreibt diese Initialisierung nicht. Vorlage vorher und Berechtigungen nachher prüfen. Die Erstellung gewährt noch keiner Gruppe Zugriff. | Ändert die Website |
+| [modx_update_access_policy](API.md#modx_update_access_policy) | Ändert Name, Beschreibung oder Berechtigungen einer Richtlinie. Zuerst lesen und den bisherigen name mitgeben, falls unverändert (MODX 3). permissions ist ein JSON-String mit dem vollständigen Array aus name/enabled-Einträgen, kein Teilupdate; fehlt das Feld, bleibt die Zuordnung erhalten, [] leert sie. Bestehende Zugriffsregeln können betroffen sein; danach prüfen. | Weitreichende Auswirkungen |
 | [modx_delete_access_policy](API.md#modx_delete_access_policy) | Eine Zugriffsrichtlinie anhand von id löschen. | Ändert die Website |
 | [modx_list_access_policy_templates](API.md#modx_list_access_policy_templates) | Vorlagen für Zugriffsrichtlinien auflisten. | Lesen |
 | [modx_get_access_policy_template](API.md#modx_get_access_policy_template) | Eine Vorlage für Zugriffsrichtlinien anhand von id abrufen. | Lesen |
 | [modx_create_access_policy_template](API.md#modx_create_access_policy_template) | Eine Vorlage für Zugriffsrichtlinien erstellen. | Ändert die Website |
-| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Eine Vorlage für Zugriffsrichtlinien aktualisieren. | Ändert die Website |
+| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Ändert Name oder Beschreibung einer Richtlinienvorlage. Zuvor mit modx_get_access_policy_template lesen. Die angebotenen Felder ändern den Berechtigungskatalog nicht; mit modx_list_access_permissions lesen und permissions bei Metadatenänderungen weglassen. Die Vorlage kann mehreren Richtlinien dienen; Ergebnis prüfen. | Ändert die Website |
 | [modx_delete_access_policy_template](API.md#modx_delete_access_policy_template) | Eine Vorlage für Zugriffsrichtlinien anhand von id löschen. | Ändert die Website |
 | [modx_list_access_permissions](API.md#modx_list_access_permissions) | Die von einer Richtlinienvorlage definierten Berechtigungen auflisten (rein lesender Katalog). | Lesen |
 | [modx_list_resource_groups](API.md#modx_list_resource_groups) | Ressourcengruppen auflisten (id, name). | Lesen |
@@ -249,9 +249,9 @@ Senden Sie `POST` mit JSON und `X-MCP-Token` über HTTPS. `api.php` ist kein MCP
 | --- | --- | --- |
 | [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | ClientConfig-Einstellungen einschließlich kontextspezifischer Werte auflisten. | Lesen |
 | [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Eine ClientConfig-Einstellung anhand von id oder key abrufen. | Lesen |
-| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Eine ClientConfig-Einstellung erstellen. | Ändert die Website |
-| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Eine ClientConfig-Einstellung anhand von id oder key aktualisieren. | Ändert die Website |
-| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Eine ClientConfig-Einstellung anhand von id oder key löschen. | Ändert die Website |
+| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Erstellt eine Einstellung im installierten ClientConfig mit eindeutigem Schlüssel, Feldmetadaten, globalem Wert und Kontextüberschreibungen. Doppelte Schlüssel werden abgelehnt. context_values ordnet Kontextschlüssel skalaren Werten oder null zu; null entfernt eine Überschreibung. Der Cache wird nach dem Speichern aktualisiert; Ergebnis prüfen. | Ändert die Website |
+| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Aktualisiert ClientConfig anhand ID oder Schlüssel (ID hat Vorrang). Nur übergebene Felder ändern sich; bei ID kann key umbenennen. context_values ändert nur genannte Kontexte, null entfernt eine Überschreibung, ausgelassene Kontexte bleiben erhalten. Cache wird aktualisiert; mit modx_clientconfig_get_setting prüfen. | Ändert die Website |
+| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Löscht eine ClientConfig-Einstellung per ID oder Schlüssel (ID hat Vorrang), nicht nur eine Kontextüberschreibung. Für eine einzelne Überschreibung modx_clientconfig_update_setting mit null verwenden. Cache wird aktualisiert; Einstellung vorher lesen. | Ändert die Website |
 
 ### Eigenschaftssätze
 
@@ -259,8 +259,8 @@ Senden Sie `POST` mit JSON und `X-MCP-Token` über HTTPS. `api.php` ist kein MCP
 | --- | --- | --- |
 | [modx_list_property_sets](API.md#modx_list_property_sets) | Eigenschaftssätze (modPropertySet) auflisten: id, name, description, category. | Lesen |
 | [modx_get_property_set](API.md#modx_get_property_set) | Einen Eigenschaftssatz anhand von id abrufen (einschließlich seiner Eigenschaften). | Lesen |
-| [modx_create_property_set](API.md#modx_create_property_set) | Einen Eigenschaftssatz erstellen. 'properties' ist ein JSON-Objekt mit Eigenschaftsdefinitionen. | Ändert die Website |
-| [modx_update_property_set](API.md#modx_update_property_set) | Einen Eigenschaftssatz aktualisieren. | Ändert die Website |
+| [modx_create_property_set](API.md#modx_create_property_set) | Erstellt einen wiederverwendbaren Eigenschaftssatz mit optionaler Kategorie und Definitionen. properties ist ein Objekt mit Eigenschaftsnamen als Schlüsseln; jede Definition benötigt einen skalaren value (nicht null), type und native Metadaten sind möglich. Zuweisung separat mit modx_assign_property_set. Cache wird aktualisiert. | Ändert die Website |
+| [modx_update_property_set](API.md#modx_update_property_set) | Aktualisiert einen Eigenschaftssatz per ID. Ausgelassene Felder bleiben erhalten; properties ersetzt die gesamte namensbasierte Definitionszuordnung, {} leert sie. Jede Definition benötigt einen skalaren value (nicht null). Vorher mit modx_get_property_set lesen und nachher prüfen. Cache wird aktualisiert; verwendende Elemente können betroffen sein. | Ändert die Website |
 | [modx_delete_property_set](API.md#modx_delete_property_set) | Einen Eigenschaftssatz anhand von id löschen. | Ändert die Website |
 | [modx_assign_property_set](API.md#modx_assign_property_set) | Einen Eigenschaftssatz einem Element zuordnen. Das Element durch seine id + entweder element_class (z. B. 'modSnippet') oder element_type ('snippet'/'chunk'/'template'/'plugin'/'tv') identifizieren. | Ändert die Website |
 | [modx_unassign_property_set](API.md#modx_unassign_property_set) | Die Zuordnung eines Eigenschaftssatzes zu einem Element entfernen (gleiche Identifikation wie beim Zuordnen). | Ändert die Website |

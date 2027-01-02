@@ -199,7 +199,7 @@ JSON POST сұрауларын HTTPS арқылы `X-MCP-Token` тақырыбы
 | [modx_list_users](API.md#modx_list_users) | Басқару панелі/веб пайдаланушыларын (modUser) тізімдеу. | Оқу |
 | [modx_get_user](API.md#modx_get_user) | Пайдаланушыны id бойынша алу. | Оқу |
 | [modx_create_user](API.md#modx_create_user) | Пайдаланушы жасау. Құпиясөзді айқын орнату үшін 'password' жіберіңіз; автоматты жасау үшін жібермеңіз. Профиль өрістері (email, fullname, phone…) де бірге қабылданады. | Сайтты өзгертеді |
-| [modx_update_user](API.md#modx_update_user) | Пайдаланушыны жаңарту (профиль өрістері, белсенділік күйі). | Сайтты өзгертеді |
+| [modx_update_user](API.md#modx_update_user) | Пайдаланушының электрондық поштасын, толық атын немесе белсенділік күйін өзгертеді. Алдымен modx_get_user арқылы оқып, қажетті өзгерістерді жіберіп, нәтижені тексеріңіз. active=0 тіркелгіні жоймай, кіруді шектейді. Топ мүшелігі бөлек басқарылады. | Сайтты өзгертеді |
 | [modx_delete_user](API.md#modx_delete_user) | Пайдаланушыны id бойынша жою. | Сайтты өзгертеді |
 | [modx_list_user_groups](API.md#modx_list_user_groups) | MODX пайдаланушы топтарын тізімдеу (id, name, parent, rank). | Оқу |
 | [modx_get_user_group](API.md#modx_get_user_group) | Бір пайдаланушы тобын id бойынша алу. | Оқу |
@@ -212,18 +212,18 @@ JSON POST сұрауларын HTTPS арқылы `X-MCP-Token` тақырыбы
 | [modx_remove_user_from_group](API.md#modx_remove_user_from_group) | Пайдаланушыны топтан шығару. | Сайтты өзгертеді |
 | [modx_list_roles](API.md#modx_list_roles) | Қолжетімділік рөлдерін тізімдеу (id, name, authority). | Оқу |
 | [modx_get_role](API.md#modx_get_role) | Рөлді id бойынша алу. | Оқу |
-| [modx_create_role](API.md#modx_create_role) | Рөл жасау. | Сайтты өзгертеді |
-| [modx_update_role](API.md#modx_update_role) | Рөлді жаңарту. | Сайтты өзгертеді |
-| [modx_delete_role](API.md#modx_delete_role) | Рөлді id бойынша жою. | Сайтты өзгертеді |
+| [modx_create_role](API.md#modx_create_role) | Атауы және сандық өкілеттік деңгейі бар топ рөлін жасайды (сан неғұрлым аз болса, өкілеттік соғұрлым жоғары). Бар рөлдерді тексеріңіз; MODX атауларды тексеріп, қайталанған деңгейлерді қабылдамауы мүмкін. Рөл пайдаланушыларға тағайындалмайды. | Сайтты өзгертеді |
+| [modx_update_role](API.md#modx_update_role) | Рөл атауын немесе өкілеттік деңгейін өзгертеді. modx_get_role арқылы оқып, өзгермейтін мәндерді қоса name және authority өрістерін жіберіңіз: MODX оларды тексереді. Аз сан жоғары өкілеттікті білдіреді. Бар мүшелік пен қолжетімділікке әсер етуі мүмкін; нәтижені тексеріңіз. | Сайтты өзгертеді |
+| [modx_delete_role](API.md#modx_delete_role) | Рөлді MODX штаттық процессоры арқылы жояды. Алдымен тағайындауларын тексеріңіз; жүйелік немесе тағайындалған рөлдерге қатысты шектеулер жоюға кедергі келтіруі мүмкін. Пайдаланушы тіркелгісі жойылмайды. | Сайтты өзгертеді |
 | [modx_list_access_policies](API.md#modx_list_access_policies) | Қолжетімділік саясаттарын тізімдеу (id, name, description, template). | Оқу |
 | [modx_get_access_policy](API.md#modx_get_access_policy) | Қолжетімділік саясатын id бойынша алу. | Оқу |
-| [modx_create_access_policy](API.md#modx_create_access_policy) | Қолжетімділік саясатын жасау. | Сайтты өзгертеді |
-| [modx_update_access_policy](API.md#modx_update_access_policy) | Қолжетімділік саясатын жаңарту (мысалы, оның рұқсаттар картасын). | Әсері жоғары |
+| [modx_create_access_policy](API.md#modx_create_access_policy) | Бар үлгіден қолжетімділік саясатын жасайды. MODX бастапқыда үлгінің барлық рұқсаттарын қосады; бұрынғы data параметрі бұл инициализацияны өзгертпейді. Алдымен үлгіні, кейін рұқсаттарды тексеріңіз. Саясат жасау топқа қолжетімділік бермейді. | Сайтты өзгертеді |
+| [modx_update_access_policy](API.md#modx_update_access_policy) | Саясаттың атауын, сипаттамасын немесе рұқсаттарын өзгертеді. Алдымен саясатты оқып, өзгермесе де ағымдағы name мәнін беріңіз (MODX 3). permissions — name/enabled жазбаларының толық массиві бар JSON жолы; ішінара біріктіру емес. Өрісті өткізу бар мәндерді сақтайды, [] оларды тазартады. Қолданыстағы қолжетімділікке әсер етуі мүмкін; нәтижені тексеріңіз. | Әсері жоғары |
 | [modx_delete_access_policy](API.md#modx_delete_access_policy) | Қолжетімділік саясатын id бойынша жою. | Сайтты өзгертеді |
 | [modx_list_access_policy_templates](API.md#modx_list_access_policy_templates) | Қолжетімділік саясатының шаблондарын тізімдеу. | Оқу |
 | [modx_get_access_policy_template](API.md#modx_get_access_policy_template) | Қолжетімділік саясатының шаблонын id бойынша алу. | Оқу |
 | [modx_create_access_policy_template](API.md#modx_create_access_policy_template) | Қолжетімділік саясатының шаблонын жасау. | Сайтты өзгертеді |
-| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Қолжетімділік саясатының шаблонын жаңарту. | Сайтты өзгертеді |
+| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Саясат үлгісінің атауын немесе сипаттамасын өзгертеді. Алдымен modx_get_access_policy_template арқылы оқыңыз. Жарияланған өрістер рұқсаттар каталогын өзгертпейді; оны modx_list_access_permissions арқылы оқыңыз, метадеректерді өзгерткенде permissions жібермеңіз. Үлгіні бірнеше саясат қолдануы мүмкін; нәтижені тексеріңіз. | Сайтты өзгертеді |
 | [modx_delete_access_policy_template](API.md#modx_delete_access_policy_template) | Қолжетімділік саясатының шаблонын id бойынша жою. | Сайтты өзгертеді |
 | [modx_list_access_permissions](API.md#modx_list_access_permissions) | Саясат шаблоны анықтайтын рұқсаттарды тізімдеу (тек оқуға арналған каталог). | Оқу |
 | [modx_list_resource_groups](API.md#modx_list_resource_groups) | Ресурс топтарын тізімдеу (id, name). | Оқу |
@@ -249,9 +249,9 @@ JSON POST сұрауларын HTTPS арқылы `X-MCP-Token` тақырыбы
 | --- | --- | --- |
 | [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | ClientConfig баптауларын, соның ішінде контекстке тән мәндерді тізімдеу. | Оқу |
 | [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | ClientConfig баптауын id немесе кілті бойынша алу. | Оқу |
-| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | ClientConfig баптауын жасау. | Сайтты өзгертеді |
-| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | ClientConfig баптауын id немесе кілті бойынша жаңарту. | Сайтты өзгертеді |
-| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | ClientConfig баптауын id немесе кілті бойынша жою. | Сайтты өзгертеді |
+| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Орнатылған ClientConfig ішінде бірегей кілті, өріс метадеректері, жалпы мәні және контекстік қайта анықтаулары бар баптау жасайды. Қайталанған кілттер қабылданбайды. context_values контекст кілттерін скаляр мәндерге немесе null-ға сәйкестендіреді; null қайта анықтауды жояды. Сақтаудан кейін кэш жаңартылады; нәтижені тексеріңіз. | Сайтты өзгертеді |
+| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | ClientConfig баптауын ID немесе кілт бойынша жаңартады (ID басым). Тек берілген өрістер өзгереді; ID берілсе, key атауды өзгерте алады. context_values тек көрсетілген контекстерді өзгертеді; null қайта анықтауды жояды, қалған контекстер сақталады. Кэш жаңартылады; modx_clientconfig_get_setting арқылы тексеріңіз. | Сайтты өзгертеді |
+| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | ClientConfig баптауын ID немесе кілт бойынша жояды (ID басым), тек бір контекстік мәнді емес. Бір қайта анықтауды жою үшін modx_clientconfig_update_setting және null қолданыңыз. Кэш жаңартылады; алдымен баптауды оқыңыз. | Сайтты өзгертеді |
 
 ### Қасиеттер жиындары
 
@@ -259,8 +259,8 @@ JSON POST сұрауларын HTTPS арқылы `X-MCP-Token` тақырыбы
 | --- | --- | --- |
 | [modx_list_property_sets](API.md#modx_list_property_sets) | Қасиеттер жиындарын (modPropertySet) тізімдеу: id, name, description, category. | Оқу |
 | [modx_get_property_set](API.md#modx_get_property_set) | Қасиеттер жиынын id бойынша алу (қасиеттерімен бірге). | Оқу |
-| [modx_create_property_set](API.md#modx_create_property_set) | Қасиеттер жиынын жасау. 'properties' — қасиет анықтамалары бар JSON нысаны. | Сайтты өзгертеді |
-| [modx_update_property_set](API.md#modx_update_property_set) | Қасиеттер жиынын жаңарту. | Сайтты өзгертеді |
+| [modx_create_property_set](API.md#modx_create_property_set) | Қосымша санаты және анықтамалары бар қайта пайдаланылатын қасиеттер жиынын жасайды. properties — кілттері қасиет атаулары болатын объект; әр анықтамаға скаляр value қажет (null емес), type және штаттық метадеректер рұқсат етіледі. Элементке бекіту үшін modx_assign_property_set қолданыңыз. Кэш жаңартылады. | Сайтты өзгертеді |
+| [modx_update_property_set](API.md#modx_update_property_set) | Қасиеттер жиынын ID бойынша өзгертеді. Берілмеген өрістер сақталады; properties барлық атаулы анықтамаларды толық ауыстырады, {} оларды тазартады. Әр анықтамаға скаляр value қажет (null емес). modx_get_property_set арқылы оқып, сақтағаннан кейін тексеріңіз. Кэш жаңартылады, жиынды пайдаланатын элементтерге әсер етуі мүмкін. | Сайтты өзгертеді |
 | [modx_delete_property_set](API.md#modx_delete_property_set) | Қасиеттер жиынын id бойынша жою. | Сайтты өзгертеді |
 | [modx_assign_property_set](API.md#modx_assign_property_set) | Қасиеттер жиынын элементке бекіту. Элементті оның id + element_class (мысалы, 'modSnippet') немесе element_type ('snippet'/'chunk'/'template'/'plugin'/'tv') арқылы анықтаңыз. | Сайтты өзгертеді |
 | [modx_unassign_property_set](API.md#modx_unassign_property_set) | Қасиеттер жиынын элементтен ажырату (анықтау тәсілі бекітудегідей). | Сайтты өзгертеді |

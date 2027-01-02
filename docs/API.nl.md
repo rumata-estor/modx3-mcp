@@ -199,7 +199,7 @@ Stuur JSON via `POST` met de header `X-MCP-Token` over HTTPS. `api.php` is geen 
 | [modx_list_users](API.md#modx_list_users) | Geef manager-/webgebruikers (modUser) weer. | Lezen |
 | [modx_get_user](API.md#modx_get_user) | Haal een gebruiker op via id. | Lezen |
 | [modx_create_user](API.md#modx_create_user) | Maak een gebruiker. Geef 'password' mee om het wachtwoord expliciet in te stellen; laat het weg om automatisch een wachtwoord te genereren. Daarnaast worden profielvelden (email, fullname, phone…) geaccepteerd. | Wijzigt de site |
-| [modx_update_user](API.md#modx_update_user) | Werk een gebruiker bij (profielvelden, actieve status). | Wijzigt de site |
+| [modx_update_user](API.md#modx_update_user) | Wijzigt e-mail, volledige naam of actieve status van een gebruiker. Lees eerst met modx_get_user, stuur de gewenste wijzigingen en controleer het resultaat. active=0 beperkt aanmelden zonder het account te verwijderen. Groepslidmaatschap wordt afzonderlijk beheerd. | Wijzigt de site |
 | [modx_delete_user](API.md#modx_delete_user) | Verwijder een gebruiker via id. | Wijzigt de site |
 | [modx_list_user_groups](API.md#modx_list_user_groups) | Geef MODX-gebruikersgroepen weer (id, name, parent, rank). | Lezen |
 | [modx_get_user_group](API.md#modx_get_user_group) | Haal één gebruikersgroep op via id. | Lezen |
@@ -212,18 +212,18 @@ Stuur JSON via `POST` met de header `X-MCP-Token` over HTTPS. `api.php` is geen 
 | [modx_remove_user_from_group](API.md#modx_remove_user_from_group) | Verwijder een gebruiker uit een gebruikersgroep. | Wijzigt de site |
 | [modx_list_roles](API.md#modx_list_roles) | Geef toegangsrollen weer (id, name, authority). | Lezen |
 | [modx_get_role](API.md#modx_get_role) | Haal een rol op via id. | Lezen |
-| [modx_create_role](API.md#modx_create_role) | Maak een rol. | Wijzigt de site |
-| [modx_update_role](API.md#modx_update_role) | Werk een rol bij. | Wijzigt de site |
-| [modx_delete_role](API.md#modx_delete_role) | Verwijder een rol via id. | Wijzigt de site |
+| [modx_create_role](API.md#modx_create_role) | Maakt een benoemde groepsrol met een numeriek autoriteitsniveau (lager betekent meer bevoegdheid). Controleer bestaande rollen; MODX valideert namen en kan dubbele niveaus afwijzen. Wijst de rol niet aan gebruikers toe. | Wijzigt de site |
+| [modx_update_role](API.md#modx_update_role) | Wijzigt de naam of het autoriteitsniveau van een rol. Lees eerst met modx_get_role en geef name en authority op, ook bij ongewijzigde waarden, omdat MODX deze valideert. Een lager getal betekent meer bevoegdheid. Bestaande lidmaatschappen en toegang kunnen wijzigen; controleer het resultaat. | Wijzigt de site |
+| [modx_delete_role](API.md#modx_delete_role) | Verwijdert een rol via de native MODX-processor. Controleer toewijzingen vooraf; beperkingen voor systeemrollen of toegewezen rollen kunnen verwijdering blokkeren. Gebruikersaccounts worden niet verwijderd. | Wijzigt de site |
 | [modx_list_access_policies](API.md#modx_list_access_policies) | Geef toegangsbeleidsregels weer (id, name, description, template). | Lezen |
 | [modx_get_access_policy](API.md#modx_get_access_policy) | Haal een toegangsbeleidsregel op via id. | Lezen |
-| [modx_create_access_policy](API.md#modx_create_access_policy) | Maak een toegangsbeleidsregel. | Wijzigt de site |
-| [modx_update_access_policy](API.md#modx_update_access_policy) | Werk een toegangsbeleidsregel bij (bijv. de permissions-map). | Grote impact |
+| [modx_create_access_policy](API.md#modx_create_access_policy) | Maakt een toegangsbeleid vanuit een bestaande sjabloon. MODX schakelt aanvankelijk alle sjabloonrechten in; de oude parameter data overschrijft dit niet. Controleer de sjabloon vooraf en de rechten achteraf. Een beleid aanmaken verleent geen groep toegang. | Wijzigt de site |
+| [modx_update_access_policy](API.md#modx_update_access_policy) | Wijzigt naam, beschrijving of rechten van een toegangsbeleid. Lees het beleid eerst en geef de huidige name mee als die niet wijzigt (MODX 3). permissions is een JSON-string met de volledige array van name/enabled-records, geen gedeeltelijke samenvoeging; weglaten behoudt de rechten, [] wist ze. Bestaande toegang kan wijzigen; controleer het resultaat. | Grote impact |
 | [modx_delete_access_policy](API.md#modx_delete_access_policy) | Verwijder een toegangsbeleidsregel via id. | Wijzigt de site |
 | [modx_list_access_policy_templates](API.md#modx_list_access_policy_templates) | Geef templates voor toegangsbeleid weer. | Lezen |
 | [modx_get_access_policy_template](API.md#modx_get_access_policy_template) | Haal een template voor toegangsbeleid op via id. | Lezen |
 | [modx_create_access_policy_template](API.md#modx_create_access_policy_template) | Maak een template voor toegangsbeleid. | Wijzigt de site |
-| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Werk een template voor toegangsbeleid bij. | Wijzigt de site |
+| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Wijzigt naam of beschrijving van een beleidssjabloon. Lees vooraf met modx_get_access_policy_template. De aangeboden velden wijzigen de rechtencatalogus niet; lees die met modx_list_access_permissions en laat permissions weg bij metadatawijzigingen. Meerdere beleidsregels kunnen de sjabloon gebruiken; controleer het resultaat. | Wijzigt de site |
 | [modx_delete_access_policy_template](API.md#modx_delete_access_policy_template) | Verwijder een template voor toegangsbeleid via id. | Wijzigt de site |
 | [modx_list_access_permissions](API.md#modx_list_access_permissions) | Geef de permissies weer die een beleidstemplate definieert (alleen-lezencatalogus). | Lezen |
 | [modx_list_resource_groups](API.md#modx_list_resource_groups) | Geef resourcegroepen weer (id, name). | Lezen |
@@ -249,9 +249,9 @@ Stuur JSON via `POST` met de header `X-MCP-Token` over HTTPS. `api.php` is geen 
 | --- | --- | --- |
 | [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Geef ClientConfig-instellingen weer, inclusief contextspecifieke waarden. | Lezen |
 | [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Haal een ClientConfig-instelling op via id of key. | Lezen |
-| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Maak een ClientConfig-instelling. | Wijzigt de site |
-| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Werk een ClientConfig-instelling bij via id of key. | Wijzigt de site |
-| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Verwijder een ClientConfig-instelling via id of key. | Wijzigt de site |
+| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Maakt een instelling in geïnstalleerd ClientConfig met unieke sleutel, veldmetadata, globale waarde en contextoverschrijvingen. Dubbele sleutels worden afgewezen. context_values koppelt contextsleutels aan scalaire waarden of null; null verwijdert een overschrijving. Vernieuwt de cache na opslaan; controleer het resultaat. | Wijzigt de site |
+| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Wijzigt ClientConfig per ID of sleutel (ID heeft voorrang). Alleen opgegeven velden wijzigen; met ID kan key de instelling hernoemen. context_values wijzigt alleen vermelde contexten, null verwijdert een overschrijving, overige contexten blijven behouden. Vernieuwt de cache; controleer met modx_clientconfig_get_setting. | Wijzigt de site |
+| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Verwijdert een ClientConfig-instelling per ID of sleutel (ID heeft voorrang), niet alleen een contextoverschrijving. Gebruik modx_clientconfig_update_setting met null voor een afzonderlijke overschrijving. Vernieuwt de cache; lees de instelling eerst. | Wijzigt de site |
 
 ### Eigenschappensets
 
@@ -259,8 +259,8 @@ Stuur JSON via `POST` met de header `X-MCP-Token` over HTTPS. `api.php` is geen 
 | --- | --- | --- |
 | [modx_list_property_sets](API.md#modx_list_property_sets) | Geef eigenschappensets (modPropertySet) weer: id, name, description, category. | Lezen |
 | [modx_get_property_set](API.md#modx_get_property_set) | Haal een eigenschappenset op via id (inclusief de eigenschappen). | Lezen |
-| [modx_create_property_set](API.md#modx_create_property_set) | Maak een eigenschappenset. 'properties' is een JSON-object met eigenschapsdefinities. | Wijzigt de site |
-| [modx_update_property_set](API.md#modx_update_property_set) | Werk een eigenschappenset bij. | Wijzigt de site |
+| [modx_create_property_set](API.md#modx_create_property_set) | Maakt een herbruikbare eigenschappenset met optionele categorie en definities. properties is een object met eigenschapsnamen als sleutels; elke definitie vereist een scalaire value (niet null), type en native metadata zijn mogelijk. Koppel aan een element via modx_assign_property_set. Vernieuwt de cache. | Wijzigt de site |
+| [modx_update_property_set](API.md#modx_update_property_set) | Wijzigt een eigenschappenset per ID. Weggelaten velden blijven behouden; properties vervangt alle benoemde definities, {} wist ze. Elke definitie vereist een scalaire value (niet null). Lees met modx_get_property_set en controleer na opslaan. Vernieuwt de cache en kan elementen beïnvloeden die de set gebruiken. | Wijzigt de site |
 | [modx_delete_property_set](API.md#modx_delete_property_set) | Verwijder een eigenschappenset via id. | Wijzigt de site |
 | [modx_assign_property_set](API.md#modx_assign_property_set) | Koppel een eigenschappenset aan een element. Identificeer het element met id + ofwel element_class (bijv. 'modSnippet') ofwel element_type ('snippet'/'chunk'/'template'/'plugin'/'tv'). | Wijzigt de site |
 | [modx_unassign_property_set](API.md#modx_unassign_property_set) | Ontkoppel een eigenschappenset van een element (dezelfde identificatie als bij het koppelen). | Wijzigt de site |

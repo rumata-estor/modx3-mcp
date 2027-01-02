@@ -1294,14 +1294,14 @@ Create a user. Pass 'password' to set it explicitly; omit to auto-generate. Prof
 
 ### `modx_update_user`
 
-Update a user (profile fields, active state).
+Edit an existing MODX user's email, full name or active status. Read the user first with modx_get_user, submit intended changes and verify the result. active=0 restricts login; this is not account deletion. Group membership is managed separately.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | yes | — |
-| `email` | string | no | — |
-| `fullname` | string | no | — |
-| `active` | number | no | — |
+| `id` | number | yes | Existing numeric user ID from modx_list_users. |
+| `email` | string | no | New profile email address. |
+| `fullname` | string | no | New profile display name. |
+| `active` | number | no | 1 to activate, 0 to deactivate. |
 
 ### `modx_delete_user`
 
@@ -1415,30 +1415,30 @@ Get a role by id.
 
 ### `modx_create_role`
 
-Create a role.
+Create a named user-group role with a numeric authority level (lower means more authority). Inspect existing roles first; native MODX validates role names and may reject duplicate authority levels. Creating a role does not assign it to users.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `name` | string | yes | — |
-| `authority` | number | no | Authority level (lower = more authority). |
+| `name` | string | yes | Name of the new role. |
+| `authority` | number | no | Numeric authority level, not a role ID. Lower means more authority; supply an explicit unused level. |
 
 ### `modx_update_role`
 
-Update a role.
+Rename a role or change its numeric authority level. Read the current role with modx_get_role; supply both name and authority, using current values for unchanged fields, because native MODX validates them. Lower authority numbers mean greater authority. Changes can affect existing group memberships and access; verify the result.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | yes | — |
-| `name` | string | no | — |
-| `authority` | number | no | — |
+| `id` | number | yes | Existing role ID from modx_list_roles. |
+| `name` | string | no | Desired role name; supply the current name if retaining it. |
+| `authority` | number | no | Desired authority number, not a role ID; lower means more authority. Supply the current level if retaining it. |
 
 ### `modx_delete_role`
 
-Delete a role by id.
+Remove a role through the native MODX processor. Check its current assignments before attempting deletion; native restrictions on core or assigned roles may reject the request. This does not remove a user account.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | yes | — |
+| `id` | number | yes | Numeric role ID to remove. |
 
 ### `modx_list_access_policies`
 
@@ -1460,25 +1460,25 @@ Get an access policy by id.
 
 ### `modx_create_access_policy`
 
-Create an access policy.
+Create an access policy from an existing policy template. Native MODX initializes its permission data from all template permissions, enabled by default; the legacy data parameter does not override this initialization. Inspect the template before creating the policy and verify permissions afterwards. Creating the policy does not grant access to a group.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `name` | string | yes | — |
-| `description` | string | no | — |
-| `template` | number | yes | Policy template id. |
-| `data` | string | no | JSON map of permission=>bool (optional). |
+| `name` | string | yes | Name of the new policy. |
+| `description` | string | no | Human-readable policy purpose. |
+| `template` | number | yes | Existing policy template ID; inspect with modx_get_access_policy_template and modx_list_access_permissions. |
+| `data` | string | no | Legacy string parameter; native creation replaces its contents with permissions from the selected template. Do not rely on it to restrict the new policy. |
 
 ### `modx_update_access_policy`
 
-Update an access policy (e.g. its permissions map).
+Edit an access policy's name, description or permission data. Read the policy first and include its current name if unchanged (required by native MODX 3 validation). Omit permissions to retain the existing map; when supplied, a JSON array of records with name and enabled replaces the entire map, not a partial merge. An empty array clears it. Changes affect grants using the policy; verify permissions afterwards.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | yes | — |
-| `name` | string | no | — |
-| `description` | string | no | — |
-| `permissions` | string | no | JSON map of permission=>bool. |
+| `id` | number | yes | Existing policy ID from modx_list_access_policies. |
+| `name` | string | no | Desired policy name; include the existing name when unchanged for MODX 3 compatibility. |
+| `description` | string | no | New policy description. |
+| `permissions` | string | no | JSON string containing a complete array of permission records, e.g. [{"name":"view","enabled":true}]. Use names from the policy template. Omit to preserve; "[]" clears the map. |
 
 ### `modx_delete_access_policy`
 
@@ -1518,13 +1518,13 @@ Create an access policy template.
 
 ### `modx_update_access_policy_template`
 
-Update an access policy template.
+Edit the name or description of an existing policy template. Read it with modx_get_access_policy_template first. The advertised fields do not edit the permission catalogue; use modx_list_access_permissions to inspect it. Omit permissions when editing metadata. Changes apply to a template shared by policies; verify the result.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | yes | — |
-| `name` | string | no | — |
-| `description` | string | no | — |
+| `id` | number | yes | Existing policy template ID. |
+| `name` | string | no | Desired template name. |
+| `description` | string | no | New template description. |
 
 ### `modx_delete_access_policy_template`
 
@@ -1723,53 +1723,53 @@ Get a ClientConfig setting by id or key.
 
 ### `modx_clientconfig_create_setting`
 
-Create a ClientConfig setting.
+Create a setting in the installed ClientConfig extra using a unique key, optional UI metadata, global value and context-specific overrides. Duplicate keys are rejected. context_values maps context keys to scalar values or null; null removes an override. The setting is saved and ClientConfig cache is refreshed; verify the returned setting.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `key` | string | yes | — |
-| `label` | string | no | — |
-| `xtype` | string | no | — |
-| `description` | string | no | — |
-| `is_required` | boolean | no | — |
-| `sortorder` | number | no | — |
-| `value` | string | no | — |
-| `default` | string | no | — |
-| `group` | number | no | — |
-| `options` | string | no | — |
-| `process_options` | boolean | no | — |
-| `source` | number | no | — |
-| `context_values` | object | no | — |
+| `key` | string | yes | Unique ClientConfig setting key. |
+| `label` | string | no | Label displayed in the ClientConfig manager. |
+| `xtype` | string | no | Native ClientConfig input field xtype. |
+| `description` | string | no | Help text for the setting. |
+| `is_required` | boolean | no | Whether the setting is marked required in the manager. |
+| `sortorder` | number | no | Numeric display order. |
+| `value` | string | no | Global setting value. |
+| `default` | string | no | Default value of the setting. |
+| `group` | number | no | Numeric ID of an existing ClientConfig setting group. |
+| `options` | string | no | Native field options encoded as a string. |
+| `process_options` | boolean | no | Whether ClientConfig processes the field options. |
+| `source` | number | no | Numeric media source ID for applicable input types. |
+| `context_values` | object | no | Object keyed by context key; scalar values are converted to strings and null removes an override. |
 
 ### `modx_clientconfig_update_setting`
 
-Update a ClientConfig setting by id or key.
+Update an existing ClientConfig setting by ID or key (ID takes precedence). Only supplied setting fields change; when an ID is supplied, key can rename the setting. context_values changes only the listed contexts; null removes one override, omitted contexts remain unchanged. Refreshes ClientConfig cache after save; verify with modx_clientconfig_get_setting.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | no | — |
-| `key` | string | no | — |
-| `label` | string | no | — |
-| `xtype` | string | no | — |
-| `description` | string | no | — |
-| `is_required` | boolean | no | — |
-| `sortorder` | number | no | — |
-| `value` | string | no | — |
-| `default` | string | no | — |
-| `group` | number | no | — |
-| `options` | string | no | — |
-| `process_options` | boolean | no | — |
-| `source` | number | no | — |
-| `context_values` | object | no | — |
+| `id` | number | no | Existing setting ID; takes precedence over key. |
+| `key` | string | no | Lookup key when ID is absent; new key when updating by ID. |
+| `label` | string | no | New manager field label. |
+| `xtype` | string | no | New native ClientConfig field xtype. |
+| `description` | string | no | New setting help text. |
+| `is_required` | boolean | no | Whether the setting is marked required. |
+| `sortorder` | number | no | New numeric display order. |
+| `value` | string | no | New global setting value. |
+| `default` | string | no | New default setting value. |
+| `group` | number | no | Numeric ID of the target existing ClientConfig group. |
+| `options` | string | no | Native field options encoded as a string. |
+| `process_options` | boolean | no | Whether ClientConfig processes options. |
+| `source` | number | no | Numeric media source ID. |
+| `context_values` | object | no | Patch of context keys to scalar values or null; omitted keys are untouched, null removes the override. |
 
 ### `modx_clientconfig_delete_setting`
 
-Delete a ClientConfig setting by id or key.
+Delete an existing ClientConfig setting by ID or key (ID takes precedence). This removes the setting, not just one context override; use modx_clientconfig_update_setting with a null context value for the latter. ClientConfig cache is refreshed. Read the setting before deletion.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | no | — |
-| `key` | string | no | — |
+| `id` | number | no | Existing setting ID; takes precedence over key. |
+| `key` | string | no | Existing setting key if no ID is supplied. |
 
 ## 14. Property sets (7)
 
@@ -1795,28 +1795,28 @@ Get a property set by id (incl. its properties).
 
 `properties` is a name-keyed object of definitions, each with a scalar `value` (string, number or boolean; not null). Valid definitions and extra metadata are preserved unchanged. On update, omission preserves existing properties, a supplied object replaces the full map, and an empty object clears it. Malformed definitions are rejected before saving with `VALIDATION_ERROR`.
 
-Create a property set. 'properties' is a JSON object of property definitions.
+Create a reusable MODX property set, optionally with a category and property definitions. properties is an object keyed by property name, each definition requiring a scalar value; null is invalid. Definitions may include type and native metadata. Creation does not attach it to an element; use modx_assign_property_set. Cache is refreshed.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `name` | string | yes | — |
-| `description` | string | no | — |
-| `category` | number | no | — |
-| `properties` | object | no | — |
+| `name` | string | yes | Name of the property set. |
+| `description` | string | no | Purpose of the property set. |
+| `category` | number | no | Numeric MODX element category ID. |
+| `properties` | object | no | Name-keyed definitions, e.g. {"limit":{"value":10,"type":"numberfield"}}. Each value must be scalar (not null). |
 
 ### `modx_update_property_set`
 
 `properties` is a name-keyed object of definitions, each with a scalar `value` (string, number or boolean; not null). Valid definitions and extra metadata are preserved unchanged. On update, omission preserves existing properties, a supplied object replaces the full map, and an empty object clears it. Malformed definitions are rejected before saving with `VALIDATION_ERROR`.
 
-Update a property set.
+Update an existing reusable MODX property set by ID. Omitted fields are retained; supplying properties replaces the entire name-keyed definition map, not individual entries. An empty object clears all definitions. Each definition requires a scalar value (not null). Read the current map with modx_get_property_set before editing and verify after save. Refreshes cache and can affect elements using this set.
 
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
-| `id` | number | yes | — |
-| `name` | string | no | — |
-| `description` | string | no | — |
-| `category` | number | no | — |
-| `properties` | object | no | — |
+| `id` | number | yes | Existing property set ID. |
+| `name` | string | no | New property set name. |
+| `description` | string | no | New property set description. |
+| `category` | number | no | Numeric MODX element category ID. |
+| `properties` | object | no | Complete replacement object of property definitions keyed by name, each with a scalar value (not null). Omit to retain the existing map; {} clears it. |
 
 ### `modx_delete_property_set`
 
