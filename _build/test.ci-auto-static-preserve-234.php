@@ -112,7 +112,7 @@ try {
             // Issue 235: Cyrillic names are transliterated by both routes.
             if (getenv('TEST_STATIC_FILENAME_235') === '1') {
                 $name = $tag . '-' . $mode . '-Главная';
-                $path = $relDir . $tag . '-' . $mode . '-Glavnaya.tpl';
+                $path = $relDir . $tag . '-' . $mode . '-glavnaya.tpl';
                 $cid = create234($name, '<p>Cyrillic content</p>');
                 state234($cid, $path, '<p>Cyrillic content</p>', $mode . ' Cyrillic filename');
                 $collision = create234($tag . '-' . $mode . '-Glavnaya', '<p>collision</p>');

@@ -87,9 +87,9 @@ try {
     check234($result['static_file'] === 'core/elements/templates/explicit-conversion.tpl'
         && file_get_contents($dir . '/explicit-conversion.tpl') === 'explicit', 'explicit make_static contract unchanged');
     // Cyrillic, mixed names, empty transliteration and collision handling.
-    foreach (array('Главная'=>'Glavnaya', 'Услуга (service)'=>'Usluga-service',
-        'Щука ёж'=>'Shchuka-yozh', 'ASCII.Name'=>'ASCII.Name', 'ъь'=>'template-42',
-        '../Главная/..'=>'Glavnaya') as $name=>$slug) {
+    foreach (array('Главная'=>'glavnaya', 'Услуга (service)'=>'usluga-service',
+        'Щука ёж'=>'shchuka-yozh', 'ASCII.Name'=>'ascii.name', 'ъь'=>'template-42',
+        '../Главная/..'=>'glavnaya') as $name=>$slug) {
         $c->element = new Element234(array('templatename'=>$name,'content'=>'fixture '.$name,
             'static'=>false,'static_file'=>'','source'=>0));
         $expected = $dir . '/' . $slug . '.tpl';
@@ -99,12 +99,12 @@ try {
         check234($result['static_file'] === 'core/elements/templates/' . $actual . '.tpl', 'filename ' . $name);
         check234(file_get_contents($dir . '/' . $actual . '.tpl') === 'fixture ' . $name, 'content ' . $name);
     }
-    check234(file_get_contents($dir . '/Glavnaya.tpl') === 'fixture Главная', 'original collision file preserved');
+    check234(file_get_contents($dir . '/glavnaya.tpl') === 'fixture Главная', 'original collision file preserved');
     $c->element = new Element234(array('templatename'=>'Главная','content'=>'third',
         'static'=>false,'static_file'=>'','source'=>0));
     $result = $make(true);
-    check234($result['static_file'] === 'core/elements/templates/Glavnaya-42-2.tpl', 'occupied ID suffix');
-    check234(file_get_contents($dir . '/Glavnaya-42.tpl') === 'fixture ../Главная/..', 'second collision file preserved');
+    check234($result['static_file'] === 'core/elements/templates/glavnaya-42-2.tpl', 'occupied ID suffix');
+    check234(file_get_contents($dir . '/glavnaya-42.tpl') === 'fixture ../Главная/..', 'second collision file preserved');
     $name = str_repeat('щ', 100);
     $c->element = new Element234(array('templatename'=>$name,'content'=>'long','static'=>false,'static_file'=>'','source'=>0));
     $result = $make(true);

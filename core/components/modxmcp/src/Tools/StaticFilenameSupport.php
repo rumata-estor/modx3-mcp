@@ -7,7 +7,7 @@ class StaticFilenameSupport
     public static function slug($name, $type, $id)
     {
         // Deterministic Russian transliteration, including without ext-intl.
-        // Do not change the case or spelling of existing ASCII names.
+        // Normalize newly generated filenames to lowercase ASCII.
         $letters = array(
             'А'=>'A','Б'=>'B','В'=>'V','Г'=>'G','Д'=>'D','Е'=>'E','Ё'=>'Yo',
             'Ж'=>'Zh','З'=>'Z','И'=>'I','Й'=>'Y','К'=>'K','Л'=>'L','М'=>'M',
@@ -21,7 +21,7 @@ class StaticFilenameSupport
             'ъ'=>'','ы'=>'y','ь'=>'','э'=>'e','ю'=>'yu','я'=>'ya',
         );
         // Preserve the established ASCII-only filename alphabet and fallback.
-        $slug = trim(preg_replace('/[^A-Za-z0-9._-]+/', '-', strtr($name, $letters)), '-._');
+        $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9._-]+/', '-', strtr($name, $letters)), '-._'));
         // Transliteration can expand characters; leave room for a collision suffix.
         $slug = rtrim(substr($slug, 0, 200), '-._');
         return strlen(preg_replace('/[^A-Za-z0-9]/', '', $slug)) < 3
