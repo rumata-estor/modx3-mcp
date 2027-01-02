@@ -41,6 +41,7 @@ class ElementMutationSupport
 
         if ($type === 'resource' && in_array($action, array('create_element', 'update_element'), true)) {
             $data = self::normalizeResourceDates($data);
+            $data = self::normalizeResourceFlags($data);
         }
 
         if ($type === 'resource' && $action === 'create_element') {
@@ -56,6 +57,20 @@ class ElementMutationSupport
             if ($type === 'plugin') {
                 $data['plugincode'] = $data['content'];
             }
+        }
+        return $data;
+    }
+
+    public static function normalizeResourceFlags(array $data)
+    {
+        foreach (array('searchable', 'richtext', 'cacheable') as $field) {
+            if (!array_key_exists($field, $data)) { continue; }
+            $value = $data[$field];
+            // Retain numeric-string compatibility for existing direct API clients.
+            if (!in_array($value, array(true, false, 0, 1, '0', '1'), true)) {
+                throw new \ModxMCPClientException('Invalid resource flag: ' . $field . '. Use a boolean or 0/1.');
+            }
+            $data[$field] = (int)$value;
         }
         return $data;
     }

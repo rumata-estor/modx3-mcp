@@ -49,12 +49,27 @@ function flagsAssert($id,array $expected,$phase){
 $id=0;
 $tag=bin2hex(random_bytes(6));
 try{
+    $state=flagsRpc('get_site_state');
+    flagsCheck(($state['resource_context_fields_v1']??false)===true,'RESOURCE_CAPABILITY_MISSING');
+    flagsCheck(($state['atomic_preconditions']??false)===true,'RESOURCE_CAS_MISSING');
+    $revision=$state['site_revision'];
+    $guard=array('observed_site_revision'=>$revision,'strict_site_revision'=>true,'read_set'=>array());
     $created=flagsRpc('create_element',array(
+        '_runtime_preconditions'=>$guard,
         'type'=>'resource','name'=>'CI resource flags '.$tag,
         'alias'=>'ci-flags-'.$tag,'content'=>'BEFORE',
         'published'=>0,'hidemenu'=>1,'template'=>0,'parent'=>0));
     $id=(int)($created['id']??0);
     flagsCheck($id>0,'RESOURCE_FLAGS_CREATE_FAILED');
+    flagsCheck(($created['_site_revision']??null)===$revision+1,'RESOURCE_RECEIPT_REVISION_MISMATCH');
+    $staleRejected=false;
+    try{
+        flagsRpc('create_element',array('type'=>'resource','name'=>'CI stale '.$tag,
+            'alias'=>'ci-stale-'.$tag,'published'=>0,'template'=>0,
+            '_runtime_preconditions'=>$guard));
+    }catch(\Throwable $e){$staleRejected=strpos($e->getMessage(),'STALE_STATE')!==false;}
+    flagsCheck($staleRejected,'RESOURCE_STALE_CREATE_NOT_REJECTED');
+    flagsCheck(!$modx->getObject($resourceClass,array('alias'=>'ci-stale-'.$tag)),'RESOURCE_STALE_CREATE_WROTE');
     // Simulate prior administrator edits via the native MODX object API.
     // This does not depend on MCP's ability to accept those fields on create.
     foreach(array(0,1) as $value){

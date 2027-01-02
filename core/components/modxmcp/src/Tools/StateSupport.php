@@ -11,6 +11,7 @@ class StateSupport
             'site_revision' => self::revision($context),
             'atomic_preconditions' => true,
             'precondition_version' => 2,
+            'resource_context_fields_v1' => true,
         );
     }
 

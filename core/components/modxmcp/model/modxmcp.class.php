@@ -250,6 +250,8 @@ class modxMCP {
 
         if ($elementType === 'resource' && in_array($action, array('create_element', 'update_element'), true)) {
             $data = $this->normalizeResourceDates($data);
+            require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/ElementMutationSupport.php';
+            $data = \ModxMcp\Tools\ElementMutationSupport::normalizeResourceFlags($data);
         }
 
         if ($elementType === 'resource' && $action === 'create_element') {
