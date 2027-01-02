@@ -196,6 +196,9 @@ Resource publication dates and schedules follow native MODX publishing rules and
 | `unpub_date` | number / string | no | Resource only; scheduled unpublication; Unix seconds or ISO 8601; 0 clears. |
 | `link_attributes` | string | no | Resource only; link attributes. |
 | `hide_children_in_tree` | number | no | Resource only; 0 or 1. |
+| `searchable` | boolean or 0/1 | no | Resource only; internal MODX search, not robots noindex. |
+| `richtext` | boolean or 0/1 | no | Resource only; rich text editor. |
+| `cacheable` | boolean or 0/1 | no | Resource only; resource caching. |
 | `class_key` | string | no | — |
 | `context_key` | string | no | — |
 | `isfolder` | number | no | — |
@@ -247,6 +250,9 @@ Resource publication dates and schedules follow native MODX publishing rules and
 | `unpub_date` | number / string | no | Resource only; scheduled unpublication; Unix seconds or ISO 8601; 0 clears. |
 | `link_attributes` | string | no | Resource only; link attributes. |
 | `hide_children_in_tree` | number | no | Resource only; 0 or 1. |
+| `searchable` | boolean or 0/1 | no | Resource only; internal MODX search, not robots noindex. |
+| `richtext` | boolean or 0/1 | no | Resource only; rich text editor. |
+| `cacheable` | boolean or 0/1 | no | Resource only; resource caching. |
 | `class_key` | string | no | — |
 | `context_key` | string | no | — |
 | `isfolder` | number | no | — |
