@@ -2,7 +2,7 @@ name: Issue 256 isolated resource creation regression
 
 on:
   push:
-    branches: ['fix/resource-flags-256']
+    branches: ['fix/resource-flags-256', 'release/resource-create-256-acceptance']
   workflow_dispatch:
 
 permissions:
