@@ -2,7 +2,7 @@ name: Issue 234 - preserve existing static file
 
 on:
   push:
-    branches: ['fix/129-auto-static-234']
+    branches: ['fix/129-auto-static-234', 'fix/static-filenames-235']
   workflow_dispatch:
 
 permissions:
@@ -115,6 +115,7 @@ jobs:
           cmp "$stage/core/components/modxmcp/model/modxmcp.class.php" "$RUNNER_TEMP/modx-site/core/components/modxmcp/model/modxmcp.class.php"
       - name: Verify real static file and database state
         env:
+          TEST_STATIC_FILENAME_235: '1'
           MODXMCP_DISPOSABLE_CI: '1'
           BUILD_PLATFORM: ${{ matrix.platform }}
           VARIANT: ${{ matrix.variant }}

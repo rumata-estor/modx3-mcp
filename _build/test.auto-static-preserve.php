@@ -51,6 +51,7 @@ if ($mode === 'modular') {
     $ref = new ReflectionClass('modxMCP');
     $mcp = $ref->newInstanceWithoutConstructor();
     $mcp->modx = $c;
+    $mcp->config = array('corePath' => $root);
     $method = $ref->getMethod('makeElementStatic');
     $method->setAccessible(true);
     $make = function ($auto) use ($method, $mcp) {
@@ -85,5 +86,29 @@ try {
     $result = $make(false);
     check234($result['static_file'] === 'core/elements/templates/explicit-conversion.tpl'
         && file_get_contents($dir . '/explicit-conversion.tpl') === 'explicit', 'explicit make_static contract unchanged');
+    // Cyrillic, mixed names, empty transliteration and collision handling.
+    foreach (array('Главная'=>'glavnaya', 'Услуга (service)'=>'usluga-service',
+        'Щука ёж'=>'shchuka-yozh', 'ASCII.Name'=>'ascii.name', 'ъь'=>'template-42',
+        '../Главная/..'=>'glavnaya') as $name=>$slug) {
+        $c->element = new Element234(array('templatename'=>$name,'content'=>'fixture '.$name,
+            'static'=>false,'static_file'=>'','source'=>0));
+        $expected = $dir . '/' . $slug . '.tpl';
+        $collision = file_exists($expected);
+        $result = $make(true);
+        $actual = $collision ? $slug . '-42' : $slug;
+        check234($result['static_file'] === 'core/elements/templates/' . $actual . '.tpl', 'filename ' . $name);
+        check234(file_get_contents($dir . '/' . $actual . '.tpl') === 'fixture ' . $name, 'content ' . $name);
+    }
+    check234(file_get_contents($dir . '/glavnaya.tpl') === 'fixture Главная', 'original collision file preserved');
+    $c->element = new Element234(array('templatename'=>'Главная','content'=>'third',
+        'static'=>false,'static_file'=>'','source'=>0));
+    $result = $make(true);
+    check234($result['static_file'] === 'core/elements/templates/glavnaya-42-2.tpl', 'occupied ID suffix');
+    check234(file_get_contents($dir . '/glavnaya-42.tpl') === 'fixture ../Главная/..', 'second collision file preserved');
+    $name = str_repeat('щ', 100);
+    $c->element = new Element234(array('templatename'=>$name,'content'=>'long','static'=>false,'static_file'=>'','source'=>0));
+    $result = $make(true);
+    check234(strlen(basename($result['static_file'])) <= 204, 'expanded name fits filesystem limit');
+    echo "STATIC_FILENAME_235_OK $mode\n";
     echo "AUTO_STATIC_PRESERVE_OK $mode\n";
 } finally { clean234($c->base); }
