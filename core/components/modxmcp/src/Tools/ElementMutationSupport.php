@@ -364,19 +364,12 @@ class ElementMutationSupport
             return array('type' => $type, 'id' => (int)$id, 'name' => $name,
                 'static_file' => (string)$element->get('static_file'));
         }
-        $slug = preg_replace('/[^A-Za-z0-9._-]+/', '-', $name);
-        $slug = trim($slug, '-._');
-        if (strlen(preg_replace('/[^A-Za-z0-9]/', '', $slug)) < 3) {
-            $slug = $type . '-' . $id;
-        }
+        $slug = StaticFilenameSupport::slug($name, $type, $id);
 
-        $relative = 'core/elements/' . $item['dir'] . '/' . $slug . '.' . $item['ext'];
         $base = rtrim($modx->getOption('base_path'), '/') . '/';
+        $relative = StaticFilenameSupport::relativePath($base, $item['dir'], $slug, $item['ext'], $id,
+            (bool)$element->get('static') ? (string)$element->get('static_file') : '');
         $absolute = $base . $relative;
-        if (file_exists($absolute) && !(bool)$element->get('static')) {
-            $relative = 'core/elements/' . $item['dir'] . '/' . $slug . '-' . $id . '.' . $item['ext'];
-            $absolute = $base . $relative;
-        }
 
         $directory = dirname($absolute);
         if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {

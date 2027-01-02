@@ -2167,16 +2167,12 @@ class modxMCP {
             return array('type' => $type, 'id' => (int)$id, 'name' => $name,
                 'static_file' => (string)$el->get('static_file'));
         }
-        $slug = preg_replace('/[^A-Za-z0-9._-]+/', '-', $name);
-        $slug = trim($slug, '-._');
-        if (strlen(preg_replace('/[^A-Za-z0-9]/', '', $slug)) < 3) { $slug = $type . '-' . $id; }
-        $rel = 'core/elements/' . $m['dir'] . '/' . $slug . '.' . $m['ext'];
+        require_once rtrim($this->config['corePath'], '/\\') . '/src/Tools/StaticFilenameSupport.php';
+        $slug = \ModxMcp\Tools\StaticFilenameSupport::slug($name, $type, $id);
         $base = rtrim($this->modx->getOption('base_path'), '/') . '/';
+        $rel = \ModxMcp\Tools\StaticFilenameSupport::relativePath($base, $m['dir'], $slug, $m['ext'], $id,
+            (bool)$el->get('static') ? (string)$el->get('static_file') : '');
         $abs = $base . $rel;
-        if (file_exists($abs) && !(bool) $el->get('static')) {
-            $rel = 'core/elements/' . $m['dir'] . '/' . $slug . '-' . $id . '.' . $m['ext'];
-            $abs = $base . $rel;
-        }
         $content = (string) $el->get($m['field']);
         $dir = dirname($abs);
         if (!is_dir($dir) && !@mkdir($dir, 0755, true)) { throw new ModxMCPClientException("make_static: cannot create directory {$dir}"); }

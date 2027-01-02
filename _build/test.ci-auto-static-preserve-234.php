@@ -109,6 +109,18 @@ try {
         } else {
             state234($id, $chosen, $updated, $mode . ' pre-existing path preserved');
             native234(!file_exists($base . $generated), $mode . ' no extra file');
+            // Issue 235: Cyrillic names are transliterated by both routes.
+            if (getenv('TEST_STATIC_FILENAME_235') === '1') {
+                $name = $tag . '-' . $mode . '-Главная';
+                $path = $relDir . $tag . '-' . $mode . '-Glavnaya.tpl';
+                $cid = create234($name, '<p>Cyrillic content</p>');
+                state234($cid, $path, '<p>Cyrillic content</p>', $mode . ' Cyrillic filename');
+                $collision = create234($tag . '-' . $mode . '-Glavnaya', '<p>collision</p>');
+                state234($collision, substr($path, 0, -4) . '-' . $collision . '.tpl', '<p>collision</p>', $mode . ' transliteration collision');
+                state234($cid, $path, '<p>Cyrillic content</p>', $mode . ' original collision file untouched');
+                rpc234('update_element', array('id'=>$cid,'templatename'=>$name.'-новая','content'=>'<p>updated Cyrillic</p>'));
+                state234($cid, $path, '<p>updated Cyrillic</p>', $mode . ' assigned path preserved');
+            }
             // Normal automatic conversion must still work when no path was set.
             $name = $tag . '-' . $mode . '-automatic';
             $generated = $relDir . $name . '.tpl';

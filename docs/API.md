@@ -140,6 +140,8 @@ List MODX elements of a type (id + name). Supports an optional name filter and p
 
 Convert a chunk/snippet/template/plugin to a static file under core/elements/ (writes the file, sets static=1 + source=Filesystem). One element via {type,id}, or a batch via {items:[{type,id}]}. Edit the resulting files directly afterwards. (See also the modxmcp.auto_static setting to do this automatically on every create/update.)
 
+Generated filenames transliterate Russian Cyrillic letters into Latin (for example, `Главная` becomes `Glavnaya.tpl`) without requiring PHP intl. ASCII spelling and case are retained; long stems are bounded. Occupied filenames get an element-ID suffix and, if necessary, a numeric suffix. Automatic conversion preserves an already assigned static path.
+
 | Parameter | Type | Required | Notes and allowed values |
 | --- | --- | :---: | --- |
 | `type` | string | no | Allowed: chunk, snippet, template, plugin |
