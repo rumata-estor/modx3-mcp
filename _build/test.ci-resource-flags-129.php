@@ -46,6 +46,17 @@ function flagsAssert($id,array $expected,$phase){
             'RESOURCE_FLAGS_READBACK_MISMATCH '.$phase.' '.$field);
     }
 }
+// Match the types accepted by Runtime's independent post-write verification.
+function flagsAssertResource($id,array $expected,$phase){
+    $row=flagsRead($id);
+    $read=flagsRpc('get_element',array('type'=>'resource','id'=>$id));
+    foreach($expected as $field=>$value){
+        foreach(array('DB'=>$row->get($field),'API'=>$read[$field]??null) as $source=>$actual){
+            $ok=is_int($value)?((is_int($actual)||is_bool($actual)) && (int)$actual===$value):$actual===$value;
+            flagsCheck($ok,'RESOURCE_CONTRACT_MISMATCH '.$phase.' '.$source.' '.$field.' actual='.json_encode($actual));
+        }
+    }
+}
 $id=0;
 $tag=bin2hex(random_bytes(6));
 try{
@@ -95,6 +106,42 @@ try{
     flagsCheck($second>0,'RESOURCE_FLAGS_EXPLICIT_CREATE_FAILED');
     try{flagsAssert($second,$expected,'explicit_create');}
     finally{flagsRpc('delete_element',array('type'=>'resource','id'=>$second));}
+    // Use a separate context in the disposable site, with explicit flags and
+    // text fields. Verify the same independent read-back as the Runtime CLI.
+    $other='ci256-'.$tag;
+    flagsRpc('create_context',array('key'=>$other,'name'=>'CI resource context '.$tag));
+    $third=0;
+    try{
+        $name='CI context resource '.$tag;
+        $fields=array('context_key'=>$other,'alias'=>'ci-context-'.$tag,
+            'content'=>'CONTEXT CONTENT','parent'=>0,'template'=>0,
+            'published'=>0,'hidemenu'=>1,'isfolder'=>0,
+            'searchable'=>0,'cacheable'=>0,'richtext'=>1,
+            'description'=>'CI description','longtitle'=>'CI long title',
+            'introtext'=>'CI intro','menutitle'=>'CI menu','menuindex'=>7);
+        $before=flagsRpc('get_site_state');
+        $created=flagsRpc('create_element',array('type'=>'resource','name'=>$name,
+            '_runtime_preconditions'=>array('observed_site_revision'=>$before['site_revision'],
+                'strict_site_revision'=>true,'read_set'=>array()))+$fields);
+        $third=(int)($created['id']??0);
+        flagsCheck($third>0,'CONTEXT_RESOURCE_CREATE_FAILED');
+        flagsCheck(($created['_site_revision']??null)===$before['site_revision']+1,'CONTEXT_RECEIPT_MISMATCH');
+        flagsAssertResource($third,$fields+array('id'=>$third,'pagetitle'=>$name,'deleted'=>0),'context_create');
+        $list=flagsRpc('list_resources',array('context'=>$other,'limit'=>100,'start'=>0));
+        flagsCheck($list['total']===1 && count($list['results'])===1 &&
+            $list['results'][0]['id']===$third && $list['results'][0]['context_key']===$other,
+            'CONTEXT_RESOURCE_LIST_MISMATCH');
+        $list=flagsRpc('list_resources',array('context'=>'web','query'=>$fields['alias'],'limit'=>100,'start'=>0));
+        flagsCheck($list['total']===0,'CONTEXT_RESOURCE_LEAKED_TO_WEB');
+        flagsRpc('delete_element',array('type'=>'resource','id'=>$third));
+        flagsAssertResource($third,array('id'=>$third,'deleted'=>1,'published'=>0),'context_delete');
+        echo 'RESOURCE_CONTEXT_CONTRACT_OK platform='.($is2?'modx2':'modx3').PHP_EOL;
+    }finally{
+        // All rows belong to this fresh CI database; remove only our fixture
+        // resource before removing its fixture context.
+        if($third>0){$fixture=flagsRead($third);$fixture->remove();}
+        flagsRpc('delete_context',array('key'=>$other));
+    }
     echo 'RESOURCE_FLAGS_E2E_OK platform='.($is2?'modx2':'modx3').' checks='.$checks.PHP_EOL;
 }finally{
     if($id>0)flagsRpc('delete_element',array('type'=>'resource','id'=>$id));
