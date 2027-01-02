@@ -105,6 +105,9 @@ jobs:
           stage="$RUNNER_TEMP/modxmcp-stage"
           file=core/components/modxmcp/src/Tools/ElementMutationSupport.php
           php "$stage/_build/build.transport.php"
+          mkdir -p "$RUNNER_TEMP/verified-artifacts"
+          cp "$RUNNER_TEMP/modx-site/core/packages/${BUILD_PLATFORM}mcp-1.2.9-pl.transport.zip" "$RUNNER_TEMP/verified-artifacts/"
+          (cd "$RUNNER_TEMP/verified-artifacts" && sha256sum *.transport.zip > SHA256SUMS)
           php "$stage/_build/install.transport.php" --signature="${BUILD_PLATFORM}mcp-1.2.9-pl"
           cmp "$stage/$file" "$RUNNER_TEMP/modx-site/$file"
 
@@ -117,3 +120,10 @@ jobs:
           export MODX_CONFIG_CORE="$RUNNER_TEMP/modx-site/config.core.php"
           export MODX_DOCUMENT_ROOT="$RUNNER_TEMP/modx-site"
           php _build/test.ci-resource-flags-129.php
+      - name: Retain tested candidate for test-site acceptance
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}mcp-1.2.9-pl-issue256
+          path: ${{ runner.temp }}/verified-artifacts/
+          if-no-files-found: error
+          retention-days: 7
