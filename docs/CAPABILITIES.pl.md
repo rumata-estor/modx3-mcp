@@ -225,7 +225,7 @@ Administruj użytkownikami, grupami, rolami, politykami i uprawnieniami do zasob
 | `modx_list_users` | Wyświetla użytkowników menedżera/witryny (modUser). | Odczyt |
 | `modx_get_user` | Pobiera użytkownika według id. | Odczyt |
 | `modx_create_user` | Tworzy użytkownika. Przekaż 'password', aby jawnie ustawić hasło; pomiń, aby wygenerować je automatycznie. Przyjmowane są także pola profilu (email, fullname, phone…). | Zmienia witrynę |
-| `modx_update_user` | Aktualizuje użytkownika (pola profilu, stan aktywności). | Zmienia witrynę |
+| `modx_update_user` | Zmienia adres e-mail, pełną nazwę lub stan aktywności użytkownika. Najpierw odczytaj przez modx_get_user, prześlij zamierzone zmiany i sprawdź wynik. active=0 ogranicza logowanie bez usuwania konta. Członkostwo w grupach jest zarządzane osobno. | Zmienia witrynę |
 | `modx_delete_user` | Usuwa użytkownika według id. | Zmienia witrynę |
 | `modx_list_user_groups` | Wyświetla grupy użytkowników MODX (id, name, parent, rank). | Odczyt |
 | `modx_get_user_group` | Pobiera pojedynczą grupę użytkowników według id. | Odczyt |
@@ -238,18 +238,18 @@ Administruj użytkownikami, grupami, rolami, politykami i uprawnieniami do zasob
 | `modx_remove_user_from_group` | Usuwa użytkownika z grupy użytkowników. | Zmienia witrynę |
 | `modx_list_roles` | Wyświetla role dostępu (id, name, authority). | Odczyt |
 | `modx_get_role` | Pobiera rolę według id. | Odczyt |
-| `modx_create_role` | Tworzy rolę. | Zmienia witrynę |
-| `modx_update_role` | Aktualizuje rolę. | Zmienia witrynę |
-| `modx_delete_role` | Usuwa rolę według id. | Zmienia witrynę |
+| `modx_create_role` | Tworzy nazwaną rolę grupy z liczbowym poziomem uprawnień (niższa liczba oznacza większe uprawnienia). Sprawdź istniejące role; MODX weryfikuje nazwy i może odrzucić powielone poziomy. Nie przypisuje roli użytkownikom. | Zmienia witrynę |
+| `modx_update_role` | Zmienia nazwę lub poziom uprawnień roli. Odczytaj przez modx_get_role i podaj name oraz authority, również wartości niezmieniane, ponieważ MODX je sprawdza. Niższa liczba oznacza większe uprawnienia. Może wpłynąć na istniejące członkostwo i dostęp; sprawdź wynik. | Zmienia witrynę |
+| `modx_delete_role` | Usuwa rolę przez natywny procesor MODX. Sprawdź przypisania; ograniczenia ról systemowych lub przypisanych mogą uniemożliwić usunięcie. Nie usuwa kont użytkowników. | Zmienia witrynę |
 | `modx_list_access_policies` | Wyświetla polityki dostępu (id, name, description, template). | Odczyt |
 | `modx_get_access_policy` | Pobiera politykę dostępu według id. | Odczyt |
-| `modx_create_access_policy` | Tworzy politykę dostępu. | Zmienia witrynę |
-| `modx_update_access_policy` | Aktualizuje politykę dostępu (np. jej mapę uprawnień). | Duży wpływ |
+| `modx_create_access_policy` | Tworzy politykę dostępu z istniejącego szablonu. MODX początkowo włącza wszystkie uprawnienia szablonu; starszy parametr data nie zastępuje tej inicjalizacji. Sprawdź szablon przed utworzeniem i uprawnienia po nim. Utworzenie polityki nie nadaje dostępu grupie. | Zmienia witrynę |
+| `modx_update_access_policy` | Zmienia nazwę, opis lub uprawnienia polityki. Najpierw odczytaj politykę i podaj bieżące name, jeśli nie ulega zmianie (MODX 3). permissions to ciąg JSON z pełną tablicą rekordów name/enabled, a nie częściowe scalenie; pominięcie zachowuje uprawnienia, [] je czyści. Może wpłynąć na istniejący dostęp; sprawdź wynik. | Duży wpływ |
 | `modx_delete_access_policy` | Usuwa politykę dostępu według id. | Zmienia witrynę |
 | `modx_list_access_policy_templates` | Wyświetla szablony polityk dostępu. | Odczyt |
 | `modx_get_access_policy_template` | Pobiera szablon polityki dostępu według id. | Odczyt |
 | `modx_create_access_policy_template` | Tworzy szablon polityki dostępu. | Zmienia witrynę |
-| `modx_update_access_policy_template` | Aktualizuje szablon polityki dostępu. | Zmienia witrynę |
+| `modx_update_access_policy_template` | Zmienia nazwę lub opis szablonu polityki. Odczytaj przez modx_get_access_policy_template. Udostępnione pola nie zmieniają katalogu uprawnień; odczytaj go przez modx_list_access_permissions i pomiń permissions przy edycji metadanych. Szablon może być używany przez kilka polityk; sprawdź wynik. | Zmienia witrynę |
 | `modx_delete_access_policy_template` | Usuwa szablon polityki dostępu według id. | Zmienia witrynę |
 | `modx_list_access_permissions` | Wyświetla uprawnienia zdefiniowane przez szablon polityki (katalog tylko do odczytu). | Odczyt |
 | `modx_list_resource_groups` | Wyświetla grupy zasobów (id, name). | Odczyt |
@@ -277,9 +277,9 @@ Zarządzaj ustawieniami dostarczanymi przez dodatek ClientConfig.
 | --- | --- | --- |
 | `modx_clientconfig_list_settings` | Wyświetla ustawienia ClientConfig, w tym wartości właściwe dla poszczególnych kontekstów. | Zmienia witrynę |
 | `modx_clientconfig_get_setting` | Pobiera ustawienie ClientConfig według id lub klucza. | Zmienia witrynę |
-| `modx_clientconfig_create_setting` | Tworzy ustawienie ClientConfig. | Zmienia witrynę |
-| `modx_clientconfig_update_setting` | Aktualizuje ustawienie ClientConfig według id lub klucza. | Zmienia witrynę |
-| `modx_clientconfig_delete_setting` | Usuwa ustawienie ClientConfig według id lub klucza. | Zmienia witrynę |
+| `modx_clientconfig_create_setting` | Tworzy ustawienie w zainstalowanym ClientConfig z unikatowym kluczem, metadanymi pola, wartością globalną i nadpisaniami kontekstowymi. Powielone klucze są odrzucane. context_values przypisuje kluczom kontekstów wartości skalarne lub null; null usuwa nadpisanie. Odświeża pamięć podręczną po zapisie; sprawdź wynik. | Zmienia witrynę |
+| `modx_clientconfig_update_setting` | Aktualizuje ustawienie ClientConfig według ID lub klucza (ID ma pierwszeństwo). Zmienia tylko podane pola; przy ID pole key może zmienić nazwę ustawienia. context_values zmienia wyłącznie wymienione konteksty, null usuwa nadpisanie, pozostałe konteksty pozostają bez zmian. Odświeża pamięć podręczną; sprawdź przez modx_clientconfig_get_setting. | Zmienia witrynę |
+| `modx_clientconfig_delete_setting` | Usuwa ustawienie ClientConfig według ID lub klucza (ID ma pierwszeństwo), a nie tylko jedno nadpisanie kontekstowe. Aby usunąć nadpisanie, użyj modx_clientconfig_update_setting z null. Odświeża pamięć podręczną; odczytaj ustawienie przed usunięciem. | Zmienia witrynę |
 
 ## Zestawy właściwości
 
@@ -289,8 +289,8 @@ Twórz i przypisuj zestawy właściwości MODX wielokrotnego użytku.
 | --- | --- | --- |
 | `modx_list_property_sets` | Wyświetla zestawy właściwości (modPropertySet): id, name, description, category. | Odczyt |
 | `modx_get_property_set` | Pobiera zestaw właściwości według id (wraz z jego właściwościami). | Odczyt |
-| `modx_create_property_set` | Tworzy zestaw właściwości. 'properties' to obiekt JSON zawierający definicje właściwości. | Zmienia witrynę |
-| `modx_update_property_set` | Aktualizuje zestaw właściwości. | Zmienia witrynę |
+| `modx_create_property_set` | Tworzy zestaw właściwości do wielokrotnego użycia z opcjonalną kategorią i definicjami. properties to obiekt z nazwami właściwości jako kluczami; każda definicja wymaga skalarnego value (nie null), dopuszczalne są type i natywne metadane. Przypisz do elementu przez modx_assign_property_set. Odświeża pamięć podręczną. | Zmienia witrynę |
+| `modx_update_property_set` | Aktualizuje zestaw właściwości według ID. Pominięte pola pozostają bez zmian; properties zastępuje cały obiekt nazwanych definicji, {} go czyści. Każda definicja wymaga skalarnego value (nie null). Odczytaj przez modx_get_property_set i sprawdź po zapisie. Odświeża pamięć podręczną i może wpływać na elementy używające zestawu. | Zmienia witrynę |
 | `modx_delete_property_set` | Usuwa zestaw właściwości według id. | Zmienia witrynę |
 | `modx_assign_property_set` | Przypisuje zestaw właściwości do elementu. Zidentyfikuj element przez id + element_class (np. 'modSnippet') lub element_type ('snippet'/'chunk'/'template'/'plugin'/'tv'). | Zmienia witrynę |
 | `modx_unassign_property_set` | Odłącza zestaw właściwości od elementu (identyfikacja taka sama jak przy przypisywaniu). | Zmienia witrynę |

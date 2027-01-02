@@ -74,6 +74,9 @@ jobs:
       - name: Client/server action contract
         run: python3 _build/test.client-server-actions.py
 
+      - name: Reviewed public tool descriptions and localized documentation
+        run: node _build/test.tool-contract-descriptions.cjs
+
       - name: CAS capability reports agree with authoritative site state
         run: python3 _build/test.capabilities-cas-metadata.py
 

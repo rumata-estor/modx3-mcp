@@ -199,7 +199,7 @@ X-MCP-Token: <private token>
 | [modx_list_users](API.md#modx_list_users) | Перелічує користувачів менеджера/вебкористувачів (modUser). | Читання |
 | [modx_get_user](API.md#modx_get_user) | Отримує користувача за id. | Читання |
 | [modx_create_user](API.md#modx_create_user) | Створює користувача. Передайте 'password', щоб задати пароль явно; пропустіть для автоматичної генерації. Разом із цим приймаються поля профілю (email, fullname, phone…). | Змінює сайт |
-| [modx_update_user](API.md#modx_update_user) | Оновлює користувача (поля профілю, стан активності). | Змінює сайт |
+| [modx_update_user](API.md#modx_update_user) | Змінює електронну пошту, повне ім’я або активність користувача. Спочатку прочитайте через modx_get_user, передайте потрібні зміни й перевірте результат. active=0 обмежує вхід без видалення облікового запису. Членство у групах керується окремо. | Змінює сайт |
 | [modx_delete_user](API.md#modx_delete_user) | Видаляє користувача за id. | Змінює сайт |
 | [modx_list_user_groups](API.md#modx_list_user_groups) | Перелічує групи користувачів MODX (id, name, parent, rank). | Читання |
 | [modx_get_user_group](API.md#modx_get_user_group) | Отримує одну групу користувачів за id. | Читання |
@@ -212,18 +212,18 @@ X-MCP-Token: <private token>
 | [modx_remove_user_from_group](API.md#modx_remove_user_from_group) | Вилучає користувача з групи користувачів. | Змінює сайт |
 | [modx_list_roles](API.md#modx_list_roles) | Перелічує ролі доступу (id, name, authority). | Читання |
 | [modx_get_role](API.md#modx_get_role) | Отримує роль за id. | Читання |
-| [modx_create_role](API.md#modx_create_role) | Створює роль. | Змінює сайт |
-| [modx_update_role](API.md#modx_update_role) | Оновлює роль. | Змінює сайт |
-| [modx_delete_role](API.md#modx_delete_role) | Видаляє роль за id. | Змінює сайт |
+| [modx_create_role](API.md#modx_create_role) | Створює іменовану роль групи з числовим рівнем повноважень (менше число — більше повноважень). Перевірте наявні ролі; MODX перевіряє назви й може відхилити дублікати рівнів. Не призначає роль користувачам. | Змінює сайт |
+| [modx_update_role](API.md#modx_update_role) | Змінює назву або рівень повноважень ролі. Прочитайте через modx_get_role і передайте name та authority, включно з незмінними значеннями, оскільки MODX їх перевіряє. Менше число означає більше повноважень. Може вплинути на наявне членство й доступ; перевірте результат. | Змінює сайт |
+| [modx_delete_role](API.md#modx_delete_role) | Видаляє роль штатним процесором MODX. Спочатку перевірте її призначення; обмеження для системних або призначених ролей можуть завадити видаленню. Облікові записи не видаляються. | Змінює сайт |
 | [modx_list_access_policies](API.md#modx_list_access_policies) | Перелічує політики доступу (id, name, description, template). | Читання |
 | [modx_get_access_policy](API.md#modx_get_access_policy) | Отримує політику доступу за id. | Читання |
-| [modx_create_access_policy](API.md#modx_create_access_policy) | Створює політику доступу. | Змінює сайт |
-| [modx_update_access_policy](API.md#modx_update_access_policy) | Оновлює політику доступу (наприклад, її мапу дозволів). | Значний вплив |
+| [modx_create_access_policy](API.md#modx_create_access_policy) | Створює політику доступу з наявного шаблону. MODX спочатку вмикає всі дозволи шаблону; застарілий параметр data не замінює цю ініціалізацію. Перевірте шаблон до створення й дозволи після. Створення політики не надає доступу групі. | Змінює сайт |
+| [modx_update_access_policy](API.md#modx_update_access_policy) | Змінює назву, опис або дозволи політики. Спочатку прочитайте політику й передайте поточний name, якщо він незмінний (MODX 3). permissions — JSON-рядок повного масиву записів name/enabled, а не часткове оновлення; пропуск зберігає набір, [] очищає його. Може вплинути на наданий доступ; перевірте результат. | Значний вплив |
 | [modx_delete_access_policy](API.md#modx_delete_access_policy) | Видаляє політику доступу за id. | Змінює сайт |
 | [modx_list_access_policy_templates](API.md#modx_list_access_policy_templates) | Перелічує шаблони політик доступу. | Читання |
 | [modx_get_access_policy_template](API.md#modx_get_access_policy_template) | Отримує шаблон політики доступу за id. | Читання |
 | [modx_create_access_policy_template](API.md#modx_create_access_policy_template) | Створює шаблон політики доступу. | Змінює сайт |
-| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Оновлює шаблон політики доступу. | Змінює сайт |
+| [modx_update_access_policy_template](API.md#modx_update_access_policy_template) | Змінює назву або опис шаблону політики. Прочитайте через modx_get_access_policy_template. Оголошені поля не змінюють каталог дозволів; прочитайте його через modx_list_access_permissions і не передавайте permissions при редагуванні метаданих. Шаблон може використовуватися кількома політиками; перевірте результат. | Змінює сайт |
 | [modx_delete_access_policy_template](API.md#modx_delete_access_policy_template) | Видаляє шаблон політики доступу за id. | Змінює сайт |
 | [modx_list_access_permissions](API.md#modx_list_access_permissions) | Перелічує дозволи, визначені шаблоном політики (каталог лише для читання). | Читання |
 | [modx_list_resource_groups](API.md#modx_list_resource_groups) | Перелічує групи ресурсів (id, name). | Читання |
@@ -249,9 +249,9 @@ X-MCP-Token: <private token>
 | --- | --- | --- |
 | [modx_clientconfig_list_settings](API.md#modx_clientconfig_list_settings) | Перелічує налаштування ClientConfig, включно зі значеннями для окремих контекстів. | Читання |
 | [modx_clientconfig_get_setting](API.md#modx_clientconfig_get_setting) | Отримує налаштування ClientConfig за id або key. | Читання |
-| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Створює налаштування ClientConfig. | Змінює сайт |
-| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Оновлює налаштування ClientConfig за id або key. | Змінює сайт |
-| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Видаляє налаштування ClientConfig за id або key. | Змінює сайт |
+| [modx_clientconfig_create_setting](API.md#modx_clientconfig_create_setting) | Створює налаштування встановленого ClientConfig з унікальним ключем, метаданими поля, глобальним значенням і контекстними перевизначеннями. Дублікати ключів відхиляються. context_values зіставляє ключі контекстів зі скалярними значеннями або null; null видаляє перевизначення. Кеш оновлюється; перевірте результат. | Змінює сайт |
+| [modx_clientconfig_update_setting](API.md#modx_clientconfig_update_setting) | Оновлює налаштування ClientConfig за ID або ключем (ID має пріоритет). Змінюються лише передані поля; з ID поле key може перейменувати налаштування. context_values змінює лише вказані контексти, null видаляє перевизначення, пропущені контексти зберігаються. Кеш оновлюється; перевірте через modx_clientconfig_get_setting. | Змінює сайт |
+| [modx_clientconfig_delete_setting](API.md#modx_clientconfig_delete_setting) | Видаляє налаштування ClientConfig за ID або ключем (ID має пріоритет), а не лише одне контекстне перевизначення. Для останнього використайте modx_clientconfig_update_setting з null. Кеш оновлюється; спочатку прочитайте налаштування. | Змінює сайт |
 
 ### Набори властивостей
 
@@ -259,8 +259,8 @@ X-MCP-Token: <private token>
 | --- | --- | --- |
 | [modx_list_property_sets](API.md#modx_list_property_sets) | Перелічує набори властивостей (modPropertySet): id, name, description, category. | Читання |
 | [modx_get_property_set](API.md#modx_get_property_set) | Отримує набір властивостей за id (включно з його властивостями). | Читання |
-| [modx_create_property_set](API.md#modx_create_property_set) | Створює набір властивостей. 'properties' — об’єкт JSON із визначеннями властивостей. | Змінює сайт |
-| [modx_update_property_set](API.md#modx_update_property_set) | Оновлює набір властивостей. | Змінює сайт |
+| [modx_create_property_set](API.md#modx_create_property_set) | Створює повторно використовуваний набір властивостей з необов’язковою категорією та визначеннями. properties — об’єкт з іменами властивостей у ключах; кожне визначення вимагає скалярне value (не null), допускаються type і штатні метадані. Прив’язка через modx_assign_property_set. Кеш оновлюється. | Змінює сайт |
+| [modx_update_property_set](API.md#modx_update_property_set) | Змінює набір властивостей за ID. Пропущені поля зберігаються; properties замінює весь об’єкт іменованих визначень, {} очищає його. Кожне визначення вимагає скалярне value (не null). Прочитайте через modx_get_property_set і перевірте після запису. Кеш оновлюється; зміни можуть вплинути на елементи, що використовують набір. | Змінює сайт |
 | [modx_delete_property_set](API.md#modx_delete_property_set) | Видаляє набір властивостей за id. | Змінює сайт |
 | [modx_assign_property_set](API.md#modx_assign_property_set) | Приєднує набір властивостей до елемента. Вкажіть елемент через його id + element_class (наприклад, 'modSnippet') або element_type ('snippet'/'chunk'/'template'/'plugin'/'tv'). | Змінює сайт |
 | [modx_unassign_property_set](API.md#modx_unassign_property_set) | Від’єднує набір властивостей від елемента (та сама ідентифікація, що й для приєднання). | Змінює сайт |
